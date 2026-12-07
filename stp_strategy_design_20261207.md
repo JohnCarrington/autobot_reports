@@ -1,8 +1,9 @@
-# The Structural Trade Planner as an independent strategy: design, revision 3 (7 December 2026)
+# The Structural Trade Planner as an independent strategy: design, revision 3.1 (7 December 2026)
 
 **Status:** design approved by the owner on 7 December 2026, with the recommended option for each decision in §8,
 and amended by the owner the same day: the entry zone is a mandatory execution boundary (§10). Nothing is built or
-deployed, and nothing in production was changed. Implementation still waits for the owner's go-ahead.
+deployed, and nothing in production was changed. D-13 (a) and the D-5 clarification were approved the same day
+(revision 3.1). The strategy is built behind its switch (off) and reviewed; it is not deployed.
 
 **No backtest.** No profitability backtest or parameter optimisation was done. The figures below are counts taken
 from STP's own records and from the stored 5-minute candles. They show how the design's rules behave. They say
@@ -13,6 +14,18 @@ nothing about whether the trades would make money.
 - Stage B check off: `STP_AUTHORISES_ENTRIES`;
 - `ONE_SIGNAL_ONE_TRADE` off;
 - `OPPOSITE_POSITION_RULE` off.
+
+**Changes in revision 3.1 (owner's approvals, 7 December 2026):**
+- **D-5 clarified:**
+  - the broker take profit is at the **extended** destination;
+  - AutoBot itself closes half the position at the primary destination;
+  - with no extended destination, the broker take profit is at the primary and everything closes there.
+  - The broker cannot take part of a position at its take profit, so a broker take profit at the primary would close
+    the whole position there and the rest could never run on (§7, §8, §11.2 test 1).
+- **D-13 approved as (a)** (§10.5).
+- **The half close:** it never executes twice, and the rest keeps its broker stop and its take profit at the extended
+  destination (§7).
+- Every other approved decision is unchanged.
 
 **Changes in revision 3 (owner's amendment, 7 December 2026):**
 - the entry zone is a mandatory execution boundary, checked again on the executable price just before the order
@@ -305,7 +318,7 @@ decides to promote it.
 | Opportunities | Live STP lifecycle opportunities (WAITING or Watch & Wait), in both directions, of the types approved under D-2 |
 | Entry | **D-3, amended (§10).** The executable price (ask for a BUY, bid for a SELL) must be inside the entry zone, checked again just before the order is sent; outside it, no trade. The confirmed rejection at the zone, using the existing bounce-version rejection rule on STP's zone. At the trigger, Stage B's read-only checks must pass for STP's own idea: the file is fresh and current, the rejection candle interacts with the zone, the catch-up shows no zone break, structure break or primary destination, and the entry is not at or beyond the zone-break price. When several opportunities qualify, the oldest lineage binds |
 | Stop | **D-4 B.** The bot closes on an hourly close at or beyond the zone-break price; the broker stop sits at the zone-break price plus STP's stop buffer |
-| Targets | **D-5.** The broker take profit at the primary destination. Half closes there and the rest runs to the extended destination with its stop at entry, when there is an extended destination; otherwise everything closes at the primary |
+| Targets | **D-5 (clarified in revision 3.1).** With an extended destination: the broker take profit is at the extended destination; AutoBot closes half the position at the primary destination, and the rest runs to the extended destination with its stop moved to the entry price. Without one: the broker take profit is at the primary destination and everything closes there. The half close happens once only. Before sending it, AutoBot reads the broker's position, so a half close the broker carried out late, or one sent just before a restart, is never sent again. After it, AutoBot reads the rest's broker stop and take profit, puts back either one if missing, and alerts the owner |
 | Break-even | **D-6.** Moved to the entry price when price reaches the intermediate destination. If the entry is already past it, or it equals the primary, break-even comes with the half close |
 | After entry | Plan frozen at entry. Closed by the bot on: a confirmed zone break (D-4), a 4-hour structure break, 20:30 UK, and big news if D-11a is chosen. SUPERSEDED or a later re-plan changes nothing. STP's levels changing at 00:00 UK cannot arise (§4) |
 | Duplicates | **D-8.** One trade per key `<lineage>#t<n>`: one per test of the zone. The key is kept in the order record and survives a restart. The order sender's integrity rules apply: an unsettled order blocks a repeat, a trade counts only on IG's confirmation, and orphans are reconciled |
@@ -322,7 +335,7 @@ decides to promote it.
 | D-2 | Which types trade: all three, or treat the countertrend reversal differently (it includes with-trend trades in an INDETERMINATE condition) | All three, no extra filter |
 | D-3 | Entry: (a) confirmed rejection; (b) a resting order at the zone; (c) (a) plus a minimum reward-to-risk ratio of 1.0 | (a), amended: the entry zone is a mandatory execution boundary (§10) |
 | D-4 | Stop: (B) bot closes on STP's hourly close, broker stop at the zone-break price plus STP's stop buffer; (A) touch stop at the zone-break price; (C) close only, with a far stop | (B), which approves the use of the provisional buffer setting |
-| D-5 | Targets: half at the primary destination and the rest to the extended one with its stop at entry, or all at the primary | Half and rest; all at the primary when there is no extended destination |
+| D-5 | Targets: half at the primary destination and the rest to the extended one with its stop at entry, or all at the primary | Half and rest; all at the primary when there is no extended destination. **Clarified (revision 3.1):** the broker take profit is at the extended destination, and AutoBot manages the 50% close at the primary |
 | D-6 | Break-even at the intermediate destination | Approve |
 | D-8 | One trade per test of a lineage, or one per lineage | Per test |
 | D-9 | STP trades skipped by the bounce's "close trades the other way" | Approve |
@@ -336,7 +349,7 @@ These points are settled:
 - **D-7:** withdrawn.
 - **The entry zone is a mandatory execution boundary:** the owner's amendment (§10).
 
-One new question is open, raised by the amendment: **D-13**, a fill outside the zone after a valid check (§10.5).
+The amendment raised one new question, **D-13**: a fill outside the zone after a valid check (§10.5). The owner approved option (a) on 7 December 2026.
 
 ---
 
@@ -416,8 +429,8 @@ Because every entry is inside the zone:
 - The amendment governs submission, so the trade is opened. The sender records IG's fill level and how far it is
   outside the zone.
 
-**D-13.**
-- **(a) Recommended:** keep the trade and record the fill's distance outside the zone, for review on the live demo.
+**D-13 (approved by the owner as (a), 7 December 2026).**
+- **(a) Approved:** keep the trade and record the fill's distance outside the zone, for review on the live demo.
 - **(b):** close it at once. This costs the spread a second time.
 
 An order that IG fills only at the zone's price or better (a limit order) would close the gap. That would change the
@@ -462,7 +475,10 @@ These are added to the tests of §5. The full existing suite must still pass unc
 
 1. **Example 1, STP-GBPUSD-20261125-0400-27 (SELL):**
    - the confirmed rejection triggers at 13089.1, inside the zone, so one order goes out;
-   - its stop is at the zone-break price plus the buffer, and its take profit is at 13050.
+   - its stop is at the zone-break price plus the buffer;
+   - its broker take profit is at the extended destination, 13037.3;
+   - AutoBot closes half at the primary destination, 13050, once only, and the rest keeps its broker stop and its
+     take profit at 13037.3 (revision 3.1).
 2. **Example 3, STP-GBPUSD-20261203-1000-95 (SELL):**
    - the confirmed rejection triggers at 12977.8, below the zone, so no order is sent;
    - the refusal is recorded "outside the entry zone", and no later order follows from that setup.
