@@ -1,6 +1,8 @@
-# The Structural Trade Planner as an independent strategy: design, revision 2 (7 December 2026)
+# The Structural Trade Planner as an independent strategy: design, revision 3 (7 December 2026)
 
-**Status:** design for the owner's approval. Nothing is built or deployed, and nothing in production was changed.
+**Status:** design approved by the owner on 7 December 2026, with the recommended option for each decision in §8,
+and amended by the owner the same day: the entry zone is a mandatory execution boundary (§10). Nothing is built or
+deployed, and nothing in production was changed. Implementation still waits for the owner's go-ahead.
 
 **No backtest.** No profitability backtest or parameter optimisation was done. The figures below are counts taken
 from STP's own records and from the stored 5-minute candles. They show how the design's rules behave. They say
@@ -12,7 +14,13 @@ nothing about whether the trades would make money.
 - `ONE_SIGNAL_ONE_TRADE` off;
 - `OPPOSITE_POSITION_RULE` off.
 
-**Changes from revision 1:**
+**Changes in revision 3 (owner's amendment, 7 December 2026):**
+- the entry zone is a mandatory execution boundary, checked again on the executable price just before the order
+  is sent (§10);
+- acceptance tests for it, technical and functional (§11);
+- §3, §7 and §8 updated to match. Every other approved decision is unchanged.
+
+**Changes in revision 2:**
 - answers to the owner's five questions of 7 December (§1 to §5);
 - the 20:30 UK close every day is now fixed, and the Friday-only option is gone;
 - the old D-7 (STP's levels changing at 00:00 UK) is withdrawn, because no STP trade is open at 00:00 UK;
@@ -211,6 +219,10 @@ about 4 pips of risk to every row.
 There is no evidence for or against (c), and the brief rules out speculative restrictions, so it is offered only
 as the owner's choice.
 
+**Revision 3:** (a) was approved, and the owner then made the entry zone a mandatory boundary (§10). A confirmed
+entry that lands past the near edge, as in example 3, is no longer taken. Every STP entry is now inside its zone,
+which bounds the worst case set out above (§10.4).
+
 ---
 
 ## 4. The daily close at 20:30 UK (owner's instruction, adopted)
@@ -291,7 +303,7 @@ decides to promote it.
 | Element | Rule |
 |---|---|
 | Opportunities | Live STP lifecycle opportunities (WAITING or Watch & Wait), in both directions, of the types approved under D-2 |
-| Entry | **D-3.** The confirmed rejection at the zone, using the existing bounce-version rejection rule on STP's zone. At the trigger, Stage B's read-only checks must pass for STP's own idea: the file is fresh and current, the rejection candle interacts with the zone, the catch-up shows no zone break, structure break or primary destination, and the entry is not at or beyond the zone-break price. When several opportunities qualify, the oldest lineage binds |
+| Entry | **D-3, amended (§10).** The executable price (ask for a BUY, bid for a SELL) must be inside the entry zone, checked again just before the order is sent; outside it, no trade. The confirmed rejection at the zone, using the existing bounce-version rejection rule on STP's zone. At the trigger, Stage B's read-only checks must pass for STP's own idea: the file is fresh and current, the rejection candle interacts with the zone, the catch-up shows no zone break, structure break or primary destination, and the entry is not at or beyond the zone-break price. When several opportunities qualify, the oldest lineage binds |
 | Stop | **D-4 B.** The bot closes on an hourly close at or beyond the zone-break price; the broker stop sits at the zone-break price plus STP's stop buffer |
 | Targets | **D-5.** The broker take profit at the primary destination. Half closes there and the rest runs to the extended destination with its stop at entry, when there is an extended destination; otherwise everything closes at the primary |
 | Break-even | **D-6.** Moved to the entry price when price reaches the intermediate destination. If the entry is already past it, or it equals the primary, break-even comes with the half close |
@@ -302,13 +314,13 @@ decides to promote it.
 
 ---
 
-## 8. Decisions for the owner
+## 8. Decisions (approved by the owner, 7 December 2026: the recommended option in each row)
 
-| # | Decision | Recommendation |
+| # | Decision | Recommendation (approved) |
 |---|---|---|
 | D-1 | Scope: STP's three lifecycle types only. The technical forecaster's range and breakout kinds stay out | Approve |
 | D-2 | Which types trade: all three, or treat the countertrend reversal differently (it includes with-trend trades in an INDETERMINATE condition) | All three, no extra filter |
-| D-3 | Entry: (a) confirmed rejection; (b) a resting order at the zone; (c) (a) plus a minimum reward-to-risk ratio of 1.0 | (a) |
+| D-3 | Entry: (a) confirmed rejection; (b) a resting order at the zone; (c) (a) plus a minimum reward-to-risk ratio of 1.0 | (a), amended: the entry zone is a mandatory execution boundary (§10) |
 | D-4 | Stop: (B) bot closes on STP's hourly close, broker stop at the zone-break price plus STP's stop buffer; (A) touch stop at the zone-break price; (C) close only, with a far stop | (B), which approves the use of the provisional buffer setting |
 | D-5 | Targets: half at the primary destination and the rest to the extended one with its stop at entry, or all at the primary | Half and rest; all at the primary when there is no extended destination |
 | D-6 | Break-even at the intermediate destination | Approve |
@@ -322,6 +334,9 @@ decides to promote it.
 These points are settled:
 - **The 20:30 UK close every day:** the owner's instruction (§4).
 - **D-7:** withdrawn.
+- **The entry zone is a mandatory execution boundary:** the owner's amendment (§10).
+
+One new question is open, raised by the amendment: **D-13**, a fill outside the zone after a valid check (§10.5).
 
 ---
 
@@ -331,3 +346,132 @@ These points are settled:
 - Stage B and the alignment check: off, unchanged.
 - Every existing strategy's entries, filters, admission, limits, stops, targets and trade management (§5).
 - The order sender's and trade manager's execution-integrity rules.
+
+---
+
+## 10. The entry zone is a mandatory execution boundary (owner's amendment, 7 December 2026)
+
+### 10.1 The rule
+
+1. **A confirmed rejection is still required.** The existing bounce-version rejection rule must trigger at the
+   zone, as in D-3 (a).
+2. **The executable price must be inside the approved entry zone:**
+   - a **BUY** only when the **ask** (offer) is within the zone, low ≤ ask ≤ high;
+   - a **SELL** only when the **bid** is within the zone, low ≤ bid ≤ high.
+
+   Both edges count as inside.
+3. **The price is checked again immediately before the order goes out.** The order sender takes a fresh quote
+   inside its send lock, after the safety rules and before the order is recorded as "sending" and sent to IG.
+4. **If price is outside the zone, the trade is not opened.** The refusal is recorded with the price, the zone and
+   the side. Nothing is sent to IG.
+5. **No extending the zone and no chasing price:**
+   - The zone used is the bound opportunity's `entry_zone`, low to high, as STP published it at the trigger. It is
+     copied into the idea, and nothing widens it: no near-level allowance, no spread allowance and no buffer.
+   - A refused setup is finished. The bot does not wait for price to come back and does not send a later order
+     for the same setup.
+   - A trade can follow only from a **new, complete** confirmed rejection, while the opportunity is still live and
+     its key (D-8) is unused. A refusal does not use up the key, because no trade was opened.
+
+### 10.2 Where the check happens
+
+| Step | Check | Why there |
+|---|---|---|
+| Strategy, at the trigger | The trigger price is inside the zone on the executable side; if not, no idea is made (the reason is recorded) | So late confirmations are not offered at all |
+| Order sender, just before sending | The live quote (`quote()`: the newest streamed price, `None` if older than 60 seconds) is inside the zone: the ask for a BUY, the bid for a SELL. Without a quote the order is refused | The binding check. It catches price moving between the trigger and the send |
+
+How the check fits the existing path:
+- **Who it applies to.** It reads the zone from the idea's own context (`entry_zone`). Only STP ideas carry it, so
+  no existing strategy's orders are checked or changed.
+- **The stop distance.** The sender converts the structural stop price into a distance (`_stop_distance`) from the
+  **same quote** as the boundary check. The stop and the boundary therefore refer to the same price.
+
+### 10.3 The two sides of the price
+
+STP draws its zones on the chart price, which is the bid. That means:
+- **For a SELL,** the bid is the price checked, and it is also the price STP draws the zone on.
+- **For a BUY,** the ask is the price checked, and it sits one spread (about 1–1.5 pips) above the bid. A BUY can
+  therefore only open while the bid is at least one spread below the zone top. The zone is not moved or widened to
+  allow for this, as the amendment requires.
+
+### 10.4 What changes for the examples and for risk
+
+| Example | Confirmed trigger | Inside the zone on the executable side? | Result |
+|---|---|---|---|
+| 1. Corrective SELL, zone 13084.1–13093 | bid 13089.1 | Yes | Order may go out |
+| 2. Countertrend BUY, zone 12989.3–13000.5 | bid 12999.1, so ask about 13000.1–13000.6 | Only just. It depends on the spread at that moment | Opens only if the ask at sending is at or below 13000.5 |
+| 3. Pullback SELL, zone 12981.2–12991.8 | bid 12977.8, 3.4 pips below the zone | No | No trade: a late confirmation, not chased |
+
+Because every entry is inside the zone:
+- **Risk is bounded.** The most it can be is the zone width (at most 11.9 pips in STP's records), plus the 3-pip
+  break rule, plus the stop buffer (§2.3).
+- **Reward is at least** the distance from the near edge to the primary destination.
+- The case §3.3 warned about, risk growing pip for pip as a late entry runs past the near edge, can no longer
+  happen.
+
+### 10.5 After the check: slippage at IG (decision D-13)
+
+- Orders stay `MARKET` orders, sent exactly as the other strategies' orders are (no change to the order body).
+- IG may fill a market order a little away from the checked quote. A fill can therefore land just outside the zone
+  even though the check passed.
+- The amendment governs submission, so the trade is opened. The sender records IG's fill level and how far it is
+  outside the zone.
+
+**D-13.**
+- **(a) Recommended:** keep the trade and record the fill's distance outside the zone, for review on the live demo.
+- **(b):** close it at once. This costs the spread a second time.
+
+An order that IG fills only at the zone's price or better (a limit order) would close the gap. That would change the
+order body, which the other strategies share, so it is not proposed.
+
+---
+
+## 11. Acceptance tests for the entry boundary
+
+These are added to the tests of §5. The full existing suite must still pass unchanged.
+
+### 11.1 Technical tests (the order sender and the strategy, with a pretend IG; nobody is contacted)
+
+1. **A SELL with the bid inside the zone is sent:** at the low edge, in the middle and at the high edge (both edges
+   count).
+2. **A SELL with the bid outside the zone is refused, on either side:**
+   - nothing is sent to IG, and no "sending" record is written;
+   - a "safety refused" record gives the bid, the zone and the side.
+3. **A BUY is checked on the ask, not the bid.**
+   - Bid inside but ask above the top: refused.
+   - Ask at the top: sent.
+   - Ask below the bottom: refused.
+4. **The price is checked again at sending.** The quote is inside at the trigger and outside when `place()` runs:
+   the order is refused. The opposite case (outside at the trigger, back inside at sending) produces no idea,
+   because the strategy refuses at the trigger first. The sender reads the quote inside its lock after the safety
+   rules (shown by a counter on `quote()` calls).
+5. **No quote means no order.** When `quote()` returns `None` (no price for 60 seconds), the order is refused.
+6. **The zone is never extended:**
+   - an idea at 0.1 pips outside, and at the 3-pip near-level allowance outside, is refused;
+   - the zone used is the one copied into the idea, even if STP's file later widens or moves it.
+7. **No chasing:**
+   - after a refusal, later candles that come back into the zone send no order for the same setup;
+   - only a new, complete confirmed rejection makes a new idea;
+   - the refusal does not use up the opportunity's key (D-8).
+8. **The stop uses the same price:** the stop distance is computed from the same quote as the boundary check.
+9. **Other strategies are unaffected:** ideas without `entry_zone` in their context (every existing strategy) are
+   never checked by the boundary. Their orders are byte-for-byte the same as before.
+10. **A fill outside the zone (D-13 a):** IG fills a checked order outside the zone. The trade is kept, and the
+    record shows the fill level and its distance outside the zone.
+
+### 11.2 Functional tests (the real strategy, order sender and trade manager on recorded 5-minute candles, with a pretend IG whose quote follows each candle)
+
+1. **Example 1, STP-GBPUSD-20261125-0400-27 (SELL):**
+   - the confirmed rejection triggers at 13089.1, inside the zone, so one order goes out;
+   - its stop is at the zone-break price plus the buffer, and its take profit is at 13050.
+2. **Example 3, STP-GBPUSD-20261203-1000-95 (SELL):**
+   - the confirmed rejection triggers at 12977.8, below the zone, so no order is sent;
+   - the refusal is recorded "outside the entry zone", and no later order follows from that setup.
+3. **Example 2, STP-GBPUSD-20261207-1000-110 (BUY), run twice with different quotes at the trigger:**
+   - with an ask of 13000.5, the order is sent;
+   - with an ask of 13000.6, it is refused;
+   - the bid and the zone are the same in both runs.
+4. **Price moves away during sending:** in example 1, the pretend IG's quote is moved out of the zone between the
+   trigger and the send. No order is sent and nothing is opened at IG.
+5. **Reconciliation:** in every run, the bot's records, IG's positions and the order journal agree. There is no
+   order IG does not know about and no position the bot does not know about.
+
