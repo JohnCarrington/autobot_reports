@@ -134,3 +134,16 @@ Document: `phase5_trade_management_design_20261208.md`.
 | P5-D5 | REGIME_MANAGEMENT switch (off if left out), separate from REGIME_ADMISSION, needs MARKET_CONTEXT; deployment requested separately | Yes | Approved (owner, 8 Dec) |
 | P5-D6 | P5-FAC-1 to P5-FAC-9 as Phase 5's completion test | Yes | Approved (owner, 8 Dec) |
 
+## Phase 6 proposals (submitted 8 Dec 2026)
+
+Document: `phase6_exhaustion_reversal_design_20261208.md`.
+
+| ID | Question | Recommendation | Status |
+|---|---|---|---|
+| P6-D1 | X-1: the 4-hour journey gets the Phase 2 confirmations (J-6 to J-8), used in admission (continuation into its destination waits) and management (its destination for a journey trade with no hourly one) | Yes | Proposed |
+| P6-D2 | X-2: break-even on a developing reversal against a journey trade in profit (alternative: close) | Yes (break-even) | Proposed |
+| P6-D3 | No predictive exhaustion rule (travel, ADR, count, divergence or projection threshold), on the 4–6 Dec evidence | Yes | Proposed |
+| P6-D4 | The termination recorder: (a) keep it as research outside the programme until the owner reviews it, or (b) stop it | (a) | Proposed |
+| P6-D5 | Switch: inside REGIME_ADMISSION / REGIME_MANAGEMENT, or its own REGIME_EXHAUSTION (off if left out) | Its own switch | Proposed |
+| P6-D6 | P6-FAC-1 to P6-FAC-7 as Phase 6's completion test | Yes | Proposed |
+
