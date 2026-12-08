@@ -91,7 +91,7 @@ designed and approved there.
 | 3 | Market classification and transitions | **LIVE since 8 Dec 2026 11:24:45 UTC** (`d210374`, `MARKET_CONTEXT=on`), as the foundation of Phase 4 | A structural market regime (hourly layer + journey + 4-hour relation) with caused transitions, for strategy admission (Phase 4) in place of the 5-minute state | `phase3_classification_transitions_design_20261208.md` | Live; used by Phases 4 and 5 |
 | 4 | Strategy admission | **LIVE since 8 Dec 2026 11:24:45 UTC** (`d210374`, `REGIME_ADMISSION=on`, with Phases 1–3 via `MARKET_CONTEXT=on`) | Strategies admitted or refused by the Phase 3 regime through the existing admission path (`allowed()`), meeting RB-2, RB-3 and RB-5 and the Monday 7 / Tuesday 8 December acceptance examples, while keeping confirmed-breakout and trend trading (RB-6); applies to **all strategies including STP structural** (P4-Q1 decided); methodology requirements P4-R1 (rejection at the range boundary, entry positioned relative to it, no chasing, no arbitrary distance thresholds; no STP authority, C2 or universal trend restrictions) | `phase4_strategy_admission_design_20261208.md` | Live |
 | 5 | Intelligent trade management | **LIVE since 8 Dec 2026 14:36:41 UTC** (`7a19335`, `REGIME_MANAGEMENT=on`) | Each trade's structural premise, destination and invalidation recorded at entry; managed on the context's confirmed events: half close and break-even at arrival, close on rejection at the destination or on the premise's invalidation (existing paths, tighten only) | `phase5_trade_management_design_20261208.md`; implementation: `phase5_implementation_20261208.md`; deployment: `deployment_request_phase5_20261208.md` | Live; first structural action to be reported |
-| 6 | Exhaustion and reversal integration | **Design submitted, awaiting approval** (8 Dec 2026) | Confirmed structural evidence only (no predictive exhaustion: P6-D3). X-1: the 4-hour journey gets the Phase 2 confirmations, used in admission (continuation into its destination waits) and management (its destination for a journey trade with no hourly one). X-2: break-even on a developing reversal against a journey trade in profit | `phase6_exhaustion_reversal_design_20261208.md` | Owner's decisions P6-D1 to P6-D6 |
+| 6 | Exhaustion and reversal integration | **Built and verified (`9fa2f58`); deployment requested** (8 Dec 2026) | Confirmed structural evidence only (no predictive exhaustion: P6-D3). X-1: the 4-hour journey gets the Phase 2 confirmations, used in admission (continuation into its destination waits) and management (its destination for a journey trade with no hourly one). X-2: break-even on a developing reversal against a journey trade in profit | `phase6_exhaustion_reversal_design_20261208.md` | Owner's deployment approval |
 
 ## Phase 1: status
 
@@ -192,7 +192,12 @@ designed and approved there.
   - The remaining gaps: X-1, the 4-hour journey's confirmations (its arrival flag flickers today), in admission and
     management; X-2, break-even on a developing reversal.
   - The termination recorder and PD-08: P6-D4.
-- **Awaiting:** the owner's decisions P6-D1 to P6-D6. Nothing is built.
+- **8 Dec, approval:** P6-D1 to P6-D6 approved: break-even at a developing reversal; the recorder kept as research
+  outside the programme; its own switch `REGIME_EXHAUSTION`.
+- **8 Dec, implementation:** `phase6_implementation_20261208.md`. Commit `9fa2f58`; suite 3,281 passed; P6-FAC-1 to
+  P6-FAC-7 pass. The 4-hour map is re-planned at 4-hour closes (+45 s start-up), and a stale 4-hour rejection was fixed
+  so Friday's trend sells stay admitted.
+- **8 Dec, deployment requested:** `deployment_request_phase6_20261208.md`.
 
 ## Items handed to later phases
 
