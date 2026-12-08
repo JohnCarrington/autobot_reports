@@ -126,3 +126,32 @@ With the switch off, the new code behaves as `d210374` (P5-FAC-1).
 
 Deploy `7a19335` to `/opt/autobot` by steps 1–5, adding `REGIME_MANAGEMENT=on`, for the owner to restart
 `autobot-prices`.
+
+---
+
+## 7. Deployed (8 December 2026)
+
+**Owner's approval:** "Approved, proceed with the deployment steps".
+
+**Steps 1–5 (about 14:35 UTC):**
+- `/opt/autobot` was re-checked: `d210374`, no tracked changes, and the fast-forward was clean.
+- Tag `pre-deploy-regime-management-20261208` created at `d210374` and pushed.
+- `.env` backed up as `.env.bak-20261208-regime-management`.
+- `deploy-23nov` fast-forwarded to `7a19335` and pushed.
+- `.env` +2 lines: a comment and `REGIME_MANAGEMENT=on`. The production loader reads `REGIME_MANAGEMENT`,
+  `MARKET_CONTEXT` and `REGIME_ADMISSION` as on and `STP_AUTHORISES_ENTRIES` as off.
+
+**Owner's restart: LIVE from 14:36:41 UTC as PID 1893656.**
+
+### Post-deploy checks (14:47 UTC)
+
+| Check | Result |
+|---|---|
+| Service | Active, PID 1893656. No traceback, error or warning since the restart |
+| No warning | No "... on but MARKET_CONTEXT is off"; no "Market context not updated" |
+| Start-up | Context start-up line at 14:37:54 (about 73 s), then the IG login. "Trading ON: 0 open trade(s) taken over" at 14:38:09 |
+| Context and admission | `current.json` updated at the 14:40 candle. The 14:40 range trade sell was refused with the regime's reason ("regime RANGING 12977.1-13007: ...") |
+| Matches the replay | The context at 14:40, worked out from the stored candles, equals the live `current.json`: RANGING 12977.1–13007.0; the latest edge event rejected at the top, Major 12999.1–13010.1 (14:20, test 3); the up journey REJECTED; hourly ranging 12977.1–13007.0 |
+| Taken-over trades | None, so no trade without a premise |
+| First new trade and first structural action | **Not yet: no trade has opened since the restart.** The opened record will carry "premise: ...", and a structural action shows as a trade-manager decision starting "structure:" |
+| Unchanged | STP structural's code is identical to `d210374`, and it gets no premise. Existing exits are unchanged |
