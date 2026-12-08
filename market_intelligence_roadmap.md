@@ -1,7 +1,7 @@
 # Market intelligence and trading profitability: roadmap and phase status
 
 **Maintained file.** It is updated at every phase change. Decisions are in `market_intelligence_decision_register.md`.
-**Last updated:** Tuesday 8 December 2026 (Phases 1 and 2 built and functionally verified, awaiting integration; Phase 3 design submitted; ranging-market requirements and the 8 December examples added).
+**Last updated:** Tuesday 8 December 2026 (Phases 1, 2 and 3 built and functionally verified, awaiting integration; ranging-market requirements PD-09 with the 7–8 December examples; Phase 4 design submitted).
 
 ## Objective
 
@@ -69,6 +69,7 @@ designed and approved there.
 | Mon 13:15 | bounce 5m | buy | trend down | RANGING | 29 | Location rule decides | The lower third, 5 pips above the support zone 12972.8–12981.9 |
 | Mon 15:58 | level reversal | sell | emerging trend down | RANGING | 41 | Refuse | Mid-range |
 | Mon 17:10 | breakout | buy | emerging trend up | RANGING 12975.3–13020.5 | 58 | Refuse | No confirmed breakout |
+| **Tue 09:22** | STP structural | buy 12989.2 | emerging trend down | RANGING 12975.3–13007.0 | 38 | **Refuse** | After the 13th rejection at support (09:15), but entered 1.3 pips inside the Major zone 12987.9–12997.9 above it: chasing (added 8 Dec, Phase 4 design §5) |
 
 **Legitimate trend trading that must be preserved (RB-6):**
 - **Fri 4 Dec 05:35:** a confirmed hourly breakout down (EMERGING down, with the 4-hour journey). The trend sells
@@ -87,8 +88,8 @@ designed and approved there.
 |---|---|---|---|---|---|
 | 1 | Market context and timeframe hierarchy | **Built and functionally verified, awaiting integration** (8 Dec 2026; branch `market-context-phase1`; no separate deployment, P1-D8) | The Market Analyser publishes a layered, persistent market context in the price service, before the trading engine, on every 5-minute candle (`analyser.context.current`). Phases 2–6 read it in trading decisions | `phase1_market_context_timeframes_20261208.md`; implementation: `phase1_implementation_20261208.md` | Goes live with the first Phase 4 or 5 consumer |
 | 2 | Price journey and projected destination | **Built and functionally verified, awaiting integration** (8 Dec 2026; branch `market-context-phase1`) | The journey's origin, distance, destination, remaining travel, arrival, continuation, rejection and invalidation, in the context, read by admission (Phase 4) and trade management (Phase 5) | `phase2_price_journey_design_20261208.md`; implementation: `phase2_implementation_20261208.md` | Goes live with Phase 1 and the first Phase 4 or 5 consumer |
-| 3 | Market classification and transitions | **Approved 8 Dec 2026 (P3-D1 to P3-D5, with P3-FAC-9 to P3-FAC-12); in implementation** on branch `market-context-phase1` | A structural market regime (hourly layer + journey + 4-hour relation) with caused transitions, for strategy admission (Phase 4) in place of the 5-minute state | `phase3_classification_transitions_design_20261208.md` | Implementation and P3-FAC-1 to P3-FAC-12 |
-| 4 | Strategy admission | Not started (needs approval) | Strategies admitted or refused by the Phase 3 regime through the existing admission path (`allowed()`), meeting RB-2, RB-3 and RB-5 and the Monday 7 / Tuesday 8 December acceptance examples, while keeping confirmed-breakout and trend trading (RB-6); applies to **all strategies including STP structural** (P4-Q1 decided); methodology requirements P4-R1 (rejection at the range boundary, entry positioned relative to it, no chasing, no arbitrary distance thresholds; no STP authority, C2 or universal trend restrictions) | — | — |
+| 3 | Market classification and transitions | **Built and functionally verified, awaiting integration** (8 Dec 2026; branch `market-context-phase1`) | A structural market regime (hourly layer + journey + 4-hour relation) with caused transitions, for strategy admission (Phase 4) in place of the 5-minute state | `phase3_classification_transitions_design_20261208.md` | Implementation: `phase3_implementation_20261208.md`. Goes live with Phase 4 |
+| 4 | Strategy admission | **Design submitted, awaiting approval** (8 Dec 2026) | Strategies admitted or refused by the Phase 3 regime through the existing admission path (`allowed()`), meeting RB-2, RB-3 and RB-5 and the Monday 7 / Tuesday 8 December acceptance examples, while keeping confirmed-breakout and trend trading (RB-6); applies to **all strategies including STP structural** (P4-Q1 decided); methodology requirements P4-R1 (rejection at the range boundary, entry positioned relative to it, no chasing, no arbitrary distance thresholds; no STP authority, C2 or universal trend restrictions) | `phase4_strategy_admission_design_20261208.md` | Owner's decisions P4-D1 to P4-D7 |
 | 5 | Intelligent trade management | Not started (needs approval) | Open trades managed by the context (arrival at a barrier, change of regime) to keep profits | — | — |
 | 6 | Exhaustion and reversal integration | Not started (needs approval) | Exhaustion and reversal evidence used in admission and management | — | — |
 
@@ -135,7 +136,24 @@ designed and approved there.
   - on 4–8 December, 16 regime changes against the analyser's 87.
 - **8 Dec, amended for PD-09:** the Tuesday 8 December 07:45 example and P3-FAC-9 to P3-FAC-12 (range boundaries,
   no trend from moves within the range, genuine breakouts, what Phase 4 needs at each acceptance example).
-- **8 Dec, approval:** P3-D1 to P3-D5 approved, including P3-FAC-9 to P3-FAC-12 (owner's confirmation). Implementation under way.
+- **8 Dec, approval:** P3-D1 to P3-D5 approved, including P3-FAC-9 to P3-FAC-12 (owner's confirmation).
+- **8 Dec, implementation:** built on branch `market-context-phase1` (`analyser/regime.py`). P3-FAC-1 to P3-FAC-12
+  pass. See `phase3_implementation_20261208.md`. Status: **built and functionally verified, awaiting integration**.
+  Phase 4 is designed next, for approval, carrying PD-09, P4-Q1 and P4-R1.
+
+## Phase 4: status
+
+- **8 Dec, design submitted:** `phase4_strategy_admission_design_20261208.md`.
+  - Reasons are added in the existing `allowed()`; no new mechanism.
+  - In RANGING, continuation strategies are refused.
+  - A rejection strategy (STP structural included) needs the range's latest edge event at its boundary, testing or
+    rejected.
+  - Its entry must be in the band before the first inner Major or Moderate zone: no chasing, no new number.
+  - The same rule applies at a journey's destination (P4-D3).
+  - TREND, EMERGING and CORRECTION are unchanged.
+  - Switch `REGIME_ADMISSION`.
+  - All 23 entries of 4–8 December give the expected result.
+- **Awaiting:** the owner's decisions P4-D1 to P4-D7. Nothing is built.
 
 ## Items handed to later phases
 
