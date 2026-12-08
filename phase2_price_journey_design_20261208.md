@@ -1,7 +1,9 @@
 # Phase 2 design: price journey and projected destination
 
 **Programme:** Market intelligence and trading profitability (`market_intelligence_roadmap.md`)
-**Phase:** 2 of 6. **Status:** design for the owner's approval. **Nothing is built.**
+**Phase:** 2 of 6. **Status:** approved (P2-D1 to P2-D6, 8 December 2026) and built. The implementation note
+`phase2_implementation_20261208.md` §3 corrects some of the hand-worked figures in section 4 below (test numbers,
+Monday's rejection time) and makes four rules precise (P2-I1 to P2-I4).
 **Date:** Tuesday 8 December 2026.
 **Builds on:** Phase 1, the Market Context (`phase1_market_context_timeframes_20261208.md`,
 `phase1_implementation_20261208.md`). Phase 1 is built and functionally verified, and awaits integration (P1-D8).

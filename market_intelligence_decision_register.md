@@ -20,6 +20,7 @@ Status values:
 | PD-05 | 8 Dec 2026 | No wholesale redesign, no speculative trading restrictions, no profitability backtesting, no parameter optimisation | Owner | Decided |
 | PD-06 | 8 Dec 2026 | Begin Phase 1 only. Later phases need approval. Do not change production | Owner | Decided |
 | PD-07 | 8 Dec 2026 | Keep the roadmap, phase status and this register in the reports repository, on main | Owner | Decided |
+| PD-09 | 8 Dec 2026 | **Ranging-market requirements RB-1 to RB-6** (roadmap): recognise and keep the range boundaries; sell at resistance after rejection; buy at support after rejection; moves within the range are not new trends; no trend-continuation trades merely because price moves toward the opposite boundary; recognise genuine breakouts. This morning's two sells (Tue 8 Dec 07:45) and Monday 7 December's trades are functional acceptance examples for Phases 3 and 4. The completed implementation must prevent this type of entry while preserving legitimate trend trading. No separate admission mechanism; no production change now | Owner | Decided |
 | PD-08 | 8 Dec 2026 | **Integration requirement.** No observation-only or shadow-mode capability that is never integrated into trading. Phase 1 is the foundation of the improved Market Analyser, built so later phases consume its context in trading decisions. Temporary isolation during development and testing is acceptable; permanent observation-only operation is not. Every phase must improve how AutoBot trades in operation. No open-ended observation periods and no extra research or validation phases | Owner | Decided |
 
 ## Carried forward
@@ -73,4 +74,36 @@ builds on the Phase 1 context, reuses existing analysis, and has no recorder, sh
 | P2-D4 | A same-direction confirmation after a pause or rejection resumes the same journey (keeps its origin and the zone's test count) | Yes | Approved (owner, 8 Dec) |
 | P2-D5 | The journey is part of the Market Context, with no switch, file or process of its own; it goes live with Phase 1 and the first Phase 4 or 5 consumer | Yes | Approved (owner, 8 Dec) |
 | P2-D6 | P2-FAC-1 to P2-FAC-10 as Phase 2's completion test | Yes | Approved (owner, 8 Dec) |
+
+## Phase 2: implementation decisions (8 Dec 2026)
+
+Document: `phase2_implementation_20261208.md` §3 and §4.
+
+| ID | Decision | By | Status |
+|---|---|---|---|
+| P2-I1 | The primary destination is the first Major zone not yet behind price: ahead of it **or containing it** (Friday 13:35: the continuation ended inside the next zone). The 4-hour journey keeps the planner's "wholly ahead" | Claude, under P2-D2 | Implemented; for the owner's review |
+| P2-I2 | Rejection: after arrival, 2 closes back beyond the near edge **outside the 3-pip arrival distance**. Without it, a touch from just below followed by closes just below would read as a rejection (Mon 08:10). Monday's rejection is therefore 09:40, not 09:25 | Claude, under P2-D3 | Implemented; for the owner's review |
+| P2-I3 | Continuation counts closes beyond the far edge whether or not the journey was marked as arrived (price can cross a zone in one candle or after a rejection) | Claude, under P2-D3 | Implemented; for the owner's review |
+| P2-I4 | An hourly false breakout sets REJECTED at the range boundary but does not cancel the destination's own arrival, continuation or rejection | Claude, under P2-D1 | Implemented; for the owner's review |
+| P2-I5 | Start-up time: the journey's arrivals and rejections are worked out again from its creation (38 s on Monday 10:00, during Friday's journey). Options: (a) accept, (b) resume from `current.json` | Owner: (a) | Decided (owner, 8 Dec): accept the start-up time |
+
+## Phase 3 decisions (submitted and approved 8 Dec 2026)
+
+Document: `phase3_classification_transitions_design_20261208.md`.
+
+| ID | Question | Recommendation | Status |
+|---|---|---|---|
+| P3-D1 | Adopt the regimes and rules R-1 to R-6 (hourly layer decides the family, the journey refines it, the 4-hour journey qualifies it, the 5-minute state is timing only; every transition carries its cause) | Yes | Approved (owner, 8 Dec) |
+| P3-D2 | Inside RANGING, arrivals and rejections at an edge do not change the regime | Yes | Approved (owner, 8 Dec) |
+| P3-D3 | Publish the R-7 map to the five state names as a proposal for Phase 4 | Yes | Approved (owner, 8 Dec) |
+| P3-D4 | Q1, Q2 covered; Q3, Q4 withdrawn (PD-08); S1–S4 superseded; F-7 resolved for classification | Yes | Approved (owner, 8 Dec) |
+| P3-D5 | P3-FAC-1 to P3-FAC-8 as Phase 3's completion test | Yes | Approved (owner, 8 Dec), including P3-FAC-9 to P3-FAC-12 (confirmed by the owner) |
+
+## Phase 4 questions recorded early (8 Dec 2026)
+
+| ID | Question | Context | Status |
+|---|---|---|---|
+| P4-Q1 | Do the ranging-market requirements apply to **STP structural**'s own entries? | One of this morning's two sells was STP structural, selling its own SELL zone 12989.9–13000.9 after a confirmed rejection, at mid-range by the regime. On 7 December the owner decided STP structural is not governed by the analyser's state (D-10; it has its own direction model; CF-03). Applying RB-2 to it would give the analyser's regime a say over STP's own entries. That reverses D-10 for STP structural; it does not give STP authority over others (PD-03) | **Decided (owner, 8 Dec): the ranging-market requirements apply to all strategies, including STP structural.** Being inside an approved STP entry zone does not justify an entry in the middle of an established range. This does not reinstate STP directional authority or C2 structural alignment |
+| P4-Q2 | Consequence of RB-5: refusing trend continuation inside a confirmed range also refuses winners like Mon 06:20 and 08:02 (EMA pullback) and Fri 4 Dec 01:08 (slow grind) | Stated by the owner's requirement; recorded so it is visible | Noted |
+| P4-R1 | Requirements for the Phase 4 admission methodology (owner, 8 Dec): in a confirmed ranging market, a SELL must be associated with rejection at the range's **resistance boundary** and a BUY with rejection at its **support boundary**; the entry must still be appropriately positioned relative to that boundary (**do not chase price after rejection**); moves within the range are not new trends; genuine breakouts stay tradable. The precise method uses the existing structural analysis, **not arbitrary distance thresholds**. It must not reinstate STP directional authority, C2 structural alignment, or universal restrictions on legitimate trend trading | Owner | Decided: to be designed in Phase 4 |
 
