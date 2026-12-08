@@ -121,3 +121,16 @@ Document: `phase4_strategy_admission_design_20261208.md`.
 | P4-D6 | REGIME_ADMISSION switch (off if left out), needs MARKET_CONTEXT; Phases 1–4 deployed together on a separate request | Yes | Approved (owner, 8 Dec) |
 | P4-D7 | P4-FAC-1 to P4-FAC-9 as Phase 4's completion test | Yes | Approved (owner, 8 Dec) |
 
+## Phase 5 proposals (submitted 8 Dec 2026)
+
+Document: `phase5_trade_management_design_20261208.md`.
+
+| ID | Question | Recommendation | Status |
+|---|---|---|---|
+| P5-D1 | M-1: record each trade's premise, destination and invalidation at entry from the admission context | Yes | Proposed |
+| P5-D2 | M-2: at arrival at the destination, half close plus break-even (alternative: break-even only) | Yes (half close plus break-even) | Proposed |
+| P5-D3 | M-3 and M-4: close on rejection at the destination and on the premise's invalidation | Yes | Proposed |
+| P5-D4 | M-7: STP structural keeps its own exits, outside Phase 5 | Yes | Proposed |
+| P5-D5 | REGIME_MANAGEMENT switch (off if left out), separate from REGIME_ADMISSION, needs MARKET_CONTEXT; deployment requested separately | Yes | Proposed |
+| P5-D6 | P5-FAC-1 to P5-FAC-9 as Phase 5's completion test | Yes | Proposed |
+

@@ -1,7 +1,7 @@
 # Market intelligence and trading profitability: roadmap and phase status
 
 **Maintained file.** It is updated at every phase change. Decisions are in `market_intelligence_decision_register.md`.
-**Last updated:** Tuesday 8 December 2026 (Phases 1, 2 and 3 built and functionally verified, integrated by Phase 4; ranging-market requirements PD-09 with the 7–8 December examples; Phases 1–4 LIVE since 11:24:45 UTC).
+**Last updated:** Tuesday 8 December 2026 (Phases 1, 2 and 3 built and functionally verified, integrated by Phase 4; ranging-market requirements PD-09 with the 7–8 December examples; Phases 1–4 LIVE since 11:24:45 UTC; Phase 5 design submitted).
 
 ## Objective
 
@@ -90,7 +90,7 @@ designed and approved there.
 | 2 | Price journey and projected destination | **Built and functionally verified, awaiting integration** (8 Dec 2026; branch `market-context-phase1`) | The journey's origin, distance, destination, remaining travel, arrival, continuation, rejection and invalidation, in the context, read by admission (Phase 4) and trade management (Phase 5) | `phase2_price_journey_design_20261208.md`; implementation: `phase2_implementation_20261208.md` | Goes live with Phase 1 and the first Phase 4 or 5 consumer |
 | 3 | Market classification and transitions | **Built and functionally verified, awaiting integration** (8 Dec 2026; branch `market-context-phase1`) | A structural market regime (hourly layer + journey + 4-hour relation) with caused transitions, for strategy admission (Phase 4) in place of the 5-minute state | `phase3_classification_transitions_design_20261208.md` | Implementation: `phase3_implementation_20261208.md`. Goes live with Phase 4 |
 | 4 | Strategy admission | **LIVE since 8 Dec 2026 11:24:45 UTC** (`d210374`, `REGIME_ADMISSION=on`, with Phases 1–3 via `MARKET_CONTEXT=on`) | Strategies admitted or refused by the Phase 3 regime through the existing admission path (`allowed()`), meeting RB-2, RB-3 and RB-5 and the Monday 7 / Tuesday 8 December acceptance examples, while keeping confirmed-breakout and trend trading (RB-6); applies to **all strategies including STP structural** (P4-Q1 decided); methodology requirements P4-R1 (rejection at the range boundary, entry positioned relative to it, no chasing, no arbitrary distance thresholds; no STP authority, C2 or universal trend restrictions) | `phase4_strategy_admission_design_20261208.md` | Implementation: `phase4_implementation_20261208.md`. Deployment of Phases 1–4 together: owner's approval |
-| 5 | Intelligent trade management | Not started (needs approval) | Open trades managed by the context (arrival at a barrier, change of regime) to keep profits | — | — |
+| 5 | Intelligent trade management | **Design submitted, awaiting approval** (8 Dec 2026) | Each trade's structural premise, destination and invalidation recorded at entry; managed on the context's confirmed events: half close and break-even at arrival, close on rejection at the destination or on the premise's invalidation (existing paths, tighten only) | `phase5_trade_management_design_20261208.md` | Owner's decisions P5-D1 to P5-D6 |
 | 6 | Exhaustion and reversal integration | Not started (needs approval) | Exhaustion and reversal evidence used in admission and management | — | — |
 
 ## Phase 1: status
@@ -168,6 +168,16 @@ designed and approved there.
     (RANGING 12977.1–13007.0 at 11:30).
   - Finding: the start-up pass delays the IG login by about 90 s (request §7).
   - Phase 5 is designed only with approval.
+
+## Phase 5: status
+
+- **8 Dec, design submitted:** `phase5_trade_management_design_20261208.md`.
+  - Rules M-1 to M-7: the premise is recorded at entry.
+  - Arrival at the destination gives a half close plus break-even. Rejection there, or the premise invalidated,
+    closes the trade. Continuation does nothing.
+  - Existing paths only; tighten only. STP structural keeps its own exits. Switch `REGIME_MANAGEMENT`.
+  - Live example: Tuesday 11:06 level reversal buy (rejected at the destination at 11:15; stopped at 11:44).
+- **Awaiting:** the owner's decisions P5-D1 to P5-D6. Nothing is built.
 
 ## Items handed to later phases
 
