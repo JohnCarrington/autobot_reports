@@ -147,3 +147,8 @@ Document: `phase6_exhaustion_reversal_design_20261208.md`.
 | P6-D5 | Switch: inside REGIME_ADMISSION / REGIME_MANAGEMENT, or its own REGIME_EXHAUSTION (off if left out) | Its own switch | Approved (owner, 8 Dec): own switch REGIME_EXHAUSTION |
 | P6-D6 | P6-FAC-1 to P6-FAC-7 as Phase 6's completion test | Yes | Approved (owner, 8 Dec) |
 
+## Phase 6 deployment (8 Dec 2026)
+
+| ID | Decision | By | Status |
+|---|---|---|---|
+| P6-DEP | Phase 6 is complete, awaiting deployment (`9fa2f58`), and is not deployed separately. RT-1 to RT-3 (approved in another session) take priority. Integrate both branches with every approved function and independent switch kept, conflicts resolved without unrelated changes. Run the combined technical and functional acceptance tests and the full suite, then present one consolidated deployment request. No additional research, backtesting or unrelated development | Owner | Decided |

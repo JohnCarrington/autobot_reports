@@ -1,5 +1,8 @@
 # Deployment request: exhaustion and reversal by confirmed structure (market intelligence Phase 6)
 
+**Superseded (owner, 8 Dec 2026):** Phase 6 is not deployed separately. It goes in one consolidated deployment request
+with the range trading corrections RT-1 to RT-3, after integration and a full suite. Kept for reference.
+
 **For:** the owner's approval. **Nothing has been deployed.**
 **Date:** Tuesday 8 December 2026.
 **What:** Phase 6 (P6-D1 to P6-D6), behind `REGIME_EXHAUSTION`:
