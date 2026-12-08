@@ -159,3 +159,19 @@ Document: `phase6_exhaustion_reversal_design_20261208.md`.
 |---|---|---|---|
 | P-STP-IND | **Supersedes P4-Q1.** The owner reversed P4-Q1 as an error. STP structural stays independent of the Market Intelligence programme, the range trading corrections included: no regime-based admission (Phase 4), no range-boundary or entry-band restriction by the Market Analyser, no Phase 5 trade management, no Phase 6 exhaustion or reversal restriction, no RT-1, RT-2 or RT-3 intervention. It keeps its own recommendation, rejection confirmation, entry-zone, invalidation, stop, target and trade-management rules, and the account-wide risk, news and trading-hours controls. STP has no directional authority over other strategies (STP_AUTHORISES_ENTRIES and C2 stay off). Every other strategy stays subject to the approved rules. In the consolidated release, with technical and functional tests showing STP structural trades whatever the analyser's classification. No change to STP's own methodology, no unrelated change, no backtest, no separate deployment | Owner | Decided; implemented on `market-context-phase1` for the consolidated release |
 
+
+## Range trading corrections (8 Dec 2026)
+
+Document: `range_trading_corrections_design_20261208.md`. They follow the 8 Dec investigation into no trades after the
+Phase 5 restart. Built on branch `range-trading-corrections`, from `7a19335`. They are kept separate from Phase 6, then
+integrated into the consolidated release (P6-DEP).
+
+| ID | Question | Recommendation | Status |
+|---|---|---|---|
+| RT-D1 | RT-1: in a confirmed range (regime RANGING), A-2 replaces the 5-minute state table for the rejection strategies; unchanged in every other regime and with no context (revises P4-D5 for RANGING only) | Yes | Approved (owner, 8 Dec) |
+| RT-D2 | RT-2: the range trade also enters at the next candle's open after the regime's confirmed edge rejection, once per edge test, never sent late, subject to every existing admission and execution check | Yes | Approved (owner, 8 Dec) |
+| RT-D3 | RT-3: the band never ends inside the edge's own reach (the rejection line) | Yes, in A-2 and A-3 | Approved (owner, 8 Dec) **for ranging markets only**: not at journey destinations |
+| RT-D4 | One switch each, off if left out, each needing REGIME_ADMISSION: RANGE_REGIME_TIMING, EDGE_ENTRY, EDGE_REACH | Yes | Approved (owner, 8 Dec) |
+| RT-D5 | RT-FAC-1 to RT-FAC-9 as the completion test | Yes | Approved (owner, 8 Dec), with **executable prices**: the offer for a buy, the bid for a sell, spread included. Today's 15:15 buy is 12986.7, not 12985.8. The edge entry's band is checked at its executable price |
+| RT-D6 | The range trade's Bollinger-band exit against its structural destination (O-1) | Design separately | Approved (owner, 8 Dec): a separate design, **not to be implemented until separately approved** |
+| RT-REQ | Preserve the approved refusals of Tue 07:45 and Tue 09:22; keep the protections against chasing, mid-range entries and trend continuation inside a range; keep trend trading outside confirmed ranges; no unrelated refactoring, features, backtests, optimisation or production changes | Owner | Decided (8 Dec). **Interaction with P-STP-IND:** on `range-trading-corrections` the Tue 07:45 and 09:22 refusals hold, the STP structural ones by Phase 4 itself. RT never intervenes on STP structural (guard added for P-STP-IND). Under P-STP-IND, the consolidated release admits the two STP structural entries (07:45 sell, 09:22 buy); the 07:45 level reversal sell stays refused. Raised with the owner |
