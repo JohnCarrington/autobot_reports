@@ -226,3 +226,36 @@ Phase 6 is on.
 
 Deploy `f01367a` to `/opt/autobot` by steps 1–5, adding `REGIME_EXHAUSTION=on`, `RANGE_REGIME_TIMING=on`,
 `EDGE_ENTRY=on` and `EDGE_REACH=on` to `.env`, for the owner to restart `autobot-prices`.
+
+---
+
+## 7. Deployed (8 December 2026)
+
+**Approved by the owner, 8 December 2026. LIVE since 22:02:49 UTC** (`autobot-prices` PID 1906008, restarted by the
+owner). **Development frozen** after verification (owner, 8 December 2026).
+
+| Item | Result |
+|---|---|
+| Commit | `/opt/autobot` branch `deploy-23nov` fast-forwarded `7a19335` → **`f01367a`**, pushed |
+| Undo point | Tag `pre-deploy-consolidated-20261208` at `7a19335` (pushed); `.env.bak-20261208-consolidated` |
+| `.env` | Against the backup: exactly four lines added, with their comments: `REGIME_EXHAUSTION=on`, `RANGE_REGIME_TIMING=on`, `EDGE_ENTRY=on`, `EDGE_REACH=on`. Every existing setting is unchanged |
+
+### Post-deploy checks
+
+| Check | Result |
+|---|---|
+| Service health | **Pass.** Active, new PID 1906008, started at 22:02:49 from `/opt/autobot` at `f01367a`. No traceback or error. The store check at start-up found 0 problems and 0 new gaps |
+| IG connectivity | **Pass.** Logged in at 22:04:47 (IG demo account; the default account unchanged). Order record ready. Price stream connected at 22:05:05 (WS-STREAMING), ticks and 5-minute subscribed |
+| Trading readiness | **Pass.** "Trading ON: 0 open trade(s) taken over" at 22:05:04. The economic calendar was fetched |
+| Start-up time | 112 s for the context's start-up pass (22:02:54 to 22:04:46). The first candle after the restart (22:00–22:05) is missing, as at earlier restarts: recorded as a gap, with a Telegram alert |
+| Switches | **Pass.** As loaded from `.env`: `MARKET_CONTEXT`, `REGIME_ADMISSION`, `REGIME_MANAGEMENT`, `REGIME_EXHAUSTION`, `RANGE_REGIME_TIMING`, `EDGE_ENTRY` and `EDGE_REACH` on; `STP_AUTHORISES_ENTRIES` off; STP structural and STP opportunities on |
+| Market context freshness | **Pass.** `current.json` was written at 22:10:01 for the candle ending 22:10, and is updated each candle |
+| Market context accuracy | **Pass.** The live context equals the one worked out independently from the stored candles on every structural layer: daily, 4-hour, hourly, journey, regime, barriers, and the Phase 6 4-hour journey. The only difference is the 5-minute timing state, which the live analyser supplies and the stored-candle replay leaves empty |
+| Phase 6 active | **Pass.** The 4-hour journey has a status: down, REJECTED at Major 12972.8–12981.6 (daily S1; 15:30, test 20). Regime AT BARRIER (up) since 18:50 |
+| STP structural independent | **Pass in code and configuration.** `INDEPENDENT_OF_MARKET_INTELLIGENCE = ("STP structural",)`; it is in neither regime group. STP structural, the planner, STP and the order sender are unchanged from `7a19335`. The planner and STP are publishing (`issued.jsonl` at 21:00, `current.json` at 22:15). There has been no STP structural idea since the restart; the first one will be checked for "market regime at entry: not applied" |
+| Existing strategies under the approved rules | **Pass.** At 22:05, three Bollinger bounce 5m sells were refused by the 5-minute state (emerging trend). That is correct outside RANGING: RT-1 does not apply, and the regime adds no reason |
+| Account-wide safety controls | **Pass, unchanged.** No change since `7a19335` to the order sender (trading hours, risk, retries), the settings file (`max_open_trades = 5`, `max_open_trades_per_strategy = 1`), the news or the market hours. The changed files are the analyser, `strategies/common.py`, the range trade, the replay, the trade manager (Phase 6 break-even) and the engine (RT-2's "not sent late") |
+| Earlier today | Between the Phase 5 restart and this one, one STP structural buy opened at 20:18:11 and was closed at 20:30:05 by the end-of-day forced close. It recorded "no premise (its existing exits only)", as designed |
+
+The first live case of each change will be reported when it happens: an STP structural idea ("not applied"), a
+Phase 6 refusal or action, an RT-1 idea in RANGING, an edge entry, and an RT-3 band.

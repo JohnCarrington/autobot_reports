@@ -185,3 +185,23 @@ integrated into the consolidated release (P6-DEP).
 | RT-OI-1 | **Outstanding issue:** only the range trade's edge entry (RT-2) checks the band at its executable price (offer for a buy, bid for a sell). Every other strategy's band is checked at its chart (sell) entry price, as Phase 4 approved. Applying executable prices to them would turn the approved Mon 13:15 bounce 5m buy admission (12987.1, about 12988.6 at the offer) into a refusal | Owner | Not to be extended at this stage; recorded as outstanding |
 | RT-O1 | The range trade's 5-minute opposite-band exit before its structural destination (O-1; today's 15:15 buy closed at 13001.9 in the 15:55 candle, before the 13010.5 arrival) | Owner | Separate design (RT-D6); **not part of this release** |
 | RT-INT | RT-1 to RT-3 are integrated with Phase 6 by the Phase 6 session. RT must not bypass Phase 6's applicable 4-hour destination checks (X-1) for other strategies. STP structural must be unaffected by every Market Intelligence and RT switch. Both sessions review the resolved conflicts. All acceptance criteria and the full suite must pass. Then one consolidated deployment request | Owner | Decided (8 Dec) |
+
+## Consolidated deployment and freeze (8 Dec 2026)
+
+| ID | Decision | By | Status |
+|---|---|---|---|
+| CONS-DEP | Deploy the consolidated release `f01367a` (Phase 6, P-STP-IND, RT-1 to RT-3) with `REGIME_EXHAUSTION`, `RANGE_REGIME_TIMING`, `EDGE_ENTRY` and `EDGE_REACH` on. Every existing setting kept; rollback tag and `.env` backup | Owner | **Done: LIVE since 22:02:49 UTC**, post-deploy checks passed (`deployment_request_consolidated_20261208.md` §7) |
+| FREEZE | Once verified, development is frozen. The 9 December priority is actual IG DEMO trading performance: profitability in pips and pounds, entry and exit quality, opportunities taken and missed, profit retention, range and trend behaviour, and STP structural's independent performance. Outstanding issues are recorded, not implemented. No additional architectural development, observation-only stages, profitability backtesting, parameter optimisation, new restrictions or unrelated refactoring without explicit approval | Owner | **In force from 8 Dec 22:20 UTC** |
+
+### Outstanding at the freeze (recorded, not to be implemented)
+
+| ID | Issue |
+|---|---|
+| RT-OI-1 | Only RT-2's edge entry checks the band at its executable price; every other strategy is checked at its chart entry price, as Phase 4 approved. The owner decided not to extend this at this stage |
+| RT-O1 | RT-D6, design only: the range trade's 5-minute opposite-band exit can close an edge trade before its structural destination |
+| OI-START | Restart cost: the context's start-up pass took 112 s, so the candle being formed at the restart is lost (a recorded gap and an alert at every restart) |
+| OI-LIVE-1 | No Phase 5 or Phase 6 structural trade-management action has happened live yet. Each new path's first live case is still to be confirmed: Phase 5/6 actions, Phase 6 refusal, RT-1 idea, edge entry, RT-3 band, STP structural "not applied" |
+| OI-NGINX | Pre-existing: the dashboard lacks CSP/X-Frame headers; the tested installer awaits the owner's sudo |
+| OI-STREAM | Pre-existing: price-stream resilience design rev 2 awaits the owner's decisions |
+| OI-RECORDER | The termination recorder continues as research outside the programme (P6-D4) |
+

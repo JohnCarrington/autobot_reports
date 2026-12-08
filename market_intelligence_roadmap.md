@@ -91,7 +91,7 @@ designed and approved there.
 | 3 | Market classification and transitions | **LIVE since 8 Dec 2026 11:24:45 UTC** (`d210374`, `MARKET_CONTEXT=on`), as the foundation of Phase 4 | A structural market regime (hourly layer + journey + 4-hour relation) with caused transitions, for strategy admission (Phase 4) in place of the 5-minute state | `phase3_classification_transitions_design_20261208.md` | Live; used by Phases 4 and 5 |
 | 4 | Strategy admission | **LIVE since 8 Dec 2026 11:24:45 UTC** (`d210374`, `REGIME_ADMISSION=on`, with Phases 1–3 via `MARKET_CONTEXT=on`) | Strategies admitted or refused by the Phase 3 regime through the existing admission path (`allowed()`), meeting RB-2, RB-3 and RB-5 and the Monday 7 / Tuesday 8 December acceptance examples, while keeping confirmed-breakout and trend trading (RB-6); applies to every strategy except STP structural (P4-Q1 superseded by P-STP-IND, 8 Dec; STP structural is still subject to it in production until the consolidated release); methodology requirements P4-R1 (rejection at the range boundary, entry positioned relative to it, no chasing, no arbitrary distance thresholds; no STP authority, C2 or universal trend restrictions) | `phase4_strategy_admission_design_20261208.md` | Live |
 | 5 | Intelligent trade management | **LIVE since 8 Dec 2026 14:36:41 UTC** (`7a19335`, `REGIME_MANAGEMENT=on`) | Each trade's structural premise, destination and invalidation recorded at entry; managed on the context's confirmed events: half close and break-even at arrival, close on rejection at the destination or on the premise's invalidation (existing paths, tighten only) | `phase5_trade_management_design_20261208.md`; implementation: `phase5_implementation_20261208.md`; deployment: `deployment_request_phase5_20261208.md` | Live; first structural action to be reported |
-| 6 | Exhaustion and reversal integration | **Complete, awaiting deployment** (`9fa2f58`; acceptance criteria and full suite passed, 8 Dec 2026). To be deployed together with the range trading corrections RT-1 to RT-3 in one consolidated request (owner, 8 Dec) | Confirmed structural evidence only (no predictive exhaustion: P6-D3). X-1: the 4-hour journey gets the Phase 2 confirmations, used in admission (continuation into its destination waits) and management (its destination for a journey trade with no hourly one). X-2: break-even on a developing reversal against a journey trade in profit | `phase6_exhaustion_reversal_design_20261208.md` | Integration with RT-1 to RT-3, then a consolidated deployment request |
+| 6 | Exhaustion and reversal integration | **LIVE since 8 Dec 2026 22:02:49 UTC** (`f01367a`, `REGIME_EXHAUSTION=on`), in the consolidated release with P-STP-IND and RT-1 to RT-3 | Done |
 
 ## Phase 1: status
 
@@ -219,3 +219,23 @@ Recorded so they are not lost. None is being worked on.
 | Phase 1, §5.6 | Open profits on 7 Dec 08:40 (up to +28.2) not kept at arrival at resistance | 5 |
 | Earlier work | Structure methodology Q1–Q4 (6 Dec); classification proposals S1–S4 (6 Dec) | 3 |
 | Earlier work | The trend termination and exhaustion research (4–6 Dec) and the prospective recorder | 6 |
+
+## Status at 8 December 2026, 22:20 UTC: deployed, development frozen
+
+- **Consolidated release LIVE since 22:02:49 UTC** on `f01367a` (`deployment_request_consolidated_20261208.md` §7). It
+  contains Phases 1 to 6, P-STP-IND (STP structural independent of the programme and of RT-1 to RT-3), and the range
+  trading corrections RT-1 to RT-3. The switches on are `MARKET_CONTEXT`, `REGIME_ADMISSION`, `REGIME_MANAGEMENT`,
+  `REGIME_EXHAUSTION`, `RANGE_REGIME_TIMING`, `EDGE_ENTRY` and `EDGE_REACH`; `STP_AUTHORISES_ENTRIES` and C2 are off.
+  All six phases of the programme are deployed.
+- **Development frozen** (owner, 8 December 2026). There is no further architectural development, observation-only
+  stage, profitability backtesting, parameter optimisation, new restriction or unrelated refactoring without the
+  owner's explicit approval.
+- **Next (9 December): actual trading performance on IG DEMO:**
+  - profitability in pips and pounds;
+  - quality of entries and exits;
+  - legitimate opportunities taken and missed;
+  - profit retention;
+  - correct range and trend trading behaviour;
+  - STP structural's independent performance.
+- **Outstanding issues: recorded, not to be implemented** (register, "Outstanding at the freeze").
+
