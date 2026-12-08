@@ -107,17 +107,17 @@ Document: `phase3_classification_transitions_design_20261208.md`.
 | P4-Q2 | Consequence of RB-5: refusing trend continuation inside a confirmed range also refuses winners like Mon 06:20 and 08:02 (EMA pullback) and Fri 4 Dec 01:08 (slow grind) | Stated by the owner's requirement; recorded so it is visible | Noted |
 | P4-R1 | Requirements for the Phase 4 admission methodology (owner, 8 Dec): in a confirmed ranging market, a SELL must be associated with rejection at the range's **resistance boundary** and a BUY with rejection at its **support boundary**; the entry must still be appropriately positioned relative to that boundary (**do not chase price after rejection**); moves within the range are not new trends; genuine breakouts stay tradable. The precise method uses the existing structural analysis, **not arbitrary distance thresholds**. It must not reinstate STP directional authority, C2 structural alignment, or universal restrictions on legitimate trend trading | Owner | Decided: to be designed in Phase 4 |
 
-## Phase 4 proposals (submitted 8 Dec 2026)
+## Phase 4 decisions (submitted and approved 8 Dec 2026)
 
 Document: `phase4_strategy_admission_design_20261208.md`.
 
 | ID | Question | Recommendation | Status |
 |---|---|---|---|
-| P4-D1 | Strategy groups: continuation (slow grind, EMA pullback, breakout, Asian range breakout); rejection (range trade, level reversal, both bounces, session sweep, New York open reversal, STP structural) | Yes | Proposed |
-| P4-D2 | RANGING: continuation refused; a rejection strategy needs the latest edge event at its boundary (testing or rejected) and an entry in the band before the first inner Major/Moderate zone (else the rejection's own close) | Yes | Proposed |
-| P4-D3 | The same rule at a journey's destination (AT BARRIER, REVERSAL RISK); beyond the ranging requirement | Yes (the owner may limit Phase 4 to RANGING) | Proposed |
-| P4-D4 | No regime reason in TREND, EMERGING, CORRECTION, UNKNOWN or without context | Yes | Proposed |
-| P4-D5 | Keep the existing 5-minute state check beside the regime's reasons | Yes | Proposed |
-| P4-D6 | REGIME_ADMISSION switch (off if left out), needs MARKET_CONTEXT; Phases 1–4 deployed together on a separate request | Yes | Proposed |
-| P4-D7 | P4-FAC-1 to P4-FAC-9 as Phase 4's completion test | Yes | Proposed |
+| P4-D1 | Strategy groups: continuation (slow grind, EMA pullback, breakout, Asian range breakout); rejection (range trade, level reversal, both bounces, session sweep, New York open reversal, STP structural) | Yes | Approved (owner, 8 Dec) |
+| P4-D2 | RANGING: continuation refused; a rejection strategy needs the latest edge event at its boundary (testing or rejected) and an entry in the band before the first inner Major/Moderate zone (else the rejection's own close) | Yes | Approved (owner, 8 Dec) |
+| P4-D3 | The same rule at a journey's destination (AT BARRIER, REVERSAL RISK); beyond the ranging requirement | Yes (the owner may limit Phase 4 to RANGING) | Approved (owner, 8 Dec) |
+| P4-D4 | No regime reason in TREND, EMERGING, CORRECTION, UNKNOWN or without context | Yes | Approved (owner, 8 Dec) |
+| P4-D5 | Keep the existing 5-minute state check beside the regime's reasons | Yes | Approved (owner, 8 Dec) |
+| P4-D6 | REGIME_ADMISSION switch (off if left out), needs MARKET_CONTEXT; Phases 1–4 deployed together on a separate request | Yes | Approved (owner, 8 Dec) |
+| P4-D7 | P4-FAC-1 to P4-FAC-9 as Phase 4's completion test | Yes | Approved (owner, 8 Dec) |
 
