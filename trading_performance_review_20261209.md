@@ -10,11 +10,11 @@ The price paths after refused ideas are given to show what the market did next f
 2. **Week to date** (Mon 7 Dec – now): 18 bot trades, 5 winners, **−114.2 pips, −£1,142**. Level reversal accounts for −94.5 of that (7 trades, 0 winners), all before the admission rules went live.
 3. **There has been no clean trend since the programme went live.** Price drifted up from 12978 to 13024 in 15 hours (8 Dec 12:00 to 9 Dec 03:00) against the daily R1 barrier (Major 13010.5–13020.5). The range top 13010.9 broke and failed four times. There is not yet enough live evidence to say whether the programme has compromised trend trading. The evidence so far points neither way strongly, and is listed in §4.
 4. **The trend strategies were only marginally profitable before the programme.** From 23 Nov to 8 Dec 11:24 the three trend strategies made +14.7 pips (+£147) over 33 trades: slow grind +38.2, EMA pullback −19.5, breakout −4.0. Over the whole live record from 9 Nov they made −205.2 pips. "Previously profitable" is true only of slow grind over the last two weeks, and only modestly.
-5. **The main blocker of slow grind is the older 5-minute state table, not the new programme.** 15 of the 16 slow grind ideas since the programme went live were refused by the 5-minute analyser state ("emerging trend / consolidation / ranging does not allow slow grind"). Through the whole 15-hour drift the 5-minute state never once reached "trend up". It changed 34 times between emerging up, emerging down and consolidation. The hourly context called "established up trend" at 01:55 on 9 Dec.
+5. **The main blocker of slow grind is the older 5-minute state table, not the new programme.** 15 of the 16 slow grind ideas since the programme went live were refused by the 5-minute analyser state ("emerging trend / consolidation / ranging does not allow slow grind"). Through the whole 15-hour drift the 5-minute state never once reached "trend up". It changed more than 30 times between emerging up, emerging down and consolidation. The hourly context called "established up trend" at 01:55 on 9 Dec.
 6. **The programme's own trend refusals so far** (4 distinct ideas) were followed by a stop-sized loss in 2 cases and about breakeven in 2. None was a missed winner.
 7. **The one admitted trend trade was entered at the top of the move and lost.** The EMA pullback buy at 03:05 was admitted the moment the regime turned TREND up. It was entered at 13025.1, 2.5 pips below its destination (Major 13027.6–13037.3), never went into profit (best −0.9) and was stopped at −12.0 at 05:40. It was entered overnight, which EMA pullback alone may do (EMA_PULLBACK_TRADING_HOURS=off).
-8. **Range trading:** none of the range corrections RT-1 to RT-3 has yet had a market in trading hours to act in. Every RANGING period since 22:02 was overnight, and the four admitted range trade ideas were refused by the 06:00–20:30 trading hours. On 8 Dec, before RT went live, the Phase 4 band refused three bounce 5m buys in the lower half of the range. Price then rose 15–20 pips (§5).
-9. **STP Structural, independent since 22:02:** no trade since. Its ideas were refused only by its own entry-zone rule (10 times, price outside 13007–13018) and by the trading hours (5 times). None was refused by a programme rule, as intended. Since it went live on 7 Dec 22:36: 3 trades, −3.6 pips, −£36.
+8. **Range trading:** none of the range corrections RT-1 to RT-3 has yet had a market in trading hours to act in. Every RANGING period since 22:02 was overnight, and the three admitted range trade ideas were refused by the 06:00–20:30 trading hours. On 8 Dec, before RT went live, the Phase 4 band refused three bounce 5m buys in the lower half of the range. Price then rose 15–20 pips (§5).
+9. **STP Structural, independent since 22:02:** no trade since. Its ideas were refused only by its own entry-zone rule (10 times, price outside 13007–13018) and by the trading hours (4 times). None was refused by a programme rule, as intended. Since it went live on 7 Dec 22:36: 3 trades, −3.6 pips, −£36.
 10. **Phases 5 and 6 have taken no management action yet.** No premise trade has reached its destination.
 
 ## 2. Results (live, IG prices, bot exits only)
@@ -112,12 +112,12 @@ The trade never went into profit and lost £120. This one case is recorded under
 
 **RT-1 to RT-3 (live since 22:02):**
 - No RANGING period has fallen inside trading hours yet (RANGING 22:10–23:05 and 00:25–00:55).
-- The range trade was admitted four times, at 02:10, 03:55 and 04:15 (and once more), and refused each time by the safety check "outside the trading hours 06:00 to 20:30 UK". Admission was not the obstacle.
+- The range trade was admitted three times, at 02:10, 03:55 and 04:15, and refused each time by the safety check "outside the trading hours 06:00 to 20:30 UK". Admission was not the obstacle.
 - First live RT-3 case: at 22:55 a range trade sell at 13006.6, the candle after the 22:50 top rejection, was refused because it was "below the rejection line 13007.5". Price then went to −13.6 against it first, so the refusal was **correct**. (It would also have been outside the trading hours.)
 - RT-1 (the edge rule replacing the 5-minute state table) has not yet decided an in-hours idea.
 
 **8 Dec, under Phase 4 before RT** (range 12977–13007/13011):
-- Bounce 5m and range trade ideas in trading hours were refused mainly by the older 5-minute state table: 98 of about 110 bounce 5m idea records cite it. This is the problem RT-1 was built to correct.
+- Bounce 5m and range trade ideas in trading hours were refused mainly by the older 5-minute state table: 120 of the 135 bounce 5m idea records cite it. This is the problem RT-1 was built to correct.
 - The Phase 4 band alone refused three bounce 5m buys in the lower half of the range, at 12:50 (12989.1), 13:00 (12990.9) and 13:45 (12992.1). They were "past the band at the bottom", about 10 pips above the rejected bottom zone. Price then reached +15.5, +20.4 and +19.2 (bid), with +12 coming before −12 each time. **These are missed range opportunities**: one position, since only one bounce trade can be open.
 - The band also refused level reversal sells in the upper half, at 11:45–11:55 and 14:45–15:00. One (11:45) reached +12 first; the other five reached −12 first. **These refusals were correct.**
 - The one bounce trade taken (12:40 buy 12988.8) was right about direction. It was closed at 13:35 at −1.4 by the older level exit ("a confirmed rejection at 12990.5 / 12992.5"), 50 minutes before price reached 13003. This is an existing exit rule, not the programme.
@@ -129,7 +129,7 @@ The trade never went into profit and lost £120. This one case is recorded under
 - **Since the consolidated release:** no trade. STP issued live ideas on both sides as price moved through its zones.
 - **Refused only by its own rules and the account-wide controls:**
   - 10 times by its mandatory entry zone (price outside 13007–13018 at the trigger, for example 01:01, 01:15, 01:41, 01:57, 02:39, 02:55, 03:00, 03:05, 04:46, 04:51);
-  - 5 times by the trading hours.
+  - 4 times by the trading hours.
 - **No refusal by any Market Intelligence or RT rule since 22:02**, as P-STP-IND requires. Before 22:02 it was still under P4-Q1 and 6 of its sells were refused by the regime. In 5 of those 6, price went to −12 first.
 - **Live record since it went live** (7 Dec 22:36):
 
