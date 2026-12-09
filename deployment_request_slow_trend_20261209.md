@@ -1,5 +1,7 @@
 # Deployment request: slow trend recognition ST-1 and ST-2 (`ANALYSER_SLOW_TREND`)
 
+**OWNER'S DECISION 9 Dec (~15:40 UTC, relayed by autobot-28; to be confirmed with the owner directly):** deploy `dabf194` after 20:30 UK, subject to the restart-safety checks, with **`ANALYSER_SLOW_TREND` off** (no line in `.env`) and `TREND_STRATEGIES_INDEPENDENT=on`. This deploys the tested crash correction **without activating ST-1/ST-2**. ST activation stays on hold until the requested assessment of how the existing M5 state machine can be simplified. No other implementation, patches, exemptions or switches. **Step 4 (the `.env` line) is therefore not done; `.env` is unchanged.**
+
 **Candidate changed, awaiting the owner's confirmation (9 Dec ~15:20 UTC):** `dabf194` = `9826bb5` + the half-close restart fix. Your instruction (relayed by autobot-28) was to deploy only once that fix was merged in and tested. **Earlier approval** (~11:35 UTC): deploy `9826bb5` after 20:30 UK with `ANALYSER_SLOW_TREND=on`, keeping `TREND_STRATEGIES_INDEPENDENT=on`; all other code and configuration preserved; restart safety to be confirmed before the owner restarts. **Not yet deployed.**
 **Date:** Wednesday 9 December 2026. **Target:** after today's 20:30 UK close (owner's decision, 9 Dec ~09:05 UTC).
 **What:** ST-1 and ST-2 of `slow_trend_recognition_design_20261209.md`, as approved on 9 December, behind
@@ -97,14 +99,14 @@ I do steps 1–5, the owner does step 6, and I do step 7.
 2. **Undo point:** tag `pre-deploy-slow-trend-20261209` at `5f329da`; back up `.env` as
    `.env.bak-20261209-slow-trend`.
 3. **Code:** `git merge --ff-only dabf194` on `deploy-23nov` (a fast-forward from 5f329da), then push it and the tag.
-4. **`.env`:** add one line and its comment:
+4. **`.env`:** ~~add one line and its comment~~ **not done (owner, 9 Dec): ST stays off; `.env` unchanged.** Originally:
    ```
    # Slow trend recognition ST-1/ST-2 (owner, 9 December 2026)
    ANALYSER_SLOW_TREND=on
    ```
-5. **Check before restart:** the settings load with `ANALYSER_SLOW_TREND` and `TREND_STRATEGIES_INDEPENDENT` on and
-   every other switch as before; the `.env` diff against `.env.bak-20261209-slow-trend` is exactly that line and its
-   comment.
+5. **Check before restart:** the settings load with `TREND_STRATEGIES_INDEPENDENT` on, `ANALYSER_SLOW_TREND` off and
+   every other switch as before; `.env` identical to `.env.bak-20261209-slow-trend`; before the stop (old code
+   5f329da still running) no half-closed trade open.
 6. **Owner restarts `autobot-prices`** after 20:30 UK. The dashboard does not need a restart.
 7. **Post-deploy checks** (section 5).
 
