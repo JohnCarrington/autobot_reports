@@ -1,16 +1,19 @@
 # Deployment request: slow trend recognition ST-1 and ST-2 (`ANALYSER_SLOW_TREND`)
 
-**APPROVED** by the owner on 9 Dec (~11:35 UTC): deploy `9826bb5` after 20:30 UK with `ANALYSER_SLOW_TREND=on`, keeping `TREND_STRATEGIES_INDEPENDENT=on`; all other code and configuration preserved; restart safety to be confirmed before the owner restarts. **Not yet deployed.**
+**Candidate changed, awaiting the owner's confirmation (9 Dec ~15:20 UTC):** `dabf194` = `9826bb5` + the half-close restart fix. Your instruction (relayed by autobot-28) was to deploy only once that fix was merged in and tested. **Earlier approval** (~11:35 UTC): deploy `9826bb5` after 20:30 UK with `ANALYSER_SLOW_TREND=on`, keeping `TREND_STRATEGIES_INDEPENDENT=on`; all other code and configuration preserved; restart safety to be confirmed before the owner restarts. **Not yet deployed.**
 **Date:** Wednesday 9 December 2026. **Target:** after today's 20:30 UK close (owner's decision, 9 Dec ~09:05 UTC).
 **What:** ST-1 and ST-2 of `slow_trend_recognition_design_20261209.md`, as approved on 9 December, behind
 `ANALYSER_SLOW_TREND` (off if left out).
 **On top of C-1.** C-1 (`TREND_STRATEGIES_INDEPENDENT`, 5f329da) is deployed separately, with its own request
 (d14f512), restart and checks, by autobot-e7. Each keeps its own rollback switch.
 
-**Release candidate:** **`9826bb5`** on branch `analyser-slow-trend-on-c1` (pushed). It merges ST-1/ST-2 (`e78336b`,
-built on f01367a) onto C-1 (`5f329da`), with no conflicts and no other change.
+**Release candidate:** **`dabf194`** on branch `analyser-slow-trend-on-c1` (pushed), a fast-forward of `9826bb5`:
+- `9826bb5` merges ST-1/ST-2 (`e78336b`, built on f01367a) onto C-1 (`5f329da`), with no conflicts and no other change;
+- `dabf194` (autobot-28, owner-approved priority fix) restores a half-closed trade's half close at a restart. Today's 11:56 UTC crash (`StopIteration`, `trading/engine.py`) stopped trading until the 14:30 restart. It changes `trading/engine.py` and `orders/sender.py` and adds `tests/functional/test_half_close_restart_20261209.py`; no settings or record-format change.
 **Tests:**
-- the candidate's full suite (technical, functional and regression; the pre-commit check): **3,563 passed, 3 skipped** (1 h 17 min);
+- `dabf194`'s full suite (pre-commit check, autobot-28): **3,569 passed, 3 skipped** (1 h 24 min); 6 more tests than `9826bb5`;
+- my rerun on `dabf194` of the half-close, order recovery, engine, trading and ST technical tests: 132 passed;
+- `9826bb5`'s full suite (technical, functional and regression): 3,563 passed, 3 skipped (1 h 17 min);
 - ST alone (`e78336b`): 3,484 passed, 3 skipped;
 - C-1 alone (`5f329da`): 3,524 passed, 3 skipped.
 
@@ -75,11 +78,11 @@ the quiet 23:00–03:00 continuation.
 
 | Item | State |
 |---|---|
-| Checked | 9 Dec, 09:55 UTC |
+| Checked | 9 Dec, 15:10 UTC |
 | `/opt/autobot` | branch `deploy-23nov` at `5f329da` (C-1), no tracked changes |
-| `autobot-prices` | PID 1952438 since the owner's restart at 09:35:21 UTC: **C-1 live**, post-checks passed (`deployment_verification_trend_independent_20261209.md`, 4764d46) |
+| `autobot-prices` | **C-1 live** since 09:35 UTC (verification 4764d46). Trading stopped 11:56:25 UTC (half-close crash, reports 90a7ce0). Restarted 14:30:41 UTC on the same code: PID 1974146, trading on 14:34:07, 0 open trades taken over |
 | `.env` | `TREND_STRATEGIES_INDEPENDENT=on` (backup `.env.bak-20261209-trend-independent`); no `ANALYSER_SLOW_TREND` line (off) |
-| Open trade | one STP structural buy (since 07:07, half closed, no premise, stop at IG); ST does not touch trade management |
+| Open trade | none at 15:10 (the 07:07 buy closed at TP at 11:56, booked +£150 by autobot-28, 619da0b) |
 
 ---
 
@@ -90,9 +93,10 @@ I do steps 1–5, the owner does step 6, and I do step 7.
 1. **Check again just before:**
    - `/opt/autobot` still at `5f329da` with no tracked changes and no other session's uncommitted bot code;
    - C-1's post-checks reported passed by autobot-e7.
+   - no half-closed trade open. Until the fix is running, a restart with one open would repeat today's crash.
 2. **Undo point:** tag `pre-deploy-slow-trend-20261209` at `5f329da`; back up `.env` as
    `.env.bak-20261209-slow-trend`.
-3. **Code:** `git merge --ff-only 9826bb5` on `deploy-23nov` (a fast-forward from 5f329da), then push it and the tag.
+3. **Code:** `git merge --ff-only dabf194` on `deploy-23nov` (a fast-forward from 5f329da), then push it and the tag.
 4. **`.env`:** add one line and its comment:
    ```
    # Slow trend recognition ST-1/ST-2 (owner, 9 December 2026)
@@ -137,7 +141,7 @@ I will report each check, and the first ST-1 proof and ST-2 deferral when they h
 |---|---|---|
 | Stop ST, keep C-1 | `ANALYSER_SLOW_TREND=off` | owner |
 | Stop C-1, keep ST | `TREND_STRATEGIES_INDEPENDENT=off` | owner |
-| Back to C-1's code | `git checkout pre-deploy-slow-trend-20261209` (5f329da), restore `.env.bak-20261209-slow-trend` | owner |
+| Back to C-1's code (without the half-close fix) | `git checkout pre-deploy-slow-trend-20261209` (5f329da), restore `.env.bak-20261209-slow-trend` | owner |
 | Back to before both | tag `pre-deploy-trend-independent-20261209` (f01367a), restore `.env.bak-20261209-trend-independent` | owner |
 
 With `ANALYSER_SLOW_TREND` off, the analyser behaves exactly as before (acceptance test f, and every week
