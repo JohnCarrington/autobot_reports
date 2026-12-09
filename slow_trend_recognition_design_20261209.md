@@ -1,6 +1,6 @@
 # Slow trend recognition on the 5-minute analyser: minimum corrective design
 
-9 December 2026. For approval. Nothing is built. Production is unchanged (f01367a). This design is kept apart from the approved C-1 (P-TREND-IND, `TREND_STRATEGIES_INDEPENDENT`). Each can be approved, built and switched on without the other.
+9 December 2026. **Approved by the owner on 9 December 2026 and built:** commit `e78336b` on branch `analyser-slow-trend` (pushed), behind `ANALYSER_SLOW_TREND`; full suite 3,484 passed. Not deployed: see `deployment_request_slow_trend_20261209.md`. Production is unchanged (f01367a). This design is kept apart from the approved C-1 (P-TREND-IND, `TREND_STRATEGIES_INDEPENDENT`). Each can be approved, built and switched on without the other.
 
 ## 1. The problem in the method
 
