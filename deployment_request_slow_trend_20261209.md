@@ -153,3 +153,10 @@ With `ANALYSER_SLOW_TREND` off, the analyser behaves exactly as before (acceptan
 
 Once both deployments are verified, development is frozen. My work is then only the actual IG DEMO trading
 performance.
+
+## 8. Deployment log (9 Dec)
+
+- 20:31 UTC: open trades none (the trade manager's open_trades.json `{}`, status.json `open_trades: []`; the 20:15 trade closed by the 20:30 close). `/opt/autobot` at 5f329da with no tracked changes.
+- 20:31:22 UTC: tag `pre-deploy-slow-trend-20261209` at 5f329da (pushed); `.env.bak-20261209-slow-trend` (identical to `.env`); `deploy-23nov` fast-forwarded to `dabf194` (pushed). `.env` not changed.
+- 20:33 UTC: settings check passed. Every switch is as under 5f329da, apart from the new `ANALYSER_SLOW_TREND` = off; `TREND_STRATEGIES_INDEPENDENT` = on.
+- Restart safe; the owner's restart was requested.
