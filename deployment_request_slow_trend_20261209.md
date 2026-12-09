@@ -1,14 +1,18 @@
 # Deployment request: slow trend recognition ST-1 and ST-2 (`ANALYSER_SLOW_TREND`)
 
-**For:** the owner's approval. **Nothing has been deployed.**
-**Date:** Wednesday 9 December 2026.
+**For:** the owner's approval. **Nothing of ST has been deployed.**
+**Date:** Wednesday 9 December 2026. **Target:** after today's 20:30 UK close (owner's decision, 9 Dec ~09:05 UTC).
 **What:** ST-1 and ST-2 of `slow_trend_recognition_design_20261209.md`, as approved on 9 December, behind
 `ANALYSER_SLOW_TREND` (off if left out).
-**Separate from C-1.** C-1 (`TREND_STRATEGIES_INDEPENDENT`, P-TREND-IND) has its own deployment request, prepared by
-the session that built it. Either can be approved without the other.
+**On top of C-1.** C-1 (`TREND_STRATEGIES_INDEPENDENT`, 5f329da) is deployed separately, with its own request
+(d14f512), restart and checks, by autobot-e7. Each keeps its own rollback switch.
 
-**Commit:** `e78336b` on branch `analyser-slow-trend` (pushed), directly on production's `f01367a`.
-**Tests:** full suite under the pre-commit check: 3,484 passed, 3 skipped (1 h 13 min).
+**Release candidate:** **`9826bb5`** on branch `analyser-slow-trend-on-c1` (pushed). It merges ST-1/ST-2 (`e78336b`,
+built on f01367a) onto C-1 (`5f329da`), with no conflicts and no other change.
+**Tests:**
+- the candidate's full suite (technical, functional and regression; the pre-commit check): **3,563 passed, 3 skipped** (1 h 17 min);
+- ST alone (`e78336b`): 3,484 passed, 3 skipped;
+- C-1 alone (`5f329da`): 3,524 passed, 3 skipped.
 
 ---
 
@@ -71,10 +75,11 @@ the quiet 23:00–03:00 continuation.
 
 | Item | State |
 |---|---|
-| Checked | 9 Dec, 08:31 UTC |
-| `/opt/autobot` | branch `deploy-23nov` at `f01367a`, no tracked changes |
-| `autobot-prices` | active since 8 Dec 22:02:49 UTC, PID 1906008 |
-| `.env` | no `ANALYSER_SLOW_TREND` line (off) and no `TREND_STRATEGIES_INDEPENDENT` line |
+| Checked | 9 Dec, 09:55 UTC |
+| `/opt/autobot` | branch `deploy-23nov` at `5f329da` (C-1), no tracked changes |
+| `autobot-prices` | PID 1952438 since the owner's restart at 09:35:21 UTC: **C-1 live**, post-checks passed (`deployment_verification_trend_independent_20261209.md`, 4764d46) |
+| `.env` | `TREND_STRATEGIES_INDEPENDENT=on` (backup `.env.bak-20261209-trend-independent`); no `ANALYSER_SLOW_TREND` line (off) |
+| Open trade | one STP structural buy (since 07:07, half closed, no premise, stop at IG); ST does not touch trade management |
 
 ---
 
@@ -82,35 +87,31 @@ the quiet 23:00–03:00 continuation.
 
 I do steps 1–5, the owner does step 6, and I do step 7.
 
-1. **Check again just before:** `/opt/autobot` still at the expected commit with no tracked changes; no other
-   session's uncommitted edits to bot code.
-2. **Undo point:** tag `pre-deploy-slow-trend-20261209` at the commit in production; back up `.env` as
+1. **Check again just before:**
+   - `/opt/autobot` still at `5f329da` with no tracked changes and no other session's uncommitted bot code;
+   - C-1's post-checks reported passed by autobot-e7.
+2. **Undo point:** tag `pre-deploy-slow-trend-20261209` at `5f329da`; back up `.env` as
    `.env.bak-20261209-slow-trend`.
-3. **Code:**
-   - if C-1 is not deployed first: fast-forward `deploy-23nov` to `e78336b`;
-   - if C-1 is deployed first: merge `analyser-slow-trend` onto it. `git merge-tree` against C-1's `5f329da` gives a clean merge, with no conflicts;
-     only the switch list, `.env.example`, `SETTINGS.md` and `ANALYSER.md` are touched by both, with additions side by side. Then run the full suite again and send you
-     the merged commit before going on.
-   
-   Push the branch and the tag.
+3. **Code:** `git merge --ff-only 9826bb5` on `deploy-23nov` (a fast-forward from 5f329da), then push it and the tag.
 4. **`.env`:** add one line and its comment:
    ```
    # Slow trend recognition ST-1/ST-2 (owner, 9 December 2026)
    ANALYSER_SLOW_TREND=on
    ```
-5. **Check before restart:** the settings load with `ANALYSER_SLOW_TREND` on; the `.env` diff against the backup is
-   exactly that line and its comment.
-6. **Owner restarts `autobot-prices`.** The dashboard does not need a restart.
+5. **Check before restart:** the settings load with `ANALYSER_SLOW_TREND` and `TREND_STRATEGIES_INDEPENDENT` on and
+   every other switch as before; the `.env` diff against `.env.bak-20261209-slow-trend` is exactly that line and its
+   comment.
+6. **Owner restarts `autobot-prices`** after 20:30 UK. The dashboard does not need a restart.
 7. **Post-deploy checks** (section 5).
 
-**When:** at the owner's choice. The analyser replays the week from Sunday's open at start-up, so after a mid-week
+**When:** after today's 20:30 UK close (owner). The analyser replays the week from Sunday's open at start-up, so after a mid-week
 restart the week's states are worked out as if ST had been on since the open:
 - the current state can differ at once from the one before the restart (for example a trend instead of
   consolidation);
 - a warning is logged, and the earlier differences go to `data/analyser/GBPUSD/replay_differences_<date>.jsonl`. The
   live journal is not rewritten.
 
-Expect this. A restart after the 20:30 UK close, or over the weekend, gives the cleanest start.
+Expect this. After 20:30 UK no new trade opens until the strategies' usual hours (slow grind from midnight UK).
 
 ---
 
@@ -134,8 +135,15 @@ I will report each check, and the first ST-1 proof and ST-2 deferral when they h
 
 | Need | How | Restart |
 |---|---|---|
-| Stop ST, keep the code | `ANALYSER_SLOW_TREND=off` | owner |
-| Back to the code before | `git checkout pre-deploy-slow-trend-20261209`, restore `.env.bak-20261209-slow-trend` | owner |
+| Stop ST, keep C-1 | `ANALYSER_SLOW_TREND=off` | owner |
+| Stop C-1, keep ST | `TREND_STRATEGIES_INDEPENDENT=off` | owner |
+| Back to C-1's code | `git checkout pre-deploy-slow-trend-20261209` (5f329da), restore `.env.bak-20261209-slow-trend` | owner |
+| Back to before both | tag `pre-deploy-trend-independent-20261209` (f01367a), restore `.env.bak-20261209-trend-independent` | owner |
 
-With the switch off, the new code behaves exactly as `f01367a` (acceptance test f, and every week 2 Nov–9 Dec
-identical).
+With `ANALYSER_SLOW_TREND` off, the analyser behaves exactly as before (acceptance test f, and every week
+2 Nov–9 Dec identical). With both switches off, the code behaves as f01367a.
+
+## 7. After deployment
+
+Once both deployments are verified, development is frozen. My work is then only the actual IG DEMO trading
+performance.
