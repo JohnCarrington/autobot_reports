@@ -1,6 +1,6 @@
 # Production recovery after the 11:56 trading stop, 9 December 2026
 
-**Written:** about 14:50 UTC, by autobot-28.
+**Written:** about 14:30 UTC, by autobot-28; restart result added 14:35 UTC.
 
 **Owner's instructions (9 Dec):**
 1. confirm restart safety;
@@ -14,10 +14,14 @@ Root cause and the strategy-by-strategy breakdown are in autobot-e7's `no_trades
 
 ## 1. Production status
 
-**Trading has not resumed.**
-- The running process is still the one started at 09:35 (PID 1952438). It has recorded no decisions since 11:56:25.
-- Prices are still being stored.
-- Trading resumes only when the owner restarts autobot-prices.
+**Trading resumed at 14:34:07 UTC.** The owner restarted autobot-prices; the new PID is 1974146.
+- The log reads "Trading ON: 0 open trade(s) taken over; the strategies are up to 2026-12-09 14:33 UTC".
+- The price stream reconnected.
+- The status file is live again: trading_on true, no open trades (the BUY no longer shows as open), and it tracks the live price.
+- No error since the start.
+- The BUY still has exactly one opened and one closed row in the trade journal: nothing was written twice.
+
+Trading had been stopped from 11:56:25 to 14:34:07, about 2 h 38 min.
 
 **Restart safety: confirmed.**
 - Live tree: `/opt/autobot` is on 5f329da, with no tracked changes.
@@ -121,7 +125,7 @@ I checked e7's findings against `decisions.jsonl` myself: 140 distinct ideas tod
 
 ## 5. Open for the owner
 
-1. Restart autobot-prices (§1).
+1. Done: restarted, and trading resumed at 14:34:07 (§1).
 2. After the fix's full suite passes:
    - the ST-1/ST-2 candidate's new commit hash, for approval (via autobot-c1);
    - the exit-corrections deployment request, rebased on the fix.
