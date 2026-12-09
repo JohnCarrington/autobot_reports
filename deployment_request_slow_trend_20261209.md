@@ -160,3 +160,17 @@ performance.
 - 20:31:22 UTC: tag `pre-deploy-slow-trend-20261209` at 5f329da (pushed); `.env.bak-20261209-slow-trend` (identical to `.env`); `deploy-23nov` fast-forwarded to `dabf194` (pushed). `.env` not changed.
 - 20:33 UTC: settings check passed. Every switch is as under 5f329da, apart from the new `ANALYSER_SLOW_TREND` = off; `TREND_STRATEGIES_INDEPENDENT` = on.
 - Restart safe; the owner's restart was requested.
+- **21:18:47 UTC: the owner restarted `autobot-prices`** (PID 1982914) on `dabf194`.
+
+### Post-deploy checks (passed)
+
+| Check | Result |
+|---|---|
+| Service | active, PID 1982914; no traceback or error since the restart |
+| Code / `.env` | `dabf194`, no tracked changes; `.env` identical to `.env.bak-20261209-slow-trend` |
+| Switches | `ANALYSER_SLOW_TREND` off, `TREND_STRATEGIES_INDEPENDENT` on, every other switch as before |
+| Trading | ON at 21:20:27 UTC, 0 open trades taken over; IG login, price stream connected and subscribed at 21:20:28 |
+| Analyser | week replayed (859 candles): emerging trend up since 20:25, the same as before the restart; **no replay differences file** (the replay matches the live record, as expected with ST off); `current.json` updated at 21:25:01 |
+| Half-close fix | in place; no half-closed trade open, so first exercised at the next restart with one open |
+
+**dabf194 deployed and verified, 9 Dec 21:25 UTC.** ST-1/ST-2 stays inactive (switch off), on hold pending the M5 simplification assessment. autobot-28 was told it can go on with the STP exit corrections (5f7365f).
