@@ -59,7 +59,7 @@ The variants cover no saved state, an older journal without the half's level, an
 
 **Test results:**
 - the 316 related engine, order, trade-manager, STP, records and recovery tests pass;
-- the full suite is running through the pre-commit check, with the result to follow.
+- the full suite, run by the pre-commit check: **3,569 passed, 3 skipped** (1 h 24 min). That is 9826bb5's 3,563 plus the 6 new tests. Commit **dabf194**, pushed.
 
 **Release candidates:**
 - **ST-1/ST-2:** autobot-c1 holds 9826bb5. It will take the fix commit as a fast-forward and ask the owner to confirm the new hash.
