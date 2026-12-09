@@ -1,6 +1,6 @@
 # Deployment request: slow trend recognition ST-1 and ST-2 (`ANALYSER_SLOW_TREND`)
 
-**For:** the owner's approval. **Nothing of ST has been deployed.**
+**APPROVED** by the owner on 9 Dec (~11:35 UTC): deploy `9826bb5` after 20:30 UK with `ANALYSER_SLOW_TREND=on`, keeping `TREND_STRATEGIES_INDEPENDENT=on`; all other code and configuration preserved; restart safety to be confirmed before the owner restarts. **Not yet deployed.**
 **Date:** Wednesday 9 December 2026. **Target:** after today's 20:30 UK close (owner's decision, 9 Dec ~09:05 UTC).
 **What:** ST-1 and ST-2 of `slow_trend_recognition_design_20261209.md`, as approved on 9 December, behind
 `ANALYSER_SLOW_TREND` (off if left out).
