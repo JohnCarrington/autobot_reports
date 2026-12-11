@@ -224,8 +224,8 @@ def manage_trade(ts, bid, ask, entry_idx, side, deadline_ns, init_sl=18, protect
                 reason="end-of-ticks", mfe=mfe, mae=mae, sig_ns=ts[entry_idx])
 
 
-def run_lsr(ts, bid, ask, dl):
-    trades = []; busy = -1; raw = lsr_signals(bid, ts)
+def run_lsr(ts, bid, ask, dl, hours_start=7, hours_end=18):
+    trades = []; busy = -1; raw = lsr_signals(bid, ts, hours_start=hours_start, hours_end=hours_end)
     for (si, sd, hi, lo, amb) in raw:
         if ts[si] < busy: continue
         tr = manage_trade(ts, bid, ask, si, sd, dl)
@@ -323,12 +323,18 @@ def main():
                 "reason", "mfe", "mae", "amb"])
     for d in dates:
         ts, bid, ask = load_utc_day(tickdir, d, "research" if mode.startswith("parity") else "true")
-        if mode.startswith("parity"):
+        if mode.startswith("parity") or mode == "recovered":
             bid = [f32(x) for x in bid]; ask = [f32(x) for x in ask]
         elif mode.startswith("ig"):
             bid, ask = ig_quotes(ts, bid, ask, table)
         s_ns = uk_ns(d, 6); e_ns = uk_ns(d, 20); dl = e_ns - 5 * 60 * NS
-        lsr, _ = run_lsr(ts, bid, ask, dl)
+        # Historical reproduction on measured UTC ticks. Shift only the session boundaries.
+        earlier_h = 5 - true_shift_h(d) if mode == "recovered" else 0
+        advance = earlier_h * 3600 * NS
+        s_ns -= advance
+        e_ns -= advance
+        dl -= advance
+        lsr, _ = run_lsr(ts, bid, ask, dl, 7 - earlier_h, 18 - earlier_h)
         m = run_m(ts, bid, ask, s_ns, e_ns, dl, latching=mode.endswith("latch"))
         for name, trs in (("LSR", lsr), ("M", m)):
             for t in trs:
