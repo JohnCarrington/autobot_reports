@@ -1,6 +1,6 @@
 # Pivot rule and one-way trend proof: build and replay of 11 Dec 2026 (code check)
 
-Johnny's answers A–F of 11 December, after `morning_trend_up_20261211.md`. **Built offline behind two new switches, both off if left out. Nothing deployed, no restart, no `.env` change, no IG call.** Branch `analyser-pivot-trend-20261211` (worktree `/home/autobot/worktrees/analyser-pivot-trend`), off the live code 810ce30. Committed locally as autobot (810ce30), not pushed. The replays turn the switches on **in memory only**, in an offline process (`StateTracker(record=False)` writes nothing; nice 19, 1.5 GB memory cap, 5-minute timeout). This is a code check, not a performance test. Prices are sell (bid), as Johnny asked in B; all times are UK (= UTC today). The daily pivot is 12951.1.
+Johnny's answers A–F of 11 December, after `morning_trend_up_20261211.md`. **Built offline behind two new switches, both off if left out. Nothing deployed, no restart, no `.env` change, no IG call.** Branch `analyser-pivot-trend-20261211` (worktree `/home/autobot/worktrees/analyser-pivot-trend`), off the live code 810ce30. Committed locally as autobot (cb65c57), not pushed. The replays turn the switches on **in memory only**, in an offline process (`StateTracker(record=False)` writes nothing; nice 19, 1.5 GB memory cap, 5-minute timeout). This is a code check, not a performance test. Prices are sell (bid), as Johnny asked in B; all times are UK (= UTC today). The daily pivot is 12951.1.
 
 ## What was built
 
@@ -18,7 +18,7 @@ Code (`analyser/states.py` on the branch):
 - D, the trend kept at the trigger: `:388-400`; the old trend's start and extreme remembered at the possible reversal: `:447`; restored on cancel: `:612-624`. Any other state change forgets it (`_change`, `:211`).
 - Switches: `config/switches.py` (both default `off`), `.env.example`.
 
-Tests: `tests/technical/test_pivot_trend.py`, 13 tests: switches off if left out; A/B flip, not on the starting candle, not at exactly the pivot, mirror, off; E; D restore, pivot close instead, off; one-way, spoiled by a starting or later counter-coloured candle, rest of proof needed, off. Results: the 13 new tests plus the analyser test files (`test_market_states`, `test_slow_trend`, `test_analyser`, `test_regime_corrections`, real-candle `test_analyser_real_candles`, `test_slow_trend_real_candles`): **171 passed**. The full suite (3628 tests) was stopped at about 7% with no failures, because the 2-core host was busy with other sessions' test runs during market hours; it has not been run in full.
+Tests: `tests/technical/test_pivot_trend.py`, 13 tests: switches off if left out; A/B flip, not on the starting candle, not at exactly the pivot, mirror, off; E; D restore, pivot close instead, off; one-way, spoiled by a starting or later counter-coloured candle, rest of proof needed, off. Results: **full suite 3625 passed, 3 skipped** (the pre-commit run of commit cb65c57, 1 h 43 min). The first full run found one failure, `test_every_setting_is_described_in_settings_doc` (the two switches were not in `docs/SETTINGS.md`); they are now described there.
 
 **Switches off = live, checked.** Replaying the week on the branch with both off gives the same 189 state changes as the live journal, reasons included (`state_changes.jsonl`: 187 rows since Sun 22:00 plus the 21:00 and 21:40 rows at the open).
 
@@ -206,4 +206,4 @@ The ranging reading never passed between 09:30 and 13:30.
 2. **The restored trend's move.** D restores the old start (07:05), so 30 pips is already met and the next minor-level confirmation (09:10) starts another reversal. Restoring the extreme only, or a fresh start at the restore, would change that. Not built: D says restore.
 3. **The trend-ending rules** listed above (consolidation reading 11:50, 100 EMA 13:40, possible reversal on any non-band level) are unchanged, as instructed.
 
-Branch `analyser-pivot-trend-20261211`, commit 810ce30 (local only, not pushed). Diff: `git diff 810ce30 810ce30`, 5 files.
+Branch `analyser-pivot-trend-20261211`, commit cb65c57 (local only, not pushed). Diff: `git diff 810ce30 cb65c57`, 6 files (the five above plus `docs/SETTINGS.md`).
