@@ -1,0 +1,32 @@
+==============================================================================================================
+Direct evidence: label-at-known-physical-UTC release times (sample NFP / CPI across seasons)
+==============================================================================================================
+date         desc                                phys UTC   label 07:30  label 08:30  label 12:30  label 13:30  verdict
+2024-01-05   NFP (winter all)                    13:30 UTC    1.9p/  74 48.3p/ 583  3.9p/ 175  3.8p/ 135  spike @ 08:30 → UTC+5
+2024-03-08   NFP (US pre-DST, winter)            13:30 UTC    0.8p/  34 52.5p/ 730  1.0p/  83  2.1p/  82  spike @ 08:30 → UTC+5
+2024-03-12   CPI (gap US EDT UK GMT)             12:30 UTC   39.0p/ 672  4.8p/ 279  2.1p/  75  0.9p/  20  spike @ 07:30 → UTC+5
+2024-03-14   US data (gap)                       12:30 UTC   17.2p/ 480  3.3p/ 169  0.8p/  49  2.1p/  64  spike @ 07:30 → UTC+5
+2024-07-05   NFP (both DST)                      12:30 UTC    1.1p/  93 45.9p/ 687  1.0p/  90  0.4p/  38  spike @ 08:30 → UTC+4
+2024-11-01   NFP (gap US EDT UK GMT)             12:30 UTC   47.0p/ 674  4.0p/ 183  0.9p/  16  1.2p/  49  spike @ 07:30 → UTC+5
+2024-12-06   NFP (winter)                        13:30 UTC    2.0p/  76 27.6p/ 598  3.5p/  52  2.8p/  44  spike @ 08:30 → UTC+5
+2025-01-10   NFP (winter)                        13:30 UTC    2.5p/  83 98.1p/ 666  6.4p/ 137  5.3p/ 104  spike @ 08:30 → UTC+5
+2025-03-12   CPI (gap US EDT UK GMT)             12:30 UTC   45.5p/ 607  3.9p/ 262  1.8p/  85  1.1p/  71  spike @ 07:30 → UTC+5
+2025-07-03   NFP (both DST)                      12:30 UTC    1.3p/  42 55.1p/ 582  3.6p/  73  0.2p/  29  spike @ 08:30 → UTC+4
+2026-03-06   NFP (US pre-DST, winter)            13:30 UTC    5.3p/ 110 35.6p/ 669  3.1p/ 166  2.8p/ 178  spike @ 08:30 → UTC+5
+2026-03-13   CPI (gap US EDT UK GMT)             12:30 UTC   11.6p/ 307  6.4p/ 244  4.6p/  74  1.8p/  71  spike @ 07:30 → UTC+5
+
+==============================================================================================================
+Direct evidence: weekly open label vs physical FX open time
+==============================================================================================================
+2024-01-07   Sun   phys≈22:00 UTC (both winter)         first-tick label: 2024-01-07 17:04:01.588
+2024-03-10   Sun   phys≈22:00/21:00 UTC (US DST change)  first-tick label: 2024-03-10 16:01:41.305
+2024-03-17   Sun   phys≈21:00 UTC (gap)                 first-tick label: 2024-03-17 16:00:23.410
+2024-06-30   Sun   phys≈21:00 UTC (both summer)         first-tick label: 2024-06-30 17:00:01.607
+2024-10-27   Sun   phys≈21:00 UTC (UK DST falls back)   first-tick label: 2024-10-27 16:00:04.381
+2025-01-05   Sun   phys≈22:00 UTC (both winter)         first-tick label: 2025-01-05 17:02:49.799
+2025-03-16   Sun   phys≈21:00 UTC (gap)                 first-tick label: 2025-03-16 16:04:24.285
+2025-06-29   Sun   phys≈21:00 UTC (both summer)         first-tick label: 2025-06-29 17:02:53.046
+2025-10-26   Sun   phys≈21:00 UTC (UK DST falls back)   first-tick label: 2025-10-26 16:00:00.933
+2026-01-04   Sun   phys≈22:00 UTC (both winter)         first-tick label: 2026-01-04 17:00:18.665
+2026-03-15   Sun   phys≈21:00 UTC (gap)                 first-tick label: 2026-03-15 16:04:02.323
+2026-03-29   Sun   phys≈21:00 UTC (UK springs forward)  first-tick label: 2026-03-29 17:00:37.896

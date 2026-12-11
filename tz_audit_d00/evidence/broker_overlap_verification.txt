@@ -1,0 +1,12 @@
+Hypothesis tested on each row: does the archive price at label `label_hm` match the broker's bar at `broker UTC`?
+
+date         label    broker UTC          archive bid [mn..mx]                                    broker OHLC  verdict
+2026-03-23   10:00    15:00         [1.34403..1.34443]   OHLC=(1.34430,1.34594,1.34404,1.34570)  Δmid= -7.3p MATCH  — Mon (gap: UK GMT, US EDT): label+5 = UTC
+2026-03-25   10:00    15:00         [1.33836..1.33887]   OHLC=(1.33849,1.33915,1.33838,1.33891)  Δmid= -0.8p MATCH  — Wed (gap)
+2026-03-26   10:00    15:00         [1.33598..1.33629]   OHLC=(1.33615,1.33636,1.33570,1.33583)  Δmid= +1.7p MATCH  — Thu (gap)
+2026-03-27   07:30    12:30         [1.32790..1.32813]   OHLC=(1.32822,1.32824,1.32729,1.32740)  Δmid= +2.7p MATCH  — Fri PCE release (gap)
+2026-03-27   10:00    15:00         [1.33111..1.33149]   OHLC=(1.33110,1.33180,1.33110,1.33157)  Δmid= -0.6p MATCH  — Fri (gap)
+2026-03-30   10:00    14:00         [1.31813..1.31859]   OHLC=(1.32285,1.32356,1.32265,1.32272)  Δmid=-45.5p miss  — Mon (post-UK-BST): if UK-5 would be 14:00 UTC
+2026-03-30   10:00    15:00         [1.31813..1.31859]   OHLC=(1.31848,1.31898,1.31814,1.31870)  Δmid= -1.8p MATCH  — Mon (post-UK-BST): if fixed EST → 15:00 UTC
+2026-03-31   10:00    14:00         [1.32591..1.32638]   OHLC=(1.32363,1.32403,1.32286,1.32305)  Δmid=+28.1p miss  — Tue (post-UK-BST): UK-5 candidate
+2026-03-31   10:00    15:00         [1.32591..1.32638]   OHLC=(1.32615,1.32654,1.32560,1.32573)  Δmid= +1.9p MATCH  — Tue (post-UK-BST): fixed-EST candidate

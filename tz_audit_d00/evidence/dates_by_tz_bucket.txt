@@ -1,0 +1,59 @@
+Per-date TZ classification across the 50 research dates.
+
+Buckets:
+  2026 fixed UTC-5         →  true +5h  →  research +5h is OK
+  UK=BST (needs +4 h)      →  true +4h  →  research +5h is 1h LATE
+  UK=GMT (needs +5 h)      →  true +5h  →  research +5h is OK
+
+Counts: 24 LATE (UK=BST) · 21 OK (UK=GMT) · 5 OK (2026) = 50 total
+
+2025-07-01   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-07-07   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-08-15   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-09-02   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2026-01-23   2026 fixed UTC-5         true +5h   research +5h → ok
+2025-10-09   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2026-03-04   2026 fixed UTC-5         true +5h   research +5h → ok
+2025-08-14   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2026-01-12   2026 fixed UTC-5         true +5h   research +5h → ok
+2025-09-29   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-01-02   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-01-12   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-02-20   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-04-22   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-07-11   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-10-07   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-11-18   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-01-06   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-03-03   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-03-11   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-03-18   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-04-08   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-04-24   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-05-30   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-06-02   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-08-22   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-10-06   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-10-21   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-11-18   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-12-11   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-01-05   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-01-25   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-05-31   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-08-16   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-09-24   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2024-11-01   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-11-13   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-11-27   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-11-28   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2024-12-09   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-02-05   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-02-14   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-02-20   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2025-04-18   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-07-21   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-09-09   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-10-15   UK=BST (needs +4 h)      true +4h   research +5h → 1h LATE
+2025-12-08   UK=GMT (needs +5 h)      true +5h   research +5h → ok
+2026-01-26   2026 fixed UTC-5         true +5h   research +5h → ok
+2026-02-20   2026 fixed UTC-5         true +5h   research +5h → ok
