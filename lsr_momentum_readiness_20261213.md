@@ -251,3 +251,14 @@ Committed as `tests/functional/test_tick_strategies_parity.py`, with the referen
 
 **Not added** (proposed in the review, not in this brief): D-31's stale-tick guard. The universal stale-quote check does not gate market orders, so it does not gate these either.
 
+
+## Addendum, 13 December 2026, 22:50 UTC: IG DEMO deployment prepared (not restarted)
+
+- Integrated build: `f8760c0` on branch `deploy-lsr-momentum-20261213` (pushed). It contains production 810ce30, LSR and Momentum (b1966e5), the profit-lock chronology fix (7adc4a7, merged without conflicts in 1aa1ab0), and the limit change (most trades open at once 5 → 7; each strategy's own limit of 1 unchanged).
+- Regression: the full suite on the final tree, run by the pre-commit hook: **3743 passed, 6 skipped** (1 h 41 min).
+- STP, STP structural, the Market Analyser, the planner and `prices/indicators.py` are byte-identical to 810ce30. The STP workstream was told before and after the checkout switch.
+- `/opt/autobot` is detached at f8760c0. `.env`: Bollinger bounce 5m off; LSR on; Momentum on. Every other switch is unchanged (backup: `.env.bak-20261213-lsr-momentum`).
+- Loaded settings check: tick strategies on = LSR, Momentum; max open 7, per strategy 1; NEWS_ALLOWED includes LSR and Momentum; own hours unchanged (LSR 07:00–18:00 entries, close 18:55 BST / 19:55 GMT; Momentum 05:00 session, first entry 05:30, entries and close 18:00 UK).
+- Account: IG DEMO (`IG_ACC_TYPE=DEMO`, demo gateway; the order sender refuses any non-demo URL; account ****G4CJ).
+- Rollback: `git -C /opt/autobot checkout --detach pre-deploy-lsr-momentum-20261213`, restore `.env` from the backup, restart.
+- The production service restart is the owner's.
