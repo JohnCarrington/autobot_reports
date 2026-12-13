@@ -1,3 +1,5 @@
+> **SUPERSEDED (13 Dec 2026).** The figures below are wrong: two replay defects (EMA pullback frozen hourly read; snapshot candles not production's). Corrected results and the broker reconciliation: `pivot_trend_replay_corrected_week_20261206.md`.
+
 # Pivot rule and all-green/red proof: trading replay, week of 6–11 December 2026 (interim)
 
 Owner brief of 12 December: replay the complete trading engine before deployment approval of 5677682. **This interim report covers only the first week replayed, 6–11 December** (Sun 21:00 – Fri 22:00 UTC). The scheduler is paused at 4 of 155 runs, and the results are kept so it can resume without repeating any run. **Nothing was deployed, no configuration was changed, and production was not touched or restarted.**
