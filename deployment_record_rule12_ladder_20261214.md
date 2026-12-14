@@ -71,3 +71,15 @@ Copy `.env.bak-20261214-rule12-ladder` back to `.env` and restart (the owner). N
 - `autobot_functional_configuration_matrix.md`: SF-09, MG-07, ST-05, ST-12, ND-08, section 4 (rule 12 and ladder
   rows), DX-01, DX-02, section 2, change log.
 - `market_intelligence_decision_register.md`: RST-01, D-22 resolved.
+
+## 8. Addendum: first scheduled close after the restart (14 Dec, 20:32 UTC)
+
+The EMA pullback sell `AB261214193802-2be02d6b` was closed by the new process (PID 2214063) at the mandatory 20:30 UK
+close:
+- trade manager decision at 20:30:03 UTC, "forced close", "20:30 UK close";
+- order log 20:30:03: "close sending" then "closed";
+- closed record: close price 12849.2 (the broker's confirmation), −4.7 pips (−£47.00), best +1.4, `closed_by: bot`;
+- alert sent.
+
+The breakout sell `AB261214171208-7681e322` stays open as designed (breakouts close at 20:30 on Friday only).
+`status.json` at 20:32:24 shows 1 open trade and no warnings.
