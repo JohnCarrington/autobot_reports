@@ -2,7 +2,9 @@
 
 **Maintained file.** Each entry records the decision, who made it, when, and its status. Entries are never deleted.
 A change is a new entry that refers to the old one. The roadmap is `market_intelligence_roadmap.md`.
-**Last updated:** Tuesday 8 December 2026 (P1-D8: no separate Phase 1 deployment; Phase 2 approved).
+**Last updated:** Monday 14 December 2026 (GOV-01: the functional and configuration matrix).
+
+**Read first:** `autobot_functional_configuration_matrix.md` is the reconciled view of every feature, switch and control: approved, implemented, deployed, enabled and operational. Every AutoBot session reads it before any substantive analysis, recommendation or change (GOV-01).
 
 Status values:
 - **Decided:** the owner's decision or instruction.
@@ -206,3 +208,8 @@ integrated into the consolidated release (P6-DEP).
 | OI-STREAM | Pre-existing: price-stream resilience design rev 2 awaits the owner's decisions |
 | OI-RECORDER | The termination recorder continues as research outside the programme (P6-D4) |
 
+## Governance (14 Dec 2026)
+
+| ID | Date | Decision | By | Status |
+|---|---|---|---|---|
+| GOV-01 | 14 Dec 2026 | **Functional and configuration matrix.** `autobot_functional_configuration_matrix.md` is maintained as the definitive cross-reference between approved functionality, implementation, deployment, configuration and operational behaviour. Every AutoBot session reads it and follows its references before substantive analysis, recommendations or functional change. Every approved functional change, configuration change, deployment or rollback updates it. Before a deployment, the proposed configuration is reconciled against it, with every approved control that would be off listed in the request; after a deployment, the running configuration is verified and the matrix updated. A rollback does not withdraw an approved decision. Approved decisions are not reopened without new evidence and explicit owner approval. The pre-deployment reconciliation overlaps forensic-audit item O-4 (switch-vs-decision checklist); O-1 to O-3 stay open for the owner | Owner | Decided; matrix created 14 Dec 2026 (reconciled against `f8760c0`) |
