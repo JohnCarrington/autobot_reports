@@ -2,7 +2,7 @@
 
 **Maintained file.** Each entry records the decision, who made it, when, and its status. Entries are never deleted.
 A change is a new entry that refers to the old one. The roadmap is `market_intelligence_roadmap.md`.
-**Last updated:** Monday 14 December 2026 (DEP-STPZ: STP zone entry deployed; RST-01 preserved).
+**Last updated:** Monday 14 December 2026 (ACT-ST: slow trend recognition activated; DEP-STPZ and RST-01 preserved).
 
 **Read first:** `autobot_functional_configuration_matrix.md` is the reconciled view of every feature, switch and control: approved, implemented, deployed, enabled and operational. Every AutoBot session reads it before any substantive analysis, recommendation or change (GOV-01).
 
@@ -227,3 +227,10 @@ integrated into the consolidated release (P6-DEP).
 |---|---|---|---|---|
 | OD-Z1..Z9 | 14 Dec 2026 | The STP structural executor redesign decisions (`stp_zone_entry_implementation_20261214.md` rev 3, `d146510`): Z1 5-minute departure = independent visit; Z2 30-second broker retry, eligibility every tick; Z3 3-pip minimum zone width at the planner, own switch, off; Z4 Bollinger exception with new extreme; Z5 suspension only when both sides eligible, validity first; Z6 oldest lineage first; Z7 first fresh eligible tick; Z8 exact destination with the zone entry; Z9 legacy executor kept until the replacement is verified on DEMO | Owner | Decided (14 Dec); implemented in `6fb56da` |
 | DEP-STPZ | 14 Dec 2026 | Deploy `6fb56da` with `STP_STRUCTURAL_ZONE_ENTRY=on`, `STP_EXACT_DESTINATION=on`, `STP_ZONE_ENTRY_VISIT_DEPARTURE=on`, `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION=on`, `STP_MINIMUM_ZONE_WIDTH=off`; preserve `OPPOSITE_POSITION_RULE=all`, `EMERGING_LADDER=on`, every approved exemption and every other setting; any rollback preserves RST-01 | Owner | **Done: LIVE since the owner's restart at 20:36:49 UTC** (PID 2214924); record `deployment_record_stp_zone_entry_20261214.md`. Enabled; live operation UNVERIFIED until the first zone entries on DEMO (OD-Z9) |
+
+## Analyser completion (14 Dec 2026)
+
+| ID | Date | Decision | By | Status |
+|---|---|---|---|---|
+| ACT-ST | 14 Dec 2026 | Activate ST-1/ST-2 (`ANALYSER_SLOW_TREND=on`), on hold since 9 Dec, as recommended by `analyser_completion_dx04_dx12_20261214.md` (smallest coherent configuration). No other switch changed | Owner | **Done: LIVE since the owner's restart at 20:54:58 UTC** (PID 2215892); record `deployment_record_slow_trend_activation_20261214.md`. Live operation UNVERIFIED |
+| (open) | 14 Dec 2026 | Same report, items 2–4: record `TREND_ENDS_IN_CONSOLIDATION`, `ANALYSER_CONSOLIDATION_FIRST`, `ANALYSER_TREND_HOLDS_TO_100EMA` as approved, retained off by decision; P2 stays off; S-A not acted on | – | **Not decided** (the owner approved item 1 only). The three remain approved, not enabled (DX-04) |
