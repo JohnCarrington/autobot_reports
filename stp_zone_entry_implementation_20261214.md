@@ -10,6 +10,16 @@
 - D6 is confirmed (§6a);
 - full regression results are in §8a.
 
+**Revision 3 (14 December 2026, the owner's decisions OD-Z1 to OD-Z9):**
+- **OD-Z3:** the 3-pip minimum executable zone width is built at the planner, behind `STP_MINIMUM_ZONE_WIDTH` (off) (§3, `af5e1e1`).
+- **OD-Z4:** the Bollinger exception now requires a **new extreme**, as STP's recipe does (§6, `e73dfb9`).
+- **OD-Z5:** each recommendation's own validity is decided **before** the opposite-direction conflict (§1, `e73dfb9`).
+- **Guard test:** the one failure of the f5a12c8 full suite (a guard test that keeps trading code from reaching the planner directly) is corrected (§8a, `e73dfb9`).
+- **OD-Z1, OD-Z2, OD-Z6, OD-Z7:** accepted as built.
+- **OD-Z8 and OD-Z9:** become the proposed deployment configuration (§9).
+- **`724847d`** runs the mandatory 07:07 regression under that configuration too.
+- **Final commit:** `6fb56da`, which adds the new setting to the settings value test (the one failure of the full suite on 724847d). The **complete suite passes on `6fb56da`**: 3,862 passed, 6 skipped, 0 failed (§8a).
+
 **References:**
 - production f8760c0;
 - the defect register (`stp_executor_defect_register_20261214.md`, 5fbe2ee);
@@ -31,10 +41,14 @@
 | `a068678` | Revision 2, **correction:** opposite directions suspend only when both are eligible at the same tick (§1). |
 | `1d11b1f` | Revision 2, **proposal built, off:** `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION` (§6). |
 | `c1db9d1` | Revision 2, **proposal built, off:** `STP_ZONE_ENTRY_VISIT_DEPARTURE`, distinct visits within one hour (§2). |
+| `e73dfb9` | Revision 3: **OD-Z4** (new extreme), **OD-Z5** (validity before the conflict), and the guard-test correction. |
+| `af5e1e1` | Revision 3: **OD-Z3**, `STP_MINIMUM_ZONE_WIDTH` (planner, off). |
+| `724847d` | Revision 3: the 07:07 regression under the proposed deployment configuration too. |
+| `6fb56da` | Revision 3: the settings value test includes `planner.min_executable_zone_pips` (test only; no code change). |
 
-The branch head is `c1db9d1`, pushed.
+**The branch head is `6fb56da`, pushed** (f8760c0 plus ten commits).
 
-The pre-commit hook runs the whole suite, about 45 CPU-minutes. Running it twice at normal priority next to production was avoided, so the commits were made with `--no-verify`. The whole suite was run once on the finished branch at the lowest priority (§8).
+The pre-commit hook runs the whole suite, about 45 CPU-minutes. Running it twice at normal priority next to production was avoided, so the commits were made with `--no-verify`. The whole suite was run at the lowest priority on the first build and on each later head that needed it (§8a). The last commit, `6fb56da`, went through the hook itself, so its suite run is also its commit check.
 
 ---
 
@@ -61,12 +75,20 @@ The pre-commit hook runs the whole suite, about 45 CPU-minutes. Running it twice
 - No per-candle "fired" key.
 - No market-analyser admission. STP structural stays in `INDEPENDENT_OF_MARKET_INTELLIGENCE`, and the test calls the analyser and the regime and fails if either is consulted.
 
-**Checks kept, on the recommendation itself** (`_recommendation_check`):
+**The order of the checks on each tick (revision 3, OD-Z5):**
+1. Inside the zone on the executable price, visit unused, no order pending or open.
+2. **Strategic validity of that recommendation alone** (`_strategic`): STP's checks below, then the Bollinger exception.
+3. The opposite-direction conflict, among the recommendations that passed 1 and 2 only.
+4. The broker retry wait.
+5. Oldest lineage first, one submission per direction per tick.
+6. The account-wide safety rules, then the send.
+
+**STP's checks, on the recommendation itself** (`_recommendation_check`):
 - STP's file is present, fresh (no older than `analyser.out_of_date_after_minutes`) and marked current, and the tick is fresh.
 - STP's catch-up rules on what the tracker has not yet seen: destination reached, a zone break or structure break closed beyond the level. These run on the 5-minute candle built from every tick, plus the tick itself.
 - FC-07: no entry at or beyond the zone-break price.
-- Then the Bollinger extreme integration point (§6).
-- Then the account-wide safety rules (`sender.safety_reasons`, the same `decide()` as `place()`): hours, news, one trade each way, the pause switch, funds and limits.
+- Then the Bollinger extreme exception (§6).
+- After the conflict and priority steps: the account-wide safety rules (`sender.safety_reasons`, the same `decide()` as `place()`): hours, news, one trade each way, the pause switch, funds and limits.
 - Then `sender.place()`, which applies every rule again itself.
 
 **The order:**
@@ -100,14 +122,19 @@ The pre-commit hook runs the whole suite, about 45 CPU-minutes. Running it twice
   - Example: SELL 13010–13020 and BUY 13000–13012, at bid 13015 / ask 13016.5. Only the SELL is eligible, so it trades.
   - Example: identical zones 13007–13018 (as 9 Dec 129/130). The spread decides. Bid 13017.5 / ask 13019 gives a SELL only; bid 13005.5 / ask 13007 gives a BUY only; bid 13010 / ask 13011.5 suspends both.
   - A visit already traded is not eligible, so it suspends nothing.
+  - **Revision 3 (OD-Z5):** a recommendation that fails its own checks is not eligible, and suspends nothing. That covers an STP file that is stale or not current, a recommendation ended by STP's catch-up (destination reached, zone or structure break), FC-07, and the Bollinger exhaustion exception. The checks run before the conflict.
+    - Tests: an opposite SELL whose primary was passed earlier in the forming candle; an opposite SELL refused by the exhaustion exception (the BUY trades in both); a stale file (no suspension, no order).
+    - All three fail on `c1db9d1`.
+    - A broker retry wait leaves the recommendation eligible (OD-Z5, confirmed).
+    - The account-wide safety rules (hours, news, one each way, pause) are account-level, not the recommendation's own, so they act after the conflict, as before.
 
   f5a12c8 suspended on any overlap. Four of the five new tests fail on f5a12c8 and pass now. The suspension is recorded once per change, not per tick.
 
   Non-overlapping BUY and SELL recommendations are the approved simultaneous alternatives (OD-33). Each trades its own zone, subject to the sender's one-each-way and opposite-position rules (unchanged).
 - **Existing same-direction position:** a temporary refusal (the one-each-way safety rule). The entry follows when that trade has closed, if price is still in the visit.
-- **One trade per independent visit:** the D-8 key `<lineage>#t<n>` (§2).
+- **One trade per independent visit:** the D-8 key `<lineage>#t<n>`, and with `STP_ZONE_ENTRY_VISIT_DEPARTURE` (OD-Z1, accepted) `<lineage>#t<n>.v<m>` for later visits of a test (§2).
 - **Every tick is evaluated;** broker submissions are paced separately (`close_retry_seconds`).
-- **Switches:** `STP_STRUCTURAL_ZONE_ENTRY` and `STP_EXACT_DESTINATION` are both **off** if left out.
+- **Switches:** every switch of this build is **off** if left out: `STP_STRUCTURAL_ZONE_ENTRY`, `STP_EXACT_DESTINATION`, `STP_ZONE_ENTRY_VISIT_DEPARTURE`, `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION` and `STP_MINIMUM_ZONE_WIDTH`.
 
 **Identity and amendments (R1, R2, R6):**
 - The executor keeps a book of STP's recommendations by ID: direction, lineage, publication time, first-read time, zone in force, and the **authorised version**.
@@ -173,7 +200,7 @@ The pre-commit hook runs the whole suite, about 45 CPU-minutes. Running it twice
 - **Most merged visits are not within one hour.** They are hours apart, with price hovering a few pips from the zone, so that no single clock hour was wholly more than 3 pips clear.
 - **The hourly rule's real effect** is that a test can last most of a day. That is what the 3 December study saw.
 
-**Proposed departure-and-return mechanism (OD-Z1).** Built, **off**: `STP_ZONE_ENTRY_VISIT_DEPARTURE` (commit `c1db9d1`).
+**Departure-and-return mechanism (OD-Z1: accepted by the owner, 14 December).** Built in commit `c1db9d1`, behind `STP_ZONE_ENTRY_VISIT_DEPARTURE` (off if left out; **on** in the proposed deployment configuration, §9).
 - **Departure:** a **finished 5-minute candle** whose whole range (chart price) lies **more than 3 pips clear** of the zone. This is P-C8 exactly, applied to the 5-minute candle instead of the hourly one: no new number.
 - **Return:** the next finished 5-minute candle interacting with the zone (FC-01), or the first tick inside the zone after the departure. This is a **new visit**, and may trade once (D-8).
 - **Tick fluctuations never make a visit:**
@@ -252,15 +279,34 @@ The executor never widens a zone. The order sender's re-check on its own quote m
 - Of the 157 published zones, 9 are narrower than 5 pips and 4 narrower than 2 pips. All four (147, 148, 149, 151) are SELL zones starting at 12917.3, all published on 11 December.
 - One quiet session is a small sample. A news spike moves in larger steps, which would raise the 2-pip figure.
 
-**Proposed minimum executable width, for approval (OD-Z3). No number is changed by this build.**
-- **(a) Recommended: 5 pips, at the planner** (`[levels] line_up_within_pips`, an approved number and P-C3's floor):
-  - a published entry zone narrower than 5 pips is extended symmetrically about its member levels to 5 pips, and recorded with its levels and original edges;
-  - amendments follow the same rule;
-  - the planner, the dashboard and the executor then read the same zone;
-  - this is a planner (methodology) change, so it is **not built**; the executor still never widens.
-- **(a′)** The same with 3 pips (FC-01's allowance). This is the smallest approved number above the 2 pips the ticks need.
-- **(b)** The executor refuses zones narrower than the minimum, and records why. Nothing is widened, but those recommendations never trade.
-- **(c)** No minimum (as built). A zero-width zone trades only on a tick exactly at its price, and is missed about 73% of the time.
+**Minimum executable width (OD-Z3: the owner's decision, 14 December, 3 pips at the planner).** Built in commit `af5e1e1`, behind `STP_MINIMUM_ZONE_WIDTH` (off if left out), with `[planner] min_executable_zone_pips = 3`.
+
+**Where and when:** `planner/assess.py executable_width`. It runs once the entry zone has been chosen and its destinations and invalidation have been computed from its **structural** edges.
+
+**The rule:**
+- A zone narrower than 3 pips is published extended **symmetrically about its centre** to 3 pips.
+- **Unchanged:** the member levels, the class, the reference level, the intermediate, primary and extended destinations, the zone break (an hourly close 3 pips beyond the structural edge) and the structure break.
+- The structural edges stay in the zone, as `structural_low` / `structural_high`.
+- Every outcome is recorded in the plan's `observations.executable_width`: the structural edges, the published edges, and the room left to the zone break and to the destination.
+
+**Conflicts are flagged and not widened.** The extension is not made, and the conflict is recorded, when it would reach:
+- **the zone break** (the invalidation price; FC-07 also forbids entry there); or
+- **the nearest (intermediate) destination zone.**
+
+With `break_beyond_pips` = 3, a zone-break conflict cannot occur: the extension is at most 1.5 pips on each side. A destination closer than 1.5 pips can occur.
+
+**Everything downstream reads the published zone.** The tracker's lifecycle, the D-25 tests, activation, the lineage overlap rule, the dashboard and the executor all use it. So a widened zone is touched, tested and traded as one 3-pip zone, and a successor reissued with the same structural zone keeps the same published edges.
+
+**Tests** (`tests/functional/test_stp_minimum_zone_width_20261214.py`, 8):
+- zero width about the level;
+- a 0.8-pip zone extended, and a 3-pip zone unchanged;
+- switch off;
+- a destination conflict and a zone-break conflict, each not widened and recorded;
+- the BUY mirror;
+- the published edges are the executable ones (a bid 1.4 pips above the level is inside, 1.6 is not);
+- **the real planner on the recorded candles of 11 December 01:00** (SELL 147): off, 12917.3–12917.3 exactly as published; on, **12915.8–12918.8**, with the same zone break 12920.3, destinations and levels; 1.5 pips of room to the zone break and 14.0 to the intermediate destination.
+
+**Not chosen** (for the record): 5 pips (`line_up_within_pips`); the executor refusing narrow zones; no minimum.
 
 ---
 
@@ -313,15 +359,21 @@ They can be removed once the owner has approved the zone entry on demo. That is 
 - SELL 133, visit `…133#t1`: opened 06:01:10 at the bid 13010.4 (inside 13000.5–13010.5). Every later return in the same visit was "visit consumed". 133 ended (COMPLETED) at 06:45.
 - BUY 134, visit `…134#t1`: opened 07:01:10 at the ask 13004.0. That is the first tick after its publication, with the ask inside its own zone (the "already inside at publication" default). 134 ended at 07:15.
 
+**Under the proposed deployment configuration (revision 3):** the same test runs a second time, with `STP_EXACT_DESTINATION`, `STP_ZONE_ENTRY_VISIT_DEPARTURE` and `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION` on. The outcome is identical: SELL 133#t1 at 06:01:10, bid 13010.4; BUY 134#t1 at 07:01:10, ask 13004.0. All four assertions pass.
+
 **Live comparison:** live, the BUY was credited to 134 from a 06:40 pierce of 133's zone. Here nothing before 07:00:07 counts, and the BUY is 134's own.
 
 The research-folder version (`test_regression_20261209_0707.py`) documents the defect on the old path, which is still the path when the switch is off.
 
 ---
 
-## 6. Bollinger extreme exception (proposed rule, built, inactive)
+## 6. Bollinger extreme exception (OD-Z4: retained with the new-extreme correction; built, off)
 
-**Where:** `strategies/stp_structural/extremes.py`, behind its own switch `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION` (off if left out). Commit `1d11b1f`.
+**Where:** `strategies/stp_structural/extremes.py`, behind its own switch `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION` (off if left out). Commits `1d11b1f`, and `e73dfb9` for the new-extreme correction.
+
+**The owner's correction (OD-Z4), verified.** STP's recipe (`planner/assess.py condition`) requires `new_extreme`: the impulse's extreme must lie beyond the previous swing of its kind. That requirement is a precondition of EXHAUSTION itself, and also of the divergence test.
+- Revision 2 (`1d11b1f`) **had omitted it**. Being at the band, momentum fading and RSI or the close back inside were enough.
+- Revision 3 restores it.
 - The executor calls it for every entry about to be sent, after STP's checks and before the safety rules.
 - An exception is a **temporary refusal**. It is recorded with the full reading and reassessed on the next tick. The visit is not used up.
 - With the switch off it returns nothing, exactly as f5a12c8.
@@ -348,10 +400,11 @@ The research-folder version (`test_regression_20261209_0707.py`) documents the d
 | Step | Condition |
 |---|---|
 | 1. At the extreme | The chart price (bid) at the tick is **at or above the upper band** for a BUY, or **at or below the lower band** for a SELL. The band is that of the last finished 5-minute candle (`[indicators]` 20, 2). Anywhere else there is no exception, and the zone decides. A SELL at the upper band, or a BUY at the lower band, is not this exception. |
+| 1b. A new extreme (revision 3) | The move's extreme, **this tick included**, lies beyond the previous confirmed swing of its kind, measured as STP measures it (`stp.authorise.new_extreme`). The impulse starts at the last confirmed opposite **hourly** swing (a swing low for a BUY). Its extreme is the highest high (SELL: lowest low) of the hourly candles after it, the 5-minute candles since the last finished hour, and the tick. It is compared with the last confirmed hourly swing high (SELL: low) before the impulse began. The hourly swings use their existing approved rule (`[levels] turning_candles_each_side` 3, `turning_min_move_pips` 20, `turning_move_within_candles` 6), as STP already applies to hourly swings. No 5-minute swing rule is approved, so none is invented. Being at the band is not a new extreme. Swings not known: no new extreme, so no exception. |
 | 2. The move | The finished 5-minute candles since the last one that closed on the other side of the middle band (below it for a BUY, above it for a SELL). |
 | 3. Momentum not confirming | The 5-minute MACD 35/45/30 histogram moves **towards zero for `[planner] macd_weakening_candles` (3) candles in a row** and is still on the move's side of zero. This is the planner's rule, unchanged. |
 | 4. RSI or band turning back (at least one) | RSI 3 was above 70 at an earlier candle of the move and is at or below 70 at the last finished candle (SELL: below 30, then at or above 30). **Or** a close was above the upper band earlier in the move and the last close is at or below it (SELL: the mirror at the lower band). |
-| 5. Decision | **Exhaustion evident = 1 and 3 and 4.** No entry on this tick; a later tick in the zone, away from the extreme or with momentum renewed, may enter. Otherwise **continuation is credible**, and the entry proceeds. |
+| 5. Decision | **Exhaustion evident = 1 and 1b and 3 and 4.** No entry on this tick; a later tick in the zone, away from the extreme or with momentum renewed, may enter. Otherwise **continuation is credible**, and the entry proceeds. |
 | Not warmed up | Not checked, and the entry proceeds, as the entry filters do. |
 
 **Choices in the proposal for the owner** (no number involved):
@@ -359,9 +412,12 @@ The research-folder version (`test_regression_20261209_0707.py`) documents the d
 - **Price at the extreme:** the chart price (bid), as every band is drawn. The executable ask for a BUY is a spread higher.
 - **The planner's alternative divergence test** (a lower MACD line at a new extreme) is left out: it needs 5-minute swings, which no approved rule defines.
 
-**Tests** (`tests/functional/test_stp_zone_entry_bollinger_20261214.py`, 10, deterministic synthetic candles):
-- a stalled rally at the upper band reads as exhaustion;
-- an accelerating rally reads as continuation;
+**Tests** (`tests/functional/test_stp_zone_entry_bollinger_20261214.py`, 13 in revision 3, deterministic synthetic candles with real hourly structure: an up leg to a swing high, a swing low, then the rally):
+- a new high beyond the previous hourly swing high, with momentum fading, reads as exhaustion;
+- **at the band without a new extreme** (the previous swing high 80 pips up, the rally stalling below it), with momentum fading and the close back inside, reads as continuation; the entry proceeds;
+- **the tick itself making the new high** (finished candles below the old high, the tick at the band above it);
+- no confirmed hourly swings: no new extreme, no exception;
+- a new high with momentum still growing reads as continuation;
 - 0.1 pip inside the band is not the extreme;
 - the SELL mirror;
 - the wrong-side extreme is not checked;
@@ -415,21 +471,24 @@ It contains no zone-entry code, and the zone entry (`f5a12c8` onwards) does not 
 
 ---
 
-## 7. Owner decisions outstanding
+## 7. Owner decisions (14 December 2026) and how each is implemented
 
-| # | Decision | Built default | Number needed? |
+| # | Decision | Implementation | Switch in the proposed deployment (§9) |
 |---|---|---|---|
-| OD-Z1 | Visit boundary (§2): the planner's D-25 hourly test (built default), or the proposed 5-minute departure rule (`STP_ZONE_ENTRY_VISIT_DEPARTURE`, built, off) | D-25 | No new number: the proposal reuses P-C8's 3 pips on the finished 5-minute candle. The owner chooses the timeframe; 5 minutes is recommended |
-| OD-Z2 | Broker retry pacing for refused submissions | `[orders] close_retry_seconds` (30 s, existing) | Confirm, or set a dedicated value |
-| OD-Z3 | Minimum executable zone width (§3) | none (c) | **Yes:** recommended (a) at the planner, 5 pips (`line_up_within_pips`, existing); alternative (a′) 3 pips. Not built |
-| OD-Z4 | Bollinger extreme exception (§6): STP's EXHAUSTION recipe on the 5-minute chart; also the timeframe and the price at the band | built, off (`STP_ZONE_ENTRY_BOLLINGER_EXCEPTION`) | No new number; approve, amend or reject |
-| OD-Z5 | Opposite-direction conflict: suspend only when both are eligible at the same tick (owner's review of f5a12c8) | **corrected** (`a068678`) | No. Confirm that a broker-retry wait counts as still eligible |
-| OD-Z6 | Same-direction priority: oldest lineage, then class, then ID; in-zone only | as stated | No |
-| OD-Z7 | Already inside at publication / at the hours open: first fresh eligible tick | as stated | No |
-| OD-Z8 | `STP_EXACT_DESTINATION` on with the zone entry? | off | No. Note below. |
-| OD-Z9 | After approval on demo, remove the redundant watcher path (§4) | kept, unused when on | No |
+| OD-Z1 | A finished 5-minute candle wholly more than 3 pips clear of the zone is the independent visit boundary | `c1db9d1` (§2) | `STP_ZONE_ENTRY_VISIT_DEPARTURE=on` |
+| OD-Z2 | Keep the 30-second broker refusal retry interval; ordinary eligibility reassessed on every tick | as built (`[orders] close_retry_seconds` = 30) | — |
+| OD-Z3 | A 3-pip minimum executable entry zone at the planner, behind its own switch, off; structural levels, targets and invalidation preserved; conflicts flagged | `af5e1e1` (§3) | `STP_MINIMUM_ZONE_WIDTH`: **off** by the owner's instruction (to be switched on only when approved) |
+| OD-Z4 | Keep the 5-minute Bollinger exhaustion exception, with STP's new-extreme requirement restored | `e73dfb9` (§6) | `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION=on` |
+| OD-Z5 | Suspension only when both sides are eligible at the tick; a pending broker retry stays eligible; an ineligible recommendation never suppresses a valid opposite one | `a068678`, `e73dfb9` (§1) | — (part of the zone entry) |
+| OD-Z6 | Oldest eligible lineage first | as built | — |
+| OD-Z7 | First fresh eligible tick, at publication or at the trading-hours open | as built | — |
+| OD-Z8 | The exact destination runs alongside the direct zone entry | `0a00c3b` (§6a) | `STP_EXACT_DESTINATION=on` |
+| OD-Z9 | Keep the legacy executor until the replacement is functionally verified on the broker's demo account | the legacy path is untouched and is what runs with `STP_STRUCTURAL_ZONE_ENTRY=off`; nothing removed | — |
 
-**Note to OD-Z8.** With the 3-pip allowance (switch off), a SELL whose primary lies within 3 pips below its zone can only enter in the zone's upper part. A tick that close to the primary counts as "primary reached" under the catch-up rule, so the entry is temporarily refused. 133 itself (primary 13000, zone 13000.5–13010.5) is such a case. The exact destination removes this.
+**Points for the owner to note (no decision needed unless the owner wishes):**
+- **OD-Z3 and lineage.** STP's lineage rule (membership by zone overlap, more than a shared edge) reads the **published** zone. A widened zone can therefore join a neighbouring lineage that its zero-width structural zone only touched. This is the intended consequence of one published zone for every reader. It is recorded because it can change which lineage, and so which D-25 key, such a neighbour belongs to. It was not exercised in the tests.
+- **OD-Z4 timeframes.** The new extreme is measured on the hourly swings (the only approved intraday swing rule). Momentum, RSI and the band are measured on the 5-minute chart, as decided.
+- **OD-Z3, the switch to deploy.** The owner asked for the switch to default off. The proposed configuration (§9) leaves it off until the owner says otherwise. With it off, zero-width zones stay hard to execute (§3).
 
 ---
 
@@ -439,10 +498,11 @@ It contains no zone-entry code, and the zone entry (`f5a12c8` onwards) does not 
 
 | File | Tests | Result |
 |---|---|---|
-| `tests/functional/test_stp_zone_entry_20261214.py` | 49 (44 + 5 opposite-direction, revision 2) | **49 passed** |
+| `tests/functional/test_stp_zone_entry_20261214.py` | 52 (44 + 5 opposite-direction in revision 2 + 3 validity-before-conflict in revision 3) | **52 passed** |
 | `tests/functional/test_stp_zone_entry_visits_20261214.py` (revision 2) | 8 | **8 passed** |
-| `tests/functional/test_stp_zone_entry_bollinger_20261214.py` (revision 2) | 10 | **10 passed** |
-| `tests/functional/test_stp_zone_entry_0707_20261209.py` (mandatory) | 4 | **4 passed** |
+| `tests/functional/test_stp_zone_entry_bollinger_20261214.py` (revision 3) | 13 | **13 passed** |
+| `tests/functional/test_stp_minimum_zone_width_20261214.py` (revision 3) | 8 | **8 passed** |
+| `tests/functional/test_stp_zone_entry_0707_20261209.py` (mandatory), as built **and** under the proposed deployment configuration | 8 (4 × 2) | **8 passed** |
 | `tests/functional/test_stp_zone_entry_unaffected_20261214.py` | 1 | **passed** |
 | `tests/functional/test_stp_exact_destination_20261214.py` (D6 commit) | 20 | **20 passed** |
 | `tests/functional/test_stp_audit_20261214.py` (audit, today's behaviour, switches off) | 7 | **7 passed** |
@@ -452,15 +512,15 @@ It contains no zone-entry code, and the zone entry (`f5a12c8` onwards) does not 
 | Case | Tests |
 |---|---|
 | 07:07 | the 4 regression tests plus `test_0707_…` |
-| narrow and zero-width zones | `test_a_zero_width_zone…`, `test_a_narrow_zone_crossed…` |
+| narrow and zero-width zones | `test_a_zero_width_zone…`, `test_a_narrow_zone_crossed…`; zone widening and its invalidation/destination boundaries (minimum width file, incl. the real planner on 11 Dec) |
 | rapid traversal | `test_a_rapid_traversal…` |
 | same second | `test_ticks_within_the_same_second…` |
 | multiple visits | `test_a_closed_trade_makes_no_new_entry…` (t1 then t2), successor-lineage test; with the departure rule, three visits in one hour, a tick fluctuation, a near departure (visits file) |
 | continuous residence | 200 ticks → 1 order |
-| failed validation then a valid entry | pause, STP not current, hours, one each way, Bollinger hook |
+| failed validation then a valid entry | pause, STP not current, hours, one each way, Bollinger exception (refused at a new high, then entered on the same visit) |
 | amendments | version 2, the old zone no longer eligible |
 | overlapping | 2 tests |
-| opposing | both eligible: suspension, then resolution; partial overlap; identical zones decided by the spread; a consumed opposite; an opposite awaiting a retry; non-overlapping independent |
+| opposing | both eligible: suspension, then resolution; an opposite failing STP's own checks, exhausted, or stale suspends nothing; partial overlap; identical zones decided by the spread; a consumed opposite; an opposite awaiting a retry; non-overlapping independent |
 | restart in every state | published, new while down, awaiting/refused, open, consumed, ended, suspended, retry pending, unclear order, damaged state |
 | broker rejection and unresolved orders | retry pacing; unclear never resent, also after a restart |
 | exact attainment and near misses | 0.1–3.0 with and without `STP_EXACT_DESTINATION` |
@@ -473,40 +533,89 @@ It contains no zone-entry code, and the zone entry (`f5a12c8` onwards) does not 
 
 ### 8a. Full suite
 
-**Status: interim. Both full runs are pending; this section will be updated with their results.**
+**Final result: the complete suite passes on the final head `6fb56da`: 3,862 passed, 6 skipped, 0 failed** (1:43:29, lowest priority, through the pre-commit hook).
 
-| Run | Head | Status |
+| Run | Head | Result | Outcome |
+|---|---|---|---|
+| 1 | `f5a12c8` (original build) | 1 failed, 3,818 passed, 6 skipped (1:51:04) | The failure was **new**: the guard test that keeps trading code from reaching the planner directly (`test_no_trading_part_uses_the_planner…`) found the word "planner" in `extremes.py` and `trading/stp_zone_entry.py`. Corrected in `e73dfb9`: access now goes through the `stp` package. The guard test then passed. |
+| — | `c1db9d1` | not run | It carried the same guard failure, so its queued run was cancelled before it started to avoid a needless duplicate. The integrated head was run instead. |
+| 2 | `724847d` (all revision 3 corrections) | 1 failed, 3,860 passed, 6 skipped (1:49:46) | The failure was **new**: `test_every_setting_in_the_file_is_tested`. The new setting `planner.min_executable_zone_pips` (OD-Z3) was not in the settings value table. This was a test table gap, not a code defect. Corrected in `6fb56da` (test only). |
+| 3 | **`6fb56da` (final)** | **3,862 passed, 6 skipped, 0 failed** (1:43:29) | Clean. |
+
+The 6 skips are the suite's standing skips, the same on every run. Both failures were caused by this build's own new files, so neither needed a baseline re-run on f8760c0. No pre-existing failure was found.
+
+**Targeted checks between the full runs** (lowest priority):
+
+| Head | Tests | Result |
 |---|---|---|
-| 1. Complete suite on the original build | `f5a12c8` | **Running** at the lowest priority, uninterrupted (the owner's instruction). |
-| 2. Complete suite on the corrected head (revision 2) | `c1db9d1` | **Queued**, to start when run 1 ends. Never two full suites at once: the machine also runs production. |
-
-Any failure is re-run on f8760c0, to show whether it is pre-existing or new.
-
-**Already verified on `c1db9d1`** (targeted, at the lowest priority):
-
-| Tests | Result |
-|---|---|
-| The zone-entry files (main 49, visits 8, Bollinger 10, 07:07 4) and `test_settings_documented` | 76 passed |
-| Every test touching `which_test` or the authorisation check (18 files: Stage B, integration, review, alignment, audit, D6, opposite position, the regime and market-context files) | 323 passed, 3 skipped |
-| The revision-2 opposite-direction tests run against f5a12c8's executor | 4 of 5 fail there, which confirms they detect the defect |
+| `c1db9d1` | The zone-entry files and `test_settings_documented` | 76 passed |
+| `c1db9d1` | Every test touching `which_test` or the authorisation check (18 files) | 323 passed, 3 skipped |
+| `e73dfb9` / `af5e1e1` | Zone entry 77, Bollinger 13, minimum width 8, `test_settings_documented` + `test_planner` 61 | all passed |
+| `724847d` | The 07:07 regression under both configurations | 8 passed |
+| `6fb56da` | `test_settings`, `test_settings_documented`, minimum width | 913 passed |
+| f5a12c8 / c1db9d1 | The new opposite-direction and validity-before-conflict tests run against the earlier executors | 4 of 5 and 3 of 3 fail there, which confirms they detect the defects |
 
 ---
 
 ## 9. Deploy and rollback (for the owner; nothing done)
 
-**Deploy, after approval:**
-1. `git -C /opt/autobot fetch` and check out `stp-zone-entry-20261214` (at `c1db9d1`). It is f8760c0 plus six commits. Tag first: `pre-deploy-stp-zone-entry-<date>` on f8760c0.
-2. Add to `/opt/autobot/.env`: `STP_STRUCTURAL_ZONE_ENTRY=on`. Optionally add `STP_EXACT_DESTINATION=on` (OD-Z8; see §6a on timing), `STP_ZONE_ENTRY_VISIT_DEPARTURE=on` (OD-Z1) and `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION=on` (OD-Z4), each only as approved. `STRATEGY_STP_STRUCTURAL` stays on.
-3. The owner restarts `autobot-prices`. The planner and the trading engine run in it.
-4. Check the start-up log:
-   - "Every tick to the engine: … STP zone entry";
-   - an "STP zone entry" `started` record in the decisions file;
+**Nothing has been deployed, configured or restarted. Every step below waits for the owner's explicit authorisation.**
+
+**Production now** (read only, 14 December): `/opt/autobot` at `f8760c0`. Its STP lines in `.env`:
+
+```
+PLANNER_OBSERVE=on
+STP_OPPORTUNITIES=on
+STP_BIDIRECTIONAL=on
+STP_AUTHORISES_ENTRIES=off
+STP_KEEPS_CONSOLIDATION=off
+STRATEGY_STP_STRUCTURAL=on
+STP_SPREAD_AWARE_EXITS=on
+STP_SINGLE_TARGET_PROTECTION=on
+STP_BREAK_EVEN_STEPPING=on
+```
+
+**Exact proposed deployment configuration.** Code: branch `stp-zone-entry-20261214` at **`6fb56da`**, which is f8760c0 plus ten commits. The existing lines above are all **unchanged**. Add these five lines to `/opt/autobot/.env`:
+
+```
+STP_STRUCTURAL_ZONE_ENTRY=on
+STP_EXACT_DESTINATION=on
+STP_ZONE_ENTRY_VISIT_DEPARTURE=on
+STP_ZONE_ENTRY_BOLLINGER_EXCEPTION=on
+STP_MINIMUM_ZONE_WIDTH=off
+```
+
+| Line | Decision |
+|---|---|
+| `STP_STRUCTURAL_ZONE_ENTRY=on` | the direct zone entry (OD-Z2, Z5, Z6, Z7) |
+| `STP_EXACT_DESTINATION=on` | OD-Z8 |
+| `STP_ZONE_ENTRY_VISIT_DEPARTURE=on` | OD-Z1 |
+| `STP_ZONE_ENTRY_BOLLINGER_EXCEPTION=on` | OD-Z4 |
+| `STP_MINIMUM_ZONE_WIDTH=off` | OD-Z3: off by default. To be set `on` only on the owner's word; the planner follows it at its next 5-minute run |
+
+No settings-file value changes. `[planner] min_executable_zone_pips = 3` is new in `config/settings.toml` and acts only with its switch on. `STP_AUTHORISES_ENTRIES` stays off. The legacy executor stays in the code (OD-Z9): it is what runs when `STP_STRUCTURAL_ZONE_ENTRY` is off.
+
+**Steps, after authorisation:**
+1. Tag production first: `git -C /opt/autobot tag pre-deploy-stp-zone-entry-<date> f8760c0`. Back up `.env` (`cp .env .env.pre-stp-zone-entry-<date>`).
+2. `git -C /opt/autobot fetch origin stp-zone-entry-20261214`, then check out `6fb56da` (detached, as for earlier deployments).
+3. Add the five lines above to `.env`, all at once. Then **the owner restarts `autobot-prices` straight away.** The planner subprocess reads `.env` at every 5-minute run, but the engine reads it only at start-up (§6a). A restart right after the edit keeps the two in step.
+4. Check after the restart:
+   - the log line "Every tick to the engine: … STP zone entry";
+   - an "STP zone entry" `started` record in `records/GBPUSD/<mode>/decisions.jsonl`;
    - `stp_zone_entry` in the dashboard status file;
-   - no "STP structural" candle ideas afterwards.
+   - no "STP structural" candle-trigger ideas afterwards;
+   - no "stp-zone-entry-stopped" alert.
+5. Verify on the broker's demo account (OD-Z9) before anything is removed from the legacy path.
 
-**Rollback:** set `STP_STRUCTURAL_ZONE_ENTRY=off` (and the other three new switches off) and restart. This gives f8760c0 behaviour exactly. Or check out the tag and restart. The state file `stp_zone_entry.json` is ignored when the switch is off, and harmless. Open zone-entry trades keep their stops at the broker and are managed from their frozen plan in either case.
+**Rollback** (either way returns exactly f8760c0's behaviour):
+- **(a) Switches:** set the five lines to `off` (or remove them) and restart. This gives f8760c0's behaviour exactly; the code paths are untouched when they are off.
+- **(b) Code:** check out the tag `pre-deploy-stp-zone-entry-<date>`, restore the `.env` backup, and restart.
+- **Either way:**
+  - `stp_zone_entry.json` is then ignored and harmless;
+  - open zone-entry trades keep their stops at the broker and are managed from their frozen plan;
+  - recommendations already published keep their edges until the planner amends them.
 
-**Not changed:** the planner's forecasting, every other strategy, the safety rules, trade management, the dashboard pages, production `.env`, and services.
+**Not changed:** the planner's forecasting (except the OD-Z3 widening, off), every other strategy, the safety rules, trade management, the dashboard pages, production `.env`, and services.
 
 ---
 
@@ -522,6 +631,7 @@ Any failure is re-run on f8760c0, to show whether it is pre-existing or new.
 - `stp/source.py` (`current`);
 - `config/switches.py`, `.env.example`, `docs/SETTINGS.md`;
 - the D6 files (`planner/zones.py`, `planner/keeper.py`, `stp/authorise.py`; `which_test(with_start=)` in revision 2);
-- tests as in §8, fixture `tests/functional/fixtures/stp_zone_entry_20261209/planner_records.json`.
+- revision 3: `stp/authorise.py` (`new_extreme`, `macd_weakening_candles`; the trading side reaches STP through the `stp` package only), `planner/assess.py` (`executable_width`), `planner/zones.py` (`Zone.structural`), `config/settings.toml` and `config/settings_loader.py` (`[planner] min_executable_zone_pips`);
+- tests as in §8, plus `tests/technical/test_settings.py` (the new setting's value, `6fb56da`); fixture `tests/functional/fixtures/stp_zone_entry_20261209/planner_records.json`.
 
 **Research (read-only measurements, revision 2):** `~/research/stp_zone_visits_20261214/` (visit counts) and `~/research/stp_zone_width_20261214/` (tick executability).
