@@ -2,7 +2,7 @@
 
 **Maintained file.** Each entry records the decision, who made it, when, and its status. Entries are never deleted.
 A change is a new entry that refers to the old one. The roadmap is `market_intelligence_roadmap.md`.
-**Last updated:** Monday 14 December 2026 (ACT-ST: slow trend recognition activated; DEP-STPZ and RST-01 preserved).
+**Last updated:** Monday 14 December 2026 (RST-02 and E-1..E-6: entry controls decided; ACT-ST, DEP-STPZ and RST-01 preserved).
 
 **Read first:** `autobot_functional_configuration_matrix.md` is the reconciled view of every feature, switch and control: approved, implemented, deployed, enabled and operational. Every AutoBot session reads it before any substantive analysis, recommendation or change (GOV-01).
 
@@ -234,3 +234,16 @@ integrated into the consolidated release (P6-DEP).
 |---|---|---|---|---|
 | ACT-ST | 14 Dec 2026 | Activate ST-1/ST-2 (`ANALYSER_SLOW_TREND=on`), on hold since 9 Dec, as recommended by `analyser_completion_dx04_dx12_20261214.md` (smallest coherent configuration). No other switch changed | Owner | **Done: LIVE since the owner's restart at 20:54:58 UTC** (PID 2215892); record `deployment_record_slow_trend_activation_20261214.md`. Live operation UNVERIFIED |
 | (open) | 14 Dec 2026 | Same report, items 2–4: record `TREND_ENDS_IN_CONSOLIDATION`, `ANALYSER_CONSOLIDATION_FIRST`, `ANALYSER_TREND_HOLDS_TO_100EMA` as approved, retained off by decision; P2 stays off; S-A not acted on | – | **Not decided** (the owner approved item 1 only). The three remain approved, not enabled (DX-04) |
+
+## Entry controls DX-03 / DX-05 (14 Dec 2026)
+
+Review: `dx03_dx05_entry_controls_review_20261214.md`. All decided by the owner, 14 Dec 2026, as recommended.
+
+| ID | Control | Decision | Status |
+|---|---|---|---|
+| E-1 / RST-02 | Rule 3, counter-trend tiring (`COUNTER_TREND_TIRING`, `COUNTER_TREND_EMERGING`, `COUNTER_TREND_HOURLY_CONFIRMED`) | **Restore** (approved 23–24 Nov; off since the 6 Dec R package) | `.env` set on 21:09:31 UTC; live from the owner's restart (`deployment_record_rule3_entry_controls_20261214.md`) |
+| E-2 | `EMA_PULLBACK_TREND_ONLY` | **Retained off by decision** (remains approved, not withdrawn) | Off |
+| E-3 | `EMA_PULLBACK_NO_R3_S3` | **Retained off by decision** | Off |
+| E-4 | `EMA_PULLBACK_SLOPE_DIRECTION` | **Withdrawn: superseded** by the unconditional signed hourly slope restored 6 Dec. Code not removed | Off |
+| E-5 | `RSI_STRETCH`, `TREND_DAY_RSI_OFF` | **Retained off by decision** | Off |
+| E-6 | `HOURLY_CONTEXT` (rule 1) | **Withdrawn: superseded** by Phase 4 regime admission (rejection strategies) and contrary to P-TREND-IND (continuation strategies). Code not removed | Off |
