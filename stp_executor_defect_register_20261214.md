@@ -6,7 +6,7 @@
 
 **Who did what.** Two sessions did the work in parallel and the owner asked for one register:
 - D1–D5, D11, D12, the restart investigation and the 07:07 regression test come from the executor defect session (`~/research/stp_executor_defects_20261214`).
-- D6–D10 come from the functional audit session (`~/research/stp_audit_20261214/wt`, branch `audit/stp-functional-20261214`; deterministic tests `tests/functional/test_stp_audit_20261214.py`, **7 passed**). Its commit hash will be added when it lands.
+- D6–D10 come from the functional audit session (`~/research/stp_audit_20261214/wt`, branch `audit/stp-functional-20261214`; deterministic tests `tests/functional/test_stp_audit_20261214.py`, **7 passed**). Its commit is 65440e1, made with `--no-verify` (its own 7 tests run, not the whole suite); carried onto the redesign branch as d8a8950 (see `stp_zone_entry_implementation_20261214.md`).
 
 ## 0. Summary
 
