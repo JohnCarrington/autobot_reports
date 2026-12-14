@@ -7,7 +7,8 @@ them. Where this file and a decision record disagree, the decision record wins, 
 - **Companion files:** the decision register `market_intelligence_decision_register.md` (decisions from 8 Dec 2026),
   the switch reference `docs/SETTINGS.md` and `config/switches.py` in the AutoBot repository, and the deployment
   requests and designs named in each row.
-- **Last reconciled:** Monday 14 December 2026, about 19:30 UTC, against the running production process (section 2).
+- **Last reconciled:** Monday 14 December 2026, about 20:15 UTC, against the running production process (section 2):
+  checks 1–4 of the owner's review of `ae7e7ef`.
 - **Reconciled by:** Claude (read-only). No code, setting or service was changed to produce this file.
 
 ## 0. Mandatory use (governance)
@@ -50,8 +51,9 @@ Values:
 - **Y**: yes.
 - **N**: no.
 - **–**: not applicable.
-- **?**: UNVERIFIED (not shown either way by the evidence read).
-- **(Y)**: operational but silent: enabled, and no live case has yet called for it to act.
+- **?**: not shown either way by the evidence read (outside the O column).
+- **UNVERIFIED** (O column only): enabled, but the records 8–14 Dec show no live action. Owner's rule (review of
+  `ae7e7ef`, 14 Dec): such a capability is never marked Y or (Y).
 
 ## 1. Sources read for this reconciliation
 
@@ -97,6 +99,112 @@ Values:
 | Undo point | tag `pre-deploy-lsr-momentum-20261213` (= `810ce30`) + `.env.bak-20261213-lsr-momentum` | deployment addendum `1200470` |
 | Dashboard process | `autobot-dashboard`, PID 2042106, started 11 Dec 08:53:10 UTC, so it is running **`810ce30`** code. `f8760c0` changed `dashboard/static/index.html` (and the switch list) after that start | `ps`; `git diff 810ce30 f8760c0 -- dashboard`. See DX-09 |
 | Master switch | `TRADING=on`; pause file absent (`status.json` `paused: false`) | `.env`, `status.json` |
+| Process re-checked | PID **2175679** unchanged at 20:15 UTC (same PID as the review), user `autobot`, started 14 Dec 08:39:44 UTC | `systemctl show -p MainPID`, `ps` |
+| How settings reach the process | The app reads `.env` and `config/settings.toml` itself at start-up. The process environment holds none of the 80 `.env` keys | section 2.1 |
+
+### 2.1 Running settings vs `.env` (check 1, 14 Dec 2026 ~20:00 UTC)
+
+**Process:** `autobot-prices`, PID 2175679 (unchanged since the review), user `autobot`.
+
+**How the application gets its settings: it reads `.env` itself after start-up. The environment does not pass
+them in.**
+- The unit file sets only `Environment=PYTHONUNBUFFERED=1` (`deploy/autobot-prices.service:19`, the same as the
+  installed `/etc/systemd/system/autobot-prices.service:19`). It has no `EnvironmentFile=` line.
+- `prices/service.py:74`: `settings = settings or load_or_exit()`.
+- `config/settings_loader.py:966-971`: `load_or_exit()` → `load_settings(path, switches_from=env_path())`. That
+  reads `config/settings.toml`, plus the switches in `.env` through `config/switches.py` `read_switches`
+  (`parse(Path(path).read_text())`).
+- `config/env_file.py:15-21`: `ENV_PATH` is `/opt/autobot/.env`, overridden only by the environment variable
+  `AUTOBOT_ENV_FILE`. The settings file path is overridden only by `AUTOBOT_SETTINGS`
+  (`config/settings_loader.py:26, 909`). **Neither variable is in the process environment**, so the defaults
+  `/opt/autobot/.env` and `/opt/autobot/config/settings.toml` are the files read.
+- Credentials are read from the same `.env` by the app's own readers:
+  - `ig/secrets.py` `load_credentials` (broker login);
+  - `alerts/telegram.py` `load_telegram` and `news/finnhub.py` `load_key` (these re-read `.env` each time they are
+    called);
+  - `dashboard/auth.py` (dashboard process).
+
+**`/proc/2175679/environ` holds 12 variables:** `HOME`, `INVOCATION_ID`, `JOURNAL_STREAM`, `LANG`, `LOGNAME`,
+`MEMORY_PRESSURE_WATCH`, `MEMORY_PRESSURE_WRITE`, `PATH`, `PYTHONUNBUFFERED`, `SHELL`, `SYSTEMD_EXEC_PID`, `USER`.
+**None of the 80 `.env` keys is among them.** So no setting can be compared through the environment. SAME/DIFFERENT
+from `/proc` is not applicable to any switch or credential.
+
+**/proc cannot show the settings the app loaded itself.** They are held in the process's memory. The best evidence
+without a restart:
+
+| Evidence | What it shows | Result |
+|---|---|---|
+| `.env` last written 13 Dec 22:42:12 UTC; `config/settings.toml` 13 Dec 22:42:08; process started 14 Dec 08:39:44 | Both files are older than the process, and `load_or_exit()` reads them once at start-up | Loaded switches = current file, unless the file was changed and restored with its old timestamp (no evidence of that) |
+| `data/trading/GBPUSD/status.json`, written by the running process (19:48:27 UTC) | `trading_on` and `switched_on` for 10 strategies | All **SAME** as `.env`: `TRADING` on; EMA pullback, breakout, level reversal, STP structural, LSR, Momentum on; Bollinger bounce, Asian range breakout, session sweep, New York open reversal off |
+| Start-up log 14 Dec 08:40:45–08:40:50 | "Tick strategies on: LSR, Momentum"; "Trading ON"; Market Context built | **SAME**: `STRATEGY_LSR`, `STRATEGY_MOMENTUM`, `TRADING`, `MARKET_CONTEXT` on |
+| Start-up log 08:40:46 | Broker login on a DEMO account | Consistent with `IG_ACC_TYPE`; credential values not compared |
+| Live decision records (section 3, O column) | Behaviour consistent with the switch values (no regime refusal of continuation ideas after 9 Dec = TSI on; refusals "its switch … is off") | Consistent; indirect |
+
+**Limits.** No log line or file lists the whole loaded switch set. For the other switches (about 50), the evidence is
+only the file timestamps plus behaviour. Behaviour cannot tell "off" from "on but never triggered". An exact proof
+needs a settings dump from the process itself at its next restart. Running `python -m config` now would only read the
+file again, not the running process, so it was not run.
+
+**Credentials (name only; none is in the process environment, so no /proc comparison is possible):**
+
+| Name | Value | In process environment | SAME / DIFFERENT vs `.env` |
+|---|---|---|---|
+| `IG_USERNAME` | [REDACTED] | no | n/a (read from `.env` by the app) |
+| `IG_PASSWORD` | [REDACTED] | no | n/a |
+| `IG_API_KEY` | [REDACTED] | no | n/a |
+| `IG_ACCOUNT_ID` | [REDACTED] | no | n/a |
+| `IG_ACC_TYPE` | [REDACTED] | no | n/a (log: DEMO login) |
+| `TELEGRAM_BOT_TOKEN` | [REDACTED] | no | n/a |
+| `TELEGRAM_CHAT_ID` | [REDACTED] | no | n/a |
+| `FINNHUB_API_KEY` | [REDACTED] | no | n/a |
+| `DASHBOARD_PASSWORD` | [REDACTED] | no | n/a (dashboard process) |
+| `DASHBOARD_SECRET_KEY` | [REDACTED] | no | n/a (dashboard process) |
+
+### 2.2 Trade records (check 2)
+
+**Files:**
+- `data/records/GBPUSD/trades.jsonl` (the live record: 261 "opened", 258 "closed", 1 "close corrected" events);
+- its five `trades.jsonl.before-*-correction` backups (superseded copies; not checked separately);
+- the open-trade state `data/trade_manager/GBPUSD/open_trades.json`;
+- test data `data/records_test_junk_20261108/` (8 Nov, not trading records: 4 + 10 opened, 3 closed, no field
+  missing).
+
+**Each record is an event.** An "opened" event has neither field, by design. Both fields are on the "closed" event:
+- (a) `best_pips`: the best open profit reached, in pips;
+- (b) `close_reason` (plus `how_closed` and `closed_by`).
+
+For a trade still open, the best profit so far is in `open_trades.json` (`best`) and `status.json` (`best_pips`).
+That file is not a closed-trade record.
+
+**Result:** 258 closed events.
+- **`close_reason`** is present on all 258.
+- **`best_pips`** is present on 252 and **missing (null) on 6**. All 6 are trades the owner closed by hand at the
+  broker (channel SYSTEM, `closed_by: owner`), on 9–10 Nov:
+  - `AB261109075520-1dd927f0` (breakout);
+  - `AB261109082504-e31f720e` (level reversal);
+  - `AB261109093903-e6ab2e00` (slow grind);
+  - `AB261110151924-2a9a014b` (slow grind);
+  - `AB261110162619-81b74285` (level reversal);
+  - `AB261110170429-2eb5d332` (Bollinger bounce).
+- **No strategy** has the field missing on a bot close.
+- 3 trades were still open at the check: `AB261214171208-7681e322` (breakout), `AB261214173302-824ac7df` (LSR) and
+  `AB261214193802-2be02d6b`. They have no closed event yet.
+- No field was added.
+
+**Example (closed LSR trade, 14 Dec; the broker's deal id redacted):**
+
+```json
+{"event": "closed", "paper": false, "reference": "AB261214150612-78198997", "deal_id": "[REDACTED]", "pair": "GBPUSD",
+ "strategy": "LSR", "direction": "buy", "size_gbp_per_pip": 10, "market_state": "emerging trend down",
+ "opened_utc": "2026-12-14T15:06:12Z", "entry_price": "12870.8", "open_price": "12870.8", "stop_pips": "18",
+ "stop_price": "12852.8", "take_profit_pips": null, "take_profit_price": null, "take_profit_kind": "none",
+ "reason": "LSR: LSR buy on the tick at 15:06:12 UTC (bid 12869.3, offer 12870.8): 30-minute window high 12875.4 low 12860.9 (14.5 pips); 8.4 pips up from the low",
+ "level": "", "tick": {"signal_utc": "2026-12-14T15:06:12.214Z", "bid": "12869.3", "offer": "12870.8", "why": "30-minute window high 12875.4 low 12860.9 (14.5 pips); 8.4 pips up from the low", "ambiguous": false},
+ "premise": "no premise (its existing exits only)", "closed_utc": "2026-12-14T17:02:17Z", "close_price": "12853.0",
+ "how_closed": "close", "close_reason": "LSR initial stop (18 pips) (IG's level)", "pips": "-17.8", "gbp": "-178.00",
+ "result": "loss", "minutes_open": 116, "best_pips": "1.5", "levels_lined_up": "", "half_close": null, "rest": null,
+ "closed_by": "bot", "stop_moves": [], "price_source": "IG's confirmation"}
+```
 
 ## 3. Functional and configuration matrix
 
@@ -134,16 +242,16 @@ safety rules (`trading/engine.py _tick_trade`).
 
 | Ref | Control | Switch / setting | Approved / amended | A | I | D | E | O | Applies to | Exemptions (decision) | Discrepancy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| SF-01 | Rule 1, pause switch | `trading.pause_file` | design §6 | Y | Y | Y | Y | (Y) | all | – | – |
+| SF-01 | Rule 1, pause switch | `trading.pause_file` | design §6 | Y | Y | Y | Y | UNVERIFIED (the pause switch was never engaged; no "pause switch" decision 8–14 Dec) | all | – | – |
 | SF-02 | Rules 2–4: strategy checks, switch re-check, hours/news/Friday (`may_open`) | – | design §4, §6 | Y | Y | Y | Y | Y | all | per-strategy hours (HN rows) | – |
 | SF-03 | Rule 5, per-strategy limit | `limits.max_open_trades_per_strategy = 1` | 8 Nov; bounce and session strategies 1 each direction (15–16 Nov); STP structural 1 each way (D-10, 7 Dec) | Y | Y | Y | Y | Y | all except EMA pullback | EMA pullback no limit while EMA_PULLBACK_ONE_AT_A_TIME is off | DX-03 |
-| SF-04 | Rule 5, most at once | `limits.max_open_trades = 7` | 5 (design) → **7, owner 13 Dec** (`f8760c0`) | Y | Y | Y | Y | Y | all counted strategies, LSR and Momentum included | EMA pullback and STP structural not counted (`counts_towards_most_at_once`); bounce and session strategies not held back | `safety/rules.py` and the `counts_towards_most_at_once` docstrings still say 5 (DX-08) |
-| SF-05 | Rules 6–8: size £10/pip, total risk ≤ £100,000, funds ≥ £5,000 | `trade.size_gbp_per_pip`, `safety.*` | 8 Nov | Y | Y | Y | Y | (Y) | all | – | – |
-| SF-06 | Rule 9, one view at a time | none (always on) | 9 Nov; bounce excluded 15 Nov | Y | Y | Y | Y | (Y) | level reversal against the trend; Bollinger bounce 5m | not the hourly bounce, STP structural or tick strategies | – |
+| SF-04 | Rule 5, most at once | `limits.max_open_trades = 7` | 5 (design) → **7, owner 13 Dec** (`f8760c0`) | Y | Y | Y | Y | UNVERIFIED (the total was never reached; no "most at once" refusal 8–14 Dec) | all counted strategies, LSR and Momentum included | EMA pullback and STP structural not counted (`counts_towards_most_at_once`); bounce and session strategies not held back | `safety/rules.py` and the `counts_towards_most_at_once` docstrings still say 5 (DX-08) |
+| SF-05 | Rules 6–8: size £10/pip, total risk ≤ £100,000, funds ≥ £5,000 | `trade.size_gbp_per_pip`, `safety.*` | 8 Nov | Y | Y | Y | Y | UNVERIFIED (no size, risk or funds refusal 8–14 Dec) | all | – | – |
+| SF-06 | Rule 9, one view at a time | none (always on) | 9 Nov; bounce excluded 15 Nov | Y | Y | Y | Y | UNVERIFIED (no rule 9 refusal 8–14 Dec) | level reversal against the trend; Bollinger bounce 5m | not the hourly bounce, STP structural or tick strategies | – |
 | SF-07 | Rule 10, once a day | none | 16 Nov | Y | Y | Y | Y | – (strategies off) | session strategies only | – | – |
 | SF-08 | Rule 11, one signal one trade | `ONE_SIGNAL_ONE_TRADE` (on/off) | 18 Nov (analyser control stage 3) | Y | Y | Y | N (off) | N | ideas with a signal key: hourly bounce, sweep, NYOR (LR and BB5m only via STP Stage B) | STP structural | Off since R (6 Dec); was on before. Approved, not enabled |
 | SF-09 | **Rule 12, no entry opposite an open position** | `OPPOSITE_POSITION_RULE` (off/all/stp) | **Option A (`all`) approved and deployed 3 Dec** (`~/research/opposite_position_20261203/`), with precedence over the bounce's no-hindrance; restoration plan row 12 "Retain" | Y | Y | Y | **N (off)** | N | all, tick strategies included | STP structural both ways (D-10) | **DX-01**: off since R (6 Dec), never re-enabled. Forensic O-1 and D-22 await the owner |
-| SF-10 | IG minimum stop distance not pre-checked | – | 8 Nov | Y | Y | Y | Y | Y | all | – | – |
+| SF-10 | IG minimum stop distance not pre-checked | – | 8 Nov | Y | Y | Y | Y | UNVERIFIED (a non-check; no record can show it) | all | – | – |
 
 ### 3.3 Market Analyser and Market Intelligence (Phases 1–6), range trading corrections
 
@@ -163,13 +271,13 @@ safety rules (`trading/engine.py _tick_trade`).
 | MI-02 | Phase 2 price journey | part of MI-01 | P2-D1..D6 8 Dec | `analyser/journey.py` | Y | Y | Y | Y | Y | – | – | – |
 | MI-03 | Phase 3 classification and transitions | part of MI-01 | P3-D1..D5 8 Dec | `analyser/regime.py` | Y | Y | Y | Y | Y (regime in 229 idea records) | – | – | – |
 | MI-04 | Phase 4 strategy admission | `REGIME_ADMISSION` (needs MI-01) | P4-D1..D7 8 Dec; P4-Q1 superseded by P-STP-IND; P4-D1 amended by P-TREND-IND (continuation group, while TSI on) | `strategies/common.py regime_admission` | Y | Y | Y | Y | Y (refusals: range trade 27, level reversal 1, others on strategies now off) | rejection strategies | STP structural, tick (independent); continuation group (TSI) | RT-OI-1: only RT-2's edge entry checks the band at the executable price; recorded, not extended (owner) |
-| MI-05 | Phase 5 structural trade management (M-1..M-4) | `REGIME_MANAGEMENT` (needs MI-01) | P5-D1..D6 8 Dec | `trade_premise`, `trade_manager/manager.py` | Y | Y | Y | Y | (Y)? No structural half-close/close action found in trade-manager records 8–14 Dec; forensic §3.6 shows a level-reversal premise recorded 14 Dec | range trade, level reversal | STP structural (P5-D4, P-STP-IND), tick, continuation group (TSI) | OI-LIVE-1: first live action still to be confirmed |
-| MI-06 | Phase 6 exhaustion and reversal (X-1 admission at the 4-hour destination; X-2 break-even on a developing reversal) | `REGIME_EXHAUSTION` (needs MI-01) | P6-D1..D6 8 Dec; no predictive exhaustion rule (P6-D3) | `analyser/regime.py exhaustion_admission` | Y | Y | Y | Y | Y (admission: 2 records with the 4-hour journey); X-2 (Y)? | X-1: rejection strategies against the 4-hour journey (band); the continuation part covers only the TSI-exempt group, so it is inert. X-2: premise trades | as MI-05 | – |
-| MI-07 | RT-1 regime timing in RANGING | `RANGE_REGIME_TIMING` (needs MI-04) | RT-D1 8 Dec | `range_regime_decides` | Y | Y | Y | Y | Y | rejection strategies | STP structural, tick | – |
-| MI-08 | RT-2 edge entry (range trade) | `EDGE_ENTRY` | RT-D2, RT-D5 8 Dec | `strategies/range_trade` | Y | Y | Y | Y | ? (no "edge entry" record found) | range trade | – | OI-LIVE-1 |
+| MI-05 | Phase 5 structural trade management (M-1..M-4) | `REGIME_MANAGEMENT` (needs MI-01) | P5-D1..D6 8 Dec | `trade_premise`, `trade_manager/manager.py` | Y | Y | Y | Y | UNVERIFIED (no structural half close, close or break-even in the trade-manager records 8–14 Dec) | range trade, level reversal | STP structural (P5-D4, P-STP-IND), tick, continuation group (TSI) | OI-LIVE-1: first live action still to be confirmed |
+| MI-06 | Phase 6 exhaustion and reversal (X-1 admission at the 4-hour destination; X-2 break-even on a developing reversal) | `REGIME_EXHAUSTION` (needs MI-01) | P6-D1..D6 8 Dec; no predictive exhaustion rule (P6-D3) | `analyser/regime.py exhaustion_admission` | Y | Y | Y | Y | UNVERIFIED (no X-1 refusal and no X-2 break-even in the records 8–14 Dec) | X-1: rejection strategies against the 4-hour journey (band); the continuation part covers only the TSI-exempt group, so it is inert. X-2: premise trades | as MI-05 | – |
+| MI-07 | RT-1 regime timing in RANGING | `RANGE_REGIME_TIMING` (needs MI-04) | RT-D1 8 Dec | `range_regime_decides` | Y | Y | Y | Y | UNVERIFIED (no record shows a rejection strategy admitted in RANGING by the edge rule instead of the state table) | rejection strategies | STP structural, tick | – |
+| MI-08 | RT-2 edge entry (range trade) | `EDGE_ENTRY` | RT-D2, RT-D5 8 Dec | `strategies/range_trade` | Y | Y | Y | Y | UNVERIFIED (no edge-entry order 8–14 Dec) | range trade | – | OI-LIVE-1 |
 | MI-09 | RT-3 edge reach | `EDGE_REACH` | RT-D3 8 Dec (ranging only, not destinations) | `range_admission` | Y | Y | Y | Y | Y ("rejection line" in 5 records) | rejection strategies | STP structural, tick | – |
 | MI-10 | RT-D6 / RT-O1 range trade opposite-band exit vs destination | – | design separately; not to be implemented without approval | – | design only | N | N | – | – | – | – | Outstanding |
-| MI-11 | Trend strategies independent (P-TREND-IND, C-1, S-0) | `TREND_STRATEGIES_INDEPENDENT` | 9 Dec (`trend_strategies_exemption_proposal_20261209.md`; verification `4764d46`) | `trend_independent` | Y | Y | Y | Y | Y | slow grind, EMA pullback, breakout, Asian range breakout | – | Supersedes P4-D1 and the Phase 5/6 premise rules for the continuation group while on |
+| MI-11 | Trend strategies independent (P-TREND-IND, C-1, S-0) | `TREND_STRATEGIES_INDEPENDENT` | 9 Dec (`trend_strategies_exemption_proposal_20261209.md`; verification `4764d46`) | `trend_independent` | Y | Y | Y | Y | Y (226 continuation ideas after 9 Dec 09:38, none refused by the regime) | slow grind, EMA pullback, breakout, Asian range breakout | – | Supersedes P4-D1 and the Phase 5/6 premise rules for the continuation group while on |
 | MI-12 | Slow trend recognition ST-1/ST-2 | `ANALYSER_SLOW_TREND` | Design approved and built 9 Dec; **activation on hold** (owner, 9 Dec ~15:40 UTC) pending the M5 simplification assessment (S-A..S-E await the owner, `m5_state_machine_simplification_assessment_20261209.md`) | `analyser/states.py`, `analyser/features.py` | Y (build); activation N | Y | Y | N (default off) | N | – | – | Owner decision pending |
 | MI-13 | Trend ends only in consolidation | `TREND_ENDS_IN_CONSOLIDATION` | 24 Nov; restoration plan row 14 "Retain; Priority 2" | `analyser/states.py` | Y | Y | Y | N | N | analyser | – | DX-04 |
 | MI-14 | Consolidation first (P1) | `ANALYSER_CONSOLIDATION_FIRST` | 3 Dec (P1, deployed 3 Dec); row 14 Retain | `analyser/states.py` | Y | Y | Y | N | N | analyser | – | DX-04 |
@@ -185,10 +293,10 @@ safety rules (`trading/engine.py _tick_trade`).
 | STP-03 | Bidirectional opportunities | `STP_BIDIRECTIONAL` | OD-06/16/17 | Y | Y | Y | Y | Y | – |
 | STP-04 | STP authority over other strategies (Stage B) and C2 structural alignment | `STP_AUTHORISES_ENTRIES` | Stage B approved 25 Nov; **PD-03 (8 Dec): stays disabled**; CF-01/CF-02 | superseded by PD-03 | Y | Y | N | N | Off by decision. C2 (`stp/alignment.py`) runs only while this is on, so it is inert. Not a discrepancy |
 | STP-05 | STP keeps consolidation (P3) | `STP_KEEPS_CONSOLIDATION` | 3 Dec | Y | Y | Y | N | N | Acts only with STP-04 on, so no effect while STP-04 is off |
-| STP-06 | Exit correction C1: spread-aware SELL destinations | `STP_SPREAD_AWARE_EXITS` | D-1/D-2, 9 Dec; deployed 10 Dec 10:29 (`5f7365f`) | Y | Y | Y | Y | Y | STP structural only |
-| STP-07 | C2: single-target protection | `STP_SINGLE_TARGET_PROTECTION` | D-3/D-4, 9 Dec | Y | Y | Y | Y | (Y) | – |
+| STP-06 | Exit correction C1: spread-aware SELL destinations | `STP_SPREAD_AWARE_EXITS` | D-1/D-2, 9 Dec; deployed 10 Dec 10:29 (`5f7365f`) | Y | Y | Y | Y | UNVERIFIED (no bid-reached market close of an STP SELL found since 10 Dec 10:29) | STP structural only |
+| STP-07 | C2: single-target protection | `STP_SINGLE_TARGET_PROTECTION` | D-3/D-4, 9 Dec | Y | Y | Y | Y | UNVERIFIED (no single-target break-even move identified) | – |
 | STP-08 | C3: break-even stepping | `STP_BREAK_EVEN_STEPPING` | D-5..D-7, 9 Dec | Y | Y | Y | Y | Y (stop moves recorded) | – |
-| STP-09 | STP dashboard (fills, refused triggers) | – | proposal 1 of `380da54`, 11 Dec | Y | Y | Y (dashboard on `810ce30`) | – | Y | – |
+| STP-09 | STP dashboard (fills, refused triggers) | – | proposal 1 of `380da54`, 11 Dec | Y | Y | Y (dashboard on `810ce30`) | – | UNVERIFIED (dashboard not inspected; not in the trading records) | – |
 
 ### 3.5 Entry restrictions (`strategies/entry_filters.py`, `strategies/common.py`, strategy code)
 
@@ -213,7 +321,7 @@ restoration plan's recommendation (`restoration_plan.md`); the owner then chose 
 | ENT-13 | EMA pullback no hourly gap minimum | `EMA_PULLBACK_NO_HOURLY_GAP_MIN` | 25 Nov | row 6: **Reverse** | Y→reversed | Y | Y | N | N | EMA pullback | Consistent |
 | ENT-14 | EMA pullback only in trading hours | `EMA_PULLBACK_TRADING_HOURS` | 21 Nov | row 1: **Reverse** (the 20:30 daily close kept, unswitched) | Y→reversed | Y | Y | N | N | EMA pullback | Consistent |
 | ENT-15 | EMA pullback one at a time | `EMA_PULLBACK_ONE_AT_A_TIME` | 21 Nov | row 8: **Reverse** | Y→reversed | Y | Y | N | N | EMA pullback | Consistent. The forensic audit (14 Dec) put its effect that day at +12.2 |
-| ENT-16 | Direction rule (section 2.3) | none | 7–8 Nov | – | Y | Y | Y | Y | Y | EMA pullback only (every other strategy is in `NO_DIRECTION_RULE`) | – |
+| ENT-16 | Direction rule (section 2.3) | none | 7–8 Nov | – | Y | Y | Y | Y | UNVERIFIED (no direction-rule refusal 8–14 Dec) | EMA pullback only (every other strategy is in `NO_DIRECTION_RULE`) | – |
 
 ### 3.6 Trade management, profit protection and exits
 
@@ -221,20 +329,20 @@ restoration plan's recommendation (`restoration_plan.md`); the owner then chose 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | MG-01 | Slow grind profit lock 15/10 | `slow_grind.lock_*` | 8 Nov | Y | Y | Y | Y | Y (closes 10 Dec) | slow grind | – | – |
 | MG-02 | EMA pullback TP100 lock | `EMA_PULLBACK_TP100_LOCK` | 6 Dec (`1f9ca5c`) | Y | Y | Y | Y | Y (10 Dec closes) | EMA pullback with TP 100 (big-news day or trend day) | EMA pullback with TP 30 | – |
-| MG-03 | Profit-lock chronology fix (a finished candle that started before the lock armed cannot trigger it) | none | owner's branch `fix/profit-lock-sequencing-20261213` (`7adc4a7`), in `f8760c0` | Y | Y | Y (since 14 Dec 08:39) | Y | (Y) | MG-01, MG-02 | – | Fixes the live finding in `8fe8066` (late closes 3 and 10 Dec) |
+| MG-03 | Profit-lock chronology fix (a finished candle that started before the lock armed cannot trigger it) | none | owner's branch `fix/profit-lock-sequencing-20261213` (`7adc4a7`), in `f8760c0` | Y | Y | Y (since 14 Dec 08:39) | Y | UNVERIFIED (no lock has armed since 14 Dec 08:39) | MG-01, MG-02 | – | Fixes the live finding in `8fe8066` (late closes 3 and 10 Dec) |
 | MG-04 | Trail behind the last 3 candles from +12 | `bounce.*`, `[session strategies].trail_*` | 15–16 Nov | Y | Y | Y | Y | – | hourly bounce, session strategies (all off) | every enabled strategy | No enabled candle strategy has a trail |
 | MG-05 | Bounce break-even at +6 and half close at the opposite band; pace and target | `bounce.*` | Step 3; half-close fix 7 Dec (`a2e8d1a`) | Y | Y | Y | Y | – (BB5m off since 14 Dec) | Bollinger bounce 5m | – | – |
 | MG-06 | Range trade close at the opposite band | `range_trade.close_percent_at_opposite_band` (100: in full) | design §4; Step 3 restoration | Y | Y | Y | Y | Y (11 Dec 19:05, 19:32; 14 Dec 14:38) | range trade | – | The `trade_manager/manager.py` module docstring (item 3) still says "half close … 50%"; the code (line 295) and settings say in full (DX-08) |
 | MG-07 | **Emerging-trend ladder** (+5 at +10, +10 at +15) | `EMERGING_LADDER` | 21 Nov (`c72499b`); on until 6 Dec; restoration plan row 13 "Retain for now" | Y | Y | Y | **N** | N | trades opened in "emerging trend" | STP structural, tick (by code) | **DX-02**: off since R; forensic O-2 |
-| MG-08 | Phase 5 M-2..M-4, Phase 6 X-2 | see MI-05, MI-06 | 8 Dec | Y | Y | Y | Y | (Y)? | range trade, level reversal | see MI-05 | – |
+| MG-08 | Phase 5 M-2..M-4, Phase 6 X-2 | see MI-05, MI-06 | 8 Dec | Y | Y | Y | Y | UNVERIFIED (as MI-05, MI-06) | range trade, level reversal | see MI-05 | – |
 | MG-09 | STP structural own exits (half at primary, break-even, C1–C3) | STP-06..08 | 7 and 9 Dec | Y | Y | Y | Y | Y | STP structural | – | Defect register D1–D12 |
 | MG-10 | LSR exits (initial stop 18, protection at +20, trail 35) and Momentum exits (30-pip ratchet), no TP | `[lsr]`, `[momentum]` | 11 Dec | Y | Y | Y | Y | Y (14 Dec closes) | tick strategies | – | – |
 | MG-11 | 20:30 UK close every day | `hours.close_all_trades_at` | design; EMA pullback daily close mandatory 6 Dec | Y | Y | Y | Y | Y | all except breakout (Friday only); tick: own close or 20:30, whichever is first | breakout on Mon–Thu | – |
-| MG-12 | Close 15 min before big news | `news.*` | 7–8 Nov | Y | Y | Y | Y | ? | all not in `NEWS_ALLOWED` (range trade, level reversal, STP structural, bounces, sessions) | EMA pullback, breakout, slow grind, LSR, Momentum (D-18(a)) | – |
+| MG-12 | Close 15 min before big news | `news.*` | 7–8 Nov | Y | Y | Y | Y | UNVERIFIED (no pre-news close 8–14 Dec) | all not in `NEWS_ALLOWED` (range trade, level reversal, STP structural, bounces, sessions) | EMA pullback, breakout, slow grind, LSR, Momentum (D-18(a)) | – |
 | MG-13 | Close on a confirmed level rejection | – | 7–8 Nov, 15 Nov | Y | Y | Y | Y | Y (BB5m closes 8–11 Dec) | range trade, Bollinger bounce 5m | all others (`NO_LEVEL_CLOSE`) | `closed_on_level_rejection` docstring says "the range trade only", but the code also closes BB5m. Code = live behaviour (DX-08) |
 | MG-14 | Fixed stops and TPs | `STOP_LOSS_PIPS=12`, `STOP_LOSS_PIPS_EMA_PULLBACK=12`, `TAKE_PROFIT_PIPS=100`, per-strategy settings | 7–8 Nov; breakout stop 12 (6 Dec) | Y | Y | Y | Y | Y | as `stop_loss_pips` / `take_profit_pips` | – | – |
 | MG-15 | Execution integrity (C1: unresolved orders and orphans, one try per candle, peek timing, broker close level) | none | 27 Nov, 2 Dec (`fadf228`); restoration plan row 16 "Retain all" | Y | Y | Y | Y | Y | all | – | – |
-| MG-16 | Half-closed trade restore after restart | none | 9 Dec crash fix (in `dabf194`) | Y | Y | Y | Y | (Y) | all | – | – |
+| MG-16 | Half-closed trade restore after restart | none | 9 Dec crash fix (in `dabf194`) | Y | Y | Y | Y | UNVERIFIED (no restart with a half-closed trade since the fix; 0 trades taken over on 14 Dec) | all | – | – |
 | MG-17 | 5-minute exhaustion calls used for exits | – | **not approved**: Research 6 (4 Dec) found no edge; P6-D3 no predictive rule | N | N | – | – | – | – | – | Recorded so it is not mistaken for a missing control |
 
 ### 3.7 Hours, news and pairs
@@ -242,7 +350,7 @@ restoration plan's recommendation (`restoration_plan.md`); the owner then chose 
 | Ref | Control | Setting | Prod | Applies to | Exempt |
 |---|---|---|---|---|---|
 | HN-01 | Trading hours (UK) | `NEW_TRADES_FROM` / `NEW_TRADES_UNTIL` | 06:00 / 20:30 | range trade, level reversal, breakout, bounces, sessions, STP structural | EMA pullback, slow grind (own hours); LSR and Momentum (own windows, owner 11 Dec) |
-| HN-02 | Big-news no-new-trades window | `news.*`, `config/news_table.toml` | on | as HN-01 except below | EMA pullback, breakout, slow grind, LSR, Momentum (`NEWS_ALLOWED`) |
+| HN-02 | Big-news no-new-trades window | `news.*`, `config/news_table.toml` | on (O: UNVERIFIED: no big-news refusal 8–14 Dec) | as HN-01 except below | EMA pullback, breakout, slow grind, LSR, Momentum (`NEWS_ALLOWED`) |
 | HN-03 | NYOR not on a 13:30 big-news day | `new_york_open_reversal.no_trade_if_big_news_at` | – (strategy off) | NYOR | – |
 | HN-04 | Rollover pause 21:55–22:15 | `ema_pullback.rollover_*`, `slow_grind.rollover_*` | on | EMA pullback, slow grind | – |
 | HN-05 | Pairs | `PAIRS_ON` | GBPUSD | – | – |
@@ -356,6 +464,9 @@ is off (PD-03).
 | DX-11 | STP structural executor: open defects D1–D12. The redesign (ND-02) is built, not deployed | `stp_executor_defect_register_20261214.md`, `d146510` | Known defects in an enabled strategy | ND-02 deployment decision |
 | DX-12 | Slow trend ST-1/ST-2 deployed with the switch off. Activation on hold since 9 Dec, pending the M5 assessment | MI-12 | Approved build, activation pending | S-A..S-E |
 | DX-13 | `PLANNER_OBSERVE` is named "observe only", but STP structural trades from the planner's output | `config/switches.py` | Naming only | None |
+| DX-14 | **The live broker account ID is published in the PUBLIC reports repository.** The exact value of `IG_ACCOUNT_ID` in the live `.env` appears in 4 files (8 places): `2026-09-27_bb_scalp_2wk/dealing_rules.json`, `2026-09-27_bb_scalp_2wk/report.md`, `rest_burn_storage_20260827.md`, `test_isolation_telegram_rest_allowance_20260827.md`. The README says account numbers are rendered `ACCT-1` | credential scan (section 8) | Credential-class exposure (an account identifier, not a password). It is also in git history, so editing the files alone would not remove it | Scrub the files and rewrite the history, or accept. Nothing was changed by this check |
+| DX-15 | **Real broker deal IDs (`DIAAAA…`) are published in 34 files of the PUBLIC repository**, although the README says deal IDs are pseudonymised (`DEAL-01…`) | credential scan (section 8) | Broker identifiers, not credentials | Decide whether to pseudonymise |
+| DX-16 | `best_pips` is null on 6 closed trades, all closed by hand by the owner on 9–10 Nov | section 2.2 | Data gap on owner closes only; those trades are outside the bot's results anyway | None required |
 
 Nothing was found where a superseded decision is still being enforced, or a superseding decision is not in force.
 The STP authority / C2 switch-off (PD-03) and P-STP-IND are both correctly reflected in the code and configuration.
@@ -386,11 +497,84 @@ The STP authority / C2 switch-off (PD-03) and P-STP-IND are both correctly refle
 - The rationale for `EMA_PULLBACK_SLOPE_DIRECTION` being off: not in the restoration plan's table.
 - The approval record for the 13 Dec "most at once 5 → 7". It is recorded in the commit message of `f8760c0`
   ("owner, 13 December 2026") and in the deployment addendum `0559a0b`; the owner's own message was not read.
+- The full set of switch values held in the running process's memory: no log line lists them, and `/proc` shows
+  none because the app reads `.env` itself (section 2.1).
 - Rationales for the 7–16 Nov design decisions. They are cited by date from the code and `docs/SETTINGS.md`; the
   original conversations were not re-read.
 
-## 8. Change log
+## 8. Credential scan (check 3, 14 Dec 2026)
+
+**Scope:**
+- this matrix and every file changed in this commit (only `autobot_functional_configuration_matrix.md`);
+- the decision register as last changed (`ae7e7ef`);
+- all 530 files tracked in the reports repository at `ae7e7ef`. **The repository is public.**
+
+**What was searched for:**
+- **Exact values** of every credential in the live `.env`, matched in memory and never printed: `IG_USERNAME`,
+  `IG_PASSWORD`, `IG_API_KEY`, `IG_ACCOUNT_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `FINNHUB_API_KEY`,
+  `DASHBOARD_PASSWORD`, `DASHBOARD_SECRET_KEY`.
+- **Patterns:**
+  - assignments of password, passwd, api key, secret key, access token, bot token or auth token;
+  - broker session headers (`CST`, `X-SECURITY-TOKEN`);
+  - Telegram bot tokens;
+  - private key blocks;
+  - GitHub tokens (`gh?_…`);
+  - AWS access keys;
+  - broker deal IDs (`DIAAAA…`) and deal references;
+  - broker account-ID forms;
+  - e-mail addresses.
+
+**Result:**
+
+| Finding | Files | Assessment |
+|---|---|---|
+| Exact live broker account ID | `2026-09-27_bb_scalp_2wk/dealing_rules.json`, `2026-09-27_bb_scalp_2wk/report.md`, `rest_burn_storage_20260827.md`, `test_isolation_telegram_rest_allowance_20260827.md` | **Credential-class exposure: DX-14** |
+| Real broker deal IDs | 34 files (Aug–Dec 2026 reports, CSV/JSONL data and two scripts), including `production_recovery_half_close_crash_20261209.md`, `stp_10dec_reconciliation_and_halves_20261211.md`, `stp_structural_buy_review_20261209.md`, `stp_structural_sell_loss_20261209.md`, `host_161_bb_bounce_s_deal_reference_20260929.csv`, `ladder_real_fires_20260822/ladder_fires.jsonl` and `tm_v2/*.jsonl` | Identifiers, not credentials: DX-15 |
+| No password, API key, token, chat ID, private key or session header value found | – | The two "assignment" matches are code references to environment-variable names (`dashboard_hosting_for_new_bot_20261108.md`, `master_phase16_closeout_20260924.md`). They are false positives |
+| E-mail addresses | `post_restart_20260822_88f075d/REPORT.md` (git hosting address), `name_scrub_t0b_2026-07-30.md` and `public_scrub_session_2026-07-30.md` (`.local` placeholder) | Not credentials; no personal address |
+| This matrix and the register | – | **Clean.** In this matrix the deal id in the quoted trade record is `[REDACTED]`. The credential table shows names only |
+
+Values were never printed or written anywhere. No file other than this matrix was changed.
+
+## 9. O-column changes (check 4, 14 Dec 2026)
+
+Rule (owner, review of `ae7e7ef`): an enabled capability with no live action shown in the records is marked
+UNVERIFIED, never Y or (Y). Rows changed, before → after:
+
+| Row | Before | After |
+|---|---|---|
+| SF-01 | (Y) | UNVERIFIED (the pause switch was never engaged; no "pause switch" decision 8–14 Dec) |
+| SF-04 | Y | UNVERIFIED (the total was never reached; no "most at once" refusal 8–14 Dec) |
+| SF-05 | (Y) | UNVERIFIED (no size, risk or funds refusal 8–14 Dec) |
+| SF-06 | (Y) | UNVERIFIED (no rule 9 refusal 8–14 Dec) |
+| SF-10 | Y | UNVERIFIED (a non-check; no record can show it) |
+| MI-05 | (Y)? No structural half-close/close action found in trade-manager records 8–14 Dec; forensic §3.6 shows a level-reversal premise recorded 14 Dec | UNVERIFIED (no structural half close, close or break-even in the trade-manager records 8–14 Dec) |
+| MI-06 | Y (admission: 2 records with the 4-hour journey); X-2 (Y)? | UNVERIFIED (no X-1 refusal and no X-2 break-even in the records 8–14 Dec) |
+| MI-07 | Y | UNVERIFIED (no record shows a rejection strategy admitted in RANGING by the edge rule instead of the state table) |
+| MI-08 | ? (no "edge entry" record found) | UNVERIFIED (no edge-entry order 8–14 Dec) |
+| STP-06 | Y | UNVERIFIED (no bid-reached market close of an STP SELL found since 10 Dec 10:29) |
+| STP-07 | (Y) | UNVERIFIED (no single-target break-even move identified) |
+| STP-09 | Y | UNVERIFIED (dashboard not inspected; not in the trading records) |
+| ENT-16 | Y | UNVERIFIED (no direction-rule refusal 8–14 Dec) |
+| MG-03 | (Y) | UNVERIFIED (no lock has armed since 14 Dec 08:39) |
+| MG-08 | (Y)? | UNVERIFIED (as MI-05, MI-06) |
+| MG-12 | ? | UNVERIFIED (no pre-news close 8–14 Dec) |
+| MG-16 | (Y) | UNVERIFIED (no restart with a half-closed trade since the fix; 0 trades taken over on 14 Dec) |
+| HN-02 | on | on (O: UNVERIFIED: no big-news refusal 8–14 Dec) |
+
+Kept as Y, with live evidence in the records 8–14 Dec:
+- ST-01..05 and ST-11..13 (trades);
+- SF-02 (49 "outside the trading hours" and 203 "switch off" refusals);
+- SF-03 (24 per-strategy limit refusals);
+- MI-00..04 (state changes; context logged; journey and regime refusals);
+- MI-09 ("rejection line" band in 5 records);
+- MI-11 (226 continuation ideas after 9 Dec 09:38, none refused by the regime; evidence text added, value unchanged);
+- STP-01..03 and 08;
+- MG-01, 02, 06, 09, 10, 11, 13, 14 and 15.
+
+## 10. Change log
 
 | Date | Change | By |
 |---|---|---|
 | 14 Dec 2026 | Created. Reconciled against `f8760c0` / PID 2175679 | Claude (owner's brief, 14 Dec) |
+| 14 Dec 2026 | Owner's review of `ae7e7ef`, checks 1–4: section 2.1 (running settings vs `.env`), 2.2 (trade records), 8 (credential scan), 9 (O-column changes). Section 2, "Last reconciled", DX-14..DX-16 and section 7 updated. MI-06's earlier "2 records" claim was a loose text match, now UNVERIFIED. Read-only; no code, setting or service changed | Claude (owner's review, 14 Dec) |
