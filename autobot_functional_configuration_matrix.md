@@ -7,8 +7,8 @@ them. Where this file and a decision record disagree, the decision record wins, 
 - **Companion files:** the decision register `market_intelligence_decision_register.md` (decisions from 8 Dec 2026),
   the switch reference `docs/SETTINGS.md` and `config/switches.py` in the AutoBot repository, and the deployment
   requests and designs named in each row.
-- **Last reconciled:** Monday 14 December 2026, about 21:00 UTC, after the owner's restart at 20:54:58 UTC activating
-  `ANALYSER_SLOW_TREND` (ACT-ST, record `deployment_record_slow_trend_activation_20261214.md`). DEP-STPZ and RST-01 preserved.
+- **Last reconciled:** Monday 14 December 2026, about 21:15 UTC, after the owner's restart at 21:11:23 UTC for RST-02 (rule 3;
+  record `deployment_record_rule3_entry_controls_20261214.md`). ACT-ST, DEP-STPZ and RST-01 preserved.
 - **Reconciled by:** Claude (read-only). No code, setting or service was changed to produce this file.
 
 ## 0. Mandatory use (governance)
@@ -91,15 +91,15 @@ Values:
 
 | Item | Value | Evidence |
 |---|---|---|
-| Running price/trading process | `autobot-prices`, PID **2215892**, started Mon 14 Dec **20:54:58 UTC** (owner's restart for ACT-ST; earlier today PID 2175679 from 08:39:44, PID 2214063 from 20:09:26 for RST-01, PID 2214924 from 20:36:49 for DEP-STPZ) | `ps`, `systemctl show` (ActiveEnterTimestamp 20:54:59, NRestarts 0) |
-| Running code | **`6fb56da`** (branch `stp-zone-entry-20261214`), unchanged by ACT-ST. No tracked file modified; untracked research files only | `git rev-parse`, `git status` at 20:53:55 |
-| Loaded configuration | `/opt/autobot/.env`, last written 14 Dec 20:53:55 UTC (ACT-ST: `ANALYSER_SLOW_TREND=on` appended), before the start at 20:54:58 | `diff` against `.env.bak-20261214-pre-slow-trend` shows only that line (and a comment); `read_switches` difference: `analyser_slow_trend` only |
-| Account | IG DEMO: `config/settings.toml` `account_type = "demo"`, demo API URL; login to the same DEMO account at 20:56:13 | `logs/prices.log` |
-| Start-up confirmations | 20:55:04 analyser week replay: 22 state changes differ from the live record (the switch acting on this week's candles; differences file `data/analyser/GBPUSD/replay_differences_2026-12-14.jsonl`), current state emerging trend down since 17:25; 20:56:13 DEMO login; 20:56:21 "Trading ON: 0 open trade(s) taken over", "Every tick to the engine: LSR, Momentum, STP zone entry", stream connected; 0 ERROR/Traceback lines | `logs/prices.log` 20:54:59–20:56:21 |
-| Undo point | ACT-ST: remove the `ANALYSER_SLOW_TREND` line (or restore `.env.bak-20261214-pre-slow-trend`, which keeps RST-01 and DEP-STPZ) and restart. DEP-STPZ undo: as in `deployment_record_stp_zone_entry_20261214.md` (tag `pre-deploy-stp-zone-entry-20261214` + `.env.bak-20261214-pre-stp-zone-entry`, which has the slow trend off). Never use backups older than RST-01 | `deployment_record_slow_trend_activation_20261214.md` |
+| Running price/trading process | `autobot-prices`, PID **2216900**, started Mon 14 Dec **21:11:23 UTC** (owner's restart for RST-02; earlier today PIDs 2175679 08:39:44, 2214063 20:09:26 RST-01, 2214924 20:36:49 DEP-STPZ, 2215892 20:54:58 ACT-ST) | `ps`, `systemctl show` (ActiveEnterTimestamp 21:11:24, NRestarts 0) |
+| Running code | **`6fb56da`** (branch `stp-zone-entry-20261214`), unchanged by ACT-ST and RST-02. No tracked file modified; untracked research files only | `git rev-parse` at 21:11 |
+| Loaded configuration | `/opt/autobot/.env`, last written 14 Dec 21:09:31 UTC (RST-02: the three rule 3 lines off → on), before the start at 21:11:23 | `diff` against `.env.bak-20261214-pre-rule3` shows only those three lines |
+| Account | IG DEMO: `config/settings.toml` `account_type = "demo"`, demo API URL; login to the same DEMO account at 21:12:29 | `logs/prices.log` |
+| Start-up confirmations | 21:11:27 analyser week replay (no new differences); 21:12:29 DEMO login; 21:12:36 "Trading ON: 0 open trade(s) taken over", "Every tick to the engine: LSR, Momentum, STP zone entry", stream connected; 0 ERROR/Traceback lines | `logs/prices.log` 21:11:24–21:12:36 |
+| Undo point | RST-02: restore `.env.bak-20261214-pre-rule3` (keeps RST-01, DEP-STPZ, ACT-ST) and restart. ACT-ST: `.env.bak-20261214-pre-slow-trend`. DEP-STPZ: tag `pre-deploy-stp-zone-entry-20261214` + `.env.bak-20261214-pre-stp-zone-entry`. Each older backup undoes the later changes too; never use backups older than RST-01 | the deployment records of 14 Dec |
 | Dashboard process | `autobot-dashboard`, PID 2042106, started 11 Dec 08:53:10 UTC, so it is running **`810ce30`** code. `f8760c0` changed `dashboard/static/index.html` (and the switch list) after that start | `ps`; `git diff 810ce30 f8760c0 -- dashboard`. See DX-09 |
 | Master switch | `TRADING=on`; pause file absent (`status.json` `paused: false`) | `.env`, `status.json` |
-| Process re-checked | Checks 1–4 (before RST-01) on PID 2175679; RST-01 PID 2214063; DEP-STPZ PID 2214924; ACT-ST PID 2215892, user `autobot` | `ps` |
+| Process re-checked | Checks 1–4 on PID 2175679; RST-01 PID 2214063; DEP-STPZ PID 2214924; ACT-ST PID 2215892; RST-02 PID 2216900, user `autobot` | `ps` |
 | How settings reach the process | The app reads `.env` and `config/settings.toml` itself at start-up. The process environment holds none of the 80 `.env` keys | section 2.1 |
 
 ### 2.1 Running settings vs `.env` (check 1, 14 Dec 2026 ~20:00 UTC)
@@ -316,7 +316,7 @@ restoration plan's recommendation (`restoration_plan.md`); the owner then chose 
 | ENT-03 | Rule 2b, RSI stretch | `RSI_STRETCH` | 21 Nov | row 4: remove the level reversal from scope; row 5: retain for the EMA pullback | Y, retained off (E-5) | Y | Y | N | N | exempt: slow grind, breakout, ARB, sweep | **Retained off by the owner's decision 14 Dec (E-5)**: live evidence since 6 Dec reverses plan rows 4 and 5; the planned form needs new code |
 | ENT-04 | Trend day turns off RSI stretch | `TREND_DAY_RSI_OFF` | 21 Nov | follows ENT-03 | Y, retained off (E-5) | Y | Y | N | N | – | Retained off with ENT-03 (E-5) |
 | ENT-05 | Breakout/ARB pullback entry | `PULLBACK_ENTRY` | 19 Nov | row 2: **Reverse** | Y→reversed | Y | Y | N | N | breakout, ARB | Consistent with the plan. The switch docstrings still say "ON if left out" (DX-07) |
-| ENT-06 | Rule 3, counter-trend tiring (+ emerging, + hourly confirmed) | `COUNTER_TREND_TIRING`, `COUNTER_TREND_EMERGING`, `COUNTER_TREND_HOURLY_CONFIRMED` | 23–24 Nov | row 10: **Retain** | Y | Y | Y | Y (on; live after the owner's restart, see section 2) | UNVERIFIED (no rule 3 decision yet) | bounces, level reversal, sweep, NYOR against the trend | **Restored 14 Dec (owner, E-1)**, all three switches; of its strategies only the level reversal is on. DX-05 rule 3 resolved |
+| ENT-06 | Rule 3, counter-trend tiring (+ emerging, + hourly confirmed) | `COUNTER_TREND_TIRING`, `COUNTER_TREND_EMERGING`, `COUNTER_TREND_HOURLY_CONFIRMED` | 23–24 Nov | row 10: **Retain** | Y | Y | Y | Y (on since 21:11:23 14 Dec) | UNVERIFIED (no rule 3 decision yet) | bounces, level reversal, sweep, NYOR against the trend | **Restored 14 Dec (owner, E-1)**, all three switches; of its strategies only the level reversal is on. DX-05 rule 3 resolved |
 | ENT-07 | Bounce only near 10:00/14:00/16:00 | `BOUNCE_ONLY_NEAR_TIMES` | 15 Nov: owner's switch, off | – | Y (off) | Y | Y | N | – | hourly bounce | Consistent |
 | ENT-08 | EMA pullback in "trend" only | `EMA_PULLBACK_TREND_ONLY` | 25 Nov | row 7: **Retain** | Y, retained off (E-2) | Y | Y | N | N | EMA pullback | **Retained off by the owner's decision 14 Dec (E-2)**: live +82.5 refused; would neutralise the ladder for the EMA pullback |
 | ENT-09 | EMA pullback no buy ≥ R3 / sell ≤ S3 | `EMA_PULLBACK_NO_R3_S3` | 25 Nov | row 9: **Retain** | Y, retained off (E-3) | Y | Y | N | N | EMA pullback | **Retained off by the owner's decision 14 Dec (E-3)** |

@@ -32,7 +32,19 @@ The code of E-4 and E-6 is not removed. Every one of tonight's earlier approved 
 
 ## 3. Restart and verification
 
-Pending the owner's restart (`sudo systemctl restart autobot-prices.service`); filled in afterwards.
+The owner restarted `autobot-prices`. New process **PID 2216900**, started **21:11:23 UTC** (ActiveEnterTimestamp
+21:11:24, NRestarts 0).
+
+| Check | Evidence | Result |
+|---|---|---|
+| Production commit | HEAD `6fb56da` | Correct |
+| Configuration | `.env` written 21:09:31, before the start. Loader: all three rule 3 switches on; rule 12 `all`, ladder on, slow trend on, STP zone entry on | Correct |
+| Rule 3 acting (dry run on the deployed configuration, no order) | Level reversal buy in "trend down" at 14 Dec 12:00: **refused**, because the hourly MACD histogram was −0.89 against −0.70 (not shrinking). Sell with the trend: allowed. Buy in consolidation: allowed | As designed |
+| Analyser | Week replay with no new differences (the states already include ACT-ST); emerging trend down since 17:25 | Consistent |
+| DEMO, trading | DEMO login 21:12:29; 21:12:36 "Trading ON: 0 open trade(s) taken over"; "Every tick to the engine: LSR, Momentum, STP zone entry"; stream connected; `status.json` 21:12:51 trading on, not paused, no warnings | Operational |
+| Errors | 0 ERROR/Traceback/CRITICAL lines after the start | None |
+
+Rule 3's O column stays **UNVERIFIED** until a live level reversal is checked by it.
 
 ## 4. Rollback
 
