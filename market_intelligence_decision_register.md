@@ -2,7 +2,7 @@
 
 **Maintained file.** Each entry records the decision, who made it, when, and its status. Entries are never deleted.
 A change is a new entry that refers to the old one. The roadmap is `market_intelligence_roadmap.md`.
-**Last updated:** Monday 14 December 2026 (GOV-01: the functional and configuration matrix).
+**Last updated:** Monday 14 December 2026 (RST-01: rule 12 and the emerging-trend ladder restored; D-22 resolved).
 
 **Read first:** `autobot_functional_configuration_matrix.md` is the reconciled view of every feature, switch and control: approved, implemented, deployed, enabled and operational. Every AutoBot session reads it before any substantive analysis, recommendation or change (GOV-01).
 
@@ -213,3 +213,10 @@ integrated into the consolidated release (P6-DEP).
 | ID | Date | Decision | By | Status |
 |---|---|---|---|---|
 | GOV-01 | 14 Dec 2026 | **Functional and configuration matrix.** `autobot_functional_configuration_matrix.md` is maintained as the definitive cross-reference between approved functionality, implementation, deployment, configuration and operational behaviour. Every AutoBot session reads it and follows its references before substantive analysis, recommendations or functional change. Every approved functional change, configuration change, deployment or rollback updates it. Before a deployment, the proposed configuration is reconciled against it, with every approved control that would be off listed in the request; after a deployment, the running configuration is verified and the matrix updated. A rollback does not withdraw an approved decision. Approved decisions are not reopened without new evidence and explicit owner approval. The pre-deployment reconciliation overlaps forensic-audit item O-4 (switch-vs-decision checklist); O-1 to O-3 stay open for the owner | Owner | Decided; matrix created 14 Dec 2026 (reconciled against `f8760c0`) |
+
+## Restoration of approved controls (14 Dec 2026)
+
+| ID | Date | Decision | By | Status |
+|---|---|---|---|---|
+| RST-01 | 14 Dec 2026 | Restore two approved controls switched off by the 6 Dec restoration R (forensic audit O-1, O-2; matrix DX-01, DX-02): `OPPOSITE_POSITION_RULE=all` (rule 12, Option A of 3 Dec), **LSR and Momentum included**, STP structural's exemption kept in both directions (D-10); `EMERGING_LADDER=on` with all existing applicability and exemptions. No code change, no other configuration change, no STP zone-entry deployment | Owner | **Done: LIVE since the owner's restart at 20:09:26 UTC** on `f8760c0` (PID 2214063); record `deployment_record_rule12_ladder_20261214.md`. Operational status UNVERIFIED until live action is recorded |
+| D-22 | 14 Dec 2026 | LSR/Momentum integration question D-22 (`lsr_momentum_integration_review_20261211.md`): does rule 12 apply to LSR and Momentum? **Yes**: both are refused an entry opposite any open bot position (except STP structural's), and their positions refuse other strategies' opposite entries | Owner | **Resolved** (RST-01) |
