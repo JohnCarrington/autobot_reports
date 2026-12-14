@@ -262,3 +262,11 @@ Committed as `tests/functional/test_tick_strategies_parity.py`, with the referen
 - Account: IG DEMO (`IG_ACC_TYPE=DEMO`, demo gateway; the order sender refuses any non-demo URL; account ****G4CJ).
 - Rollback: `git -C /opt/autobot checkout --detach pre-deploy-lsr-momentum-20261213`, restore `.env` from the backup, restart.
 - The production service restart is the owner's.
+
+## Addendum, 14 December 2026: live on IG DEMO
+
+- Restarted by the owner at 08:39:45 UTC (PID 2175679) on f8760c0. No positions were open before the restart, either in the bot or at the broker (broker check at 08:37 UTC).
+- Start-up: logged in to DEMO account ****G4CJ; "Tick strategies on: LSR, Momentum"; trading on with 0 open trades taken over; order sender ready with 0 open trades; price stream connected; tick log writing.
+- Status: Bollinger bounce 5m off; LSR and Momentum running and inside their entry windows; every other switch unchanged.
+- Warm-up after the restart (the tick log was empty): LSR can signal from 09:10:51 UTC, Momentum from 09:40:51 UTC.
+- The restart left one missing 5-minute candle (08:35), as previous restarts have.
