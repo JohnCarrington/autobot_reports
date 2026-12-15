@@ -293,3 +293,22 @@ Document: `autobot_master_architecture_roadmap.md`.
 |---|---|---|---|
 | O-2 | Adopt the roadmap's component ownership (section 3) and one definition per timescale with no new classifier (section 7.2) as the rule every future research result follows: a successful result goes to its one owning existing component | Owner, 15 Dec 2026 | **Approved; in force** |
 | O-1 | Record the five answers (regime, 5-minute state, live STP recommendations and invalidation, journey destination and remaining travel) in the existing idea and trade-open records, so the live demo can judge next-opportunity quality | Owner, 15 Dec 2026 | **Approved as recording only** (specification §10.1: read by no decision, no new calculation, own switch off if left out, byte-identical when off). Not built; matrix ND-14 |
+
+## Exhaustion P-1/P-2 (15 Dec 2026)
+
+Investigation: `exhaustion_continuation_reversal_investigation_20261215.md` (`f7889b8`). Implementation: `exhaustion_p1_p2_implementation_20261215.md`. Owner's decisions of 15 Dec 2026 (brief "AUTOBOT — EXHAUSTION IMPLEMENTATION"), not to be reopened in this work:
+
+| ID | Decision | Implementation status | Deployment status |
+|---|---|---|---|
+| D-A | Option (i): continuation strategies stay independent of Market Intelligence (C-1 kept); develop the M5 analyser | nothing to build | – |
+| P-1 | Approved: from consolidation, an emerging trend restarts only by a breakout or a qualifying rejection at a significant structural level (daily R2/R3/S2/S3, significant weekly S/R, previous day high/low, established hourly and 4-hour structural highs/lows); round numbers, daily pivot, R1, S1 not on their own | Built, switch `ANALYSER_CONSOLIDATION_STRUCTURAL_RESTART` (off if left out), branch `analyser-exhaustion-p1-p2-20261215` (not committed: content = frozen patch sha256 aad098d8 (staged in the worktree)). **Acceptance FAILs** (23 Nov 10:57; 14 Dec 19:25/19:38; 8 Dec slow trend): open decisions (weekly R1/S1; P-1 trade-off) | Not deployed; not active |
+| P-2 | Approved in principle: ST-2 must not override genuine consolidation after a failed extension; existing machinery first; no new parameter without approval | Built, switch `ANALYSER_SLOW_TREND_FAILED_EXTENSION` (off if left out), same commit: ST-2 holds only a proved trend (the trend proof's failure = failed extension; no new number). Acceptance PASS. Scope wording to be confirmed by the owner | Not deployed; not active |
+| P-1 (follow-up) | **Retained OFF; failed functional acceptance; not approved for activation** (owner, 15 Dec). The qualifying level list is agreed not to be the underlying problem | Code kept, off | Not active |
+| PEC | Narrower alternative to P-1 (post-exhaustion consolidation): investigated (`exhaustion_post_exhaustion_consolidation_design_20261215.md`), then **design approved for implementation behind its own switch, off if left out** (owner, 15 Dec); confirmation C2 (rejection close beyond the failed extreme; breakout and opposite direction unchanged) | Built, switch `ANALYSER_POST_EXHAUSTION_CONSOLIDATION` (off if left out), branch `analyser-exhaustion-p1-p2-20261215` (not committed: content = frozen patch sha256 aad098d8 (staged in the worktree)); report `exhaustion_pec_implementation_20261215.md` | Not deployed; not active |
+| P-2 (hold) | **Held for a combined deployment decision with PEC** (owner, 15 Dec) | Unchanged | Not deployed |
+| IDEA-1 | Idea-level comparison (production, P-2, P-2 + PEC) approved, outside trading hours only (owner, 15 Dec) | Run after 20:35 UTC 15 Dec | – |
+| P-3 | Deferred to a separate profit-retention investigation | Not built | – |
+| P-4 | `EMA_PULLBACK_NO_R3_S3` stays OFF | Unchanged | Off |
+| DX-04 | TEIC, CF, H100 unchanged | Unchanged | Off |
+| S-A..S-E | M5 simplification deferred for separate review | Unchanged | – |
+| P2 (MI-15) | `ANALYSER_CONSOLIDATION_ENDS_ON_BREAKOUT` confirmed OFF | Unchanged | Off |
