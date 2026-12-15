@@ -285,3 +285,11 @@ Reports: `profit_retention_investigation_20261215.md`, `market_analyser_simplifi
 | AN-5 | Short overnight ND-01 one-way proof assessment (analyser-only) | **Approved**, 15 Dec 2026, not to interfere with scheduled testing | Scheduled 20:31 UTC, coordinated with the integrated-suite coordinator; results to follow |
 | S-B, S-C, S-D (9 Dec) | Remaining M5 simplification proposals | **Closed as not pursued**, 15 Dec 2026 | S-E recorded as answered by C-1 + RT-1 |
 
+## Master architecture roadmap (15 Dec 2026)
+
+Document: `autobot_master_architecture_roadmap.md`.
+
+| ID | Decision | By | Status |
+|---|---|---|---|
+| O-2 | Adopt the roadmap's component ownership (section 3) and one definition per timescale with no new classifier (section 7.2) as the rule every future research result follows: a successful result goes to its one owning existing component | Owner, 15 Dec 2026 | **Approved; in force** |
+| O-1 | Record the five answers (regime, 5-minute state, live STP recommendations and invalidation, journey destination and remaining travel) in the existing idea and trade-open records, so the live demo can judge next-opportunity quality | Owner, 15 Dec 2026 | **Approved as recording only** (specification §10.1: read by no decision, no new calculation, own switch off if left out, byte-identical when off). Not built; matrix ND-14 |

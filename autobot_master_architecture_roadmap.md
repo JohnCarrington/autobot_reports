@@ -7,7 +7,7 @@ researched, and what is missing, against one architecture. It is updated as each
 - **Created:** Tuesday 15 December 2026, about 17:30 UTC.
 - **Production at creation:** `5b5019e`, PID 2229529 (owner's restart 08:54:37 UTC 15 Dec). Configuration as in the
   functional matrix, section 2.
-- **Nature:** an architecture and planning document. It changes no code, setting or service. It approves nothing.
+- **Nature:** an architecture and planning document. It changes no code, setting or service. It approves nothing itself; the owner's decisions on it are recorded in section 10 (O-1, O-2 approved 15 Dec).
   Every item it lists keeps the status its own decision record gives it. Where this file and a decision record
   disagree, the decision record wins.
 - **Companion files:**
@@ -266,8 +266,45 @@ Decisions already pending elsewhere are listed so that they are seen together. T
 | 6 | Projection programme decisions before stage 2 | `projection_techniques_research_methodology_20261215.md` §11 | – |
 | 7 | DX-04 disposition (TEIC, CF, H100) | `analyser_completion_dx04_dx12_20261214.md` items 2–4 | Record as retained off by decision (as recommended there) |
 | 8 | LSR/Momentum open integration decisions D-00..D-31 (ND-08), D-00 first | `lsr_momentum_integration_review_20261211.md` | D-00 before relying on the historical LSR sample |
-| **O-1** | Add the five answers (regime, 5-minute state, the live STP recommendation and its invalidation, journey destination and remaining travel) to the **existing** idea and trade records, so the live demo can judge next-opportunity quality (G-10). Recording only; no trading effect, no new component | this file | Optional. It is recording inside an existing record, not an observe-only capability, but the owner should confirm it is consistent with PD-08 |
-| **O-2** | Adopt section 3 (component ownership) and section 7.2 (one definition per timescale; no new classifier) as the rule every future research result must follow | this file | Yes |
+| **O-1** (**approved 15 Dec 2026, as recording only**) | Add the five answers (regime, 5-minute state, the live STP recommendation and its invalidation, journey destination and remaining travel) to the **existing** idea and trade records, so the live demo can judge next-opportunity quality (G-10). Recording only; no trading effect, no new component | this file | **Approved by the owner, 15 Dec 2026, as recording only.** Specification in section 10.1; not built |
+| **O-2** (**approved 15 Dec 2026**) | Adopt section 3 (component ownership) and section 7.2 (one definition per timescale; no new classifier) as the rule every future research result must follow | this file | **Approved by the owner, 15 Dec 2026.** In force for all future research results |
+
+### 10.1 O-1 specification: recording only (approved 15 Dec 2026, not built)
+
+**Purpose.** Let the live demo judge next-opportunity quality (G-10) from records, trade by trade, without any
+change to trading.
+
+**What is recorded.** One structured field, `opportunity`, added to records that already exist:
+- every `idea` decision record (the candle engine, the tick strategies and the STP zone entry all write one today);
+- the trade record at open.
+
+It holds the five answers as they stood at that moment, read from what is already published:
+
+| Answer | Source (existing, read only) | Content |
+|---|---|---|
+| Market regime (C1) | the Market Context's latest published value at the finished candle's end (the D-MI-1 lookup) | regime, range boundaries if RANGING, 4-hour journey relation |
+| 5-minute state (C2) | already recorded as `state` | unchanged; not duplicated |
+| Journey (Q1, Q2) | the Market Context journey | direction, origin, destination, remaining travel in pips, arrival/rejection flags |
+| STP view (Q1, Q3, Q5) | the planner's live published recommendations | for each live recommendation: id, direction, entry zone, destination(s), invalidation, status |
+| Invalidation (Q5) | as above, plus the trade's own stop | – |
+
+**Rules (these define "recording only").**
+1. Nothing in admission, execution, management or safety reads the field. A test proves this: decisions and orders
+   are identical with the recording on and off on the named acceptance days.
+2. No new calculation. Values are copied from what C1 and C3 already publish. A value that cannot be read is written as
+   null; it never delays or blocks an idea or an order.
+3. Its own switch, **off if left out** (proposed name `OPPORTUNITY_RECORDING`). With the switch off, records are
+   byte-identical to today's (the 8 Dec rule for excluded components).
+4. Recording covers every strategy, STP structural and the tick strategies included. It gives STP no authority
+   (PD-03) and puts no market reading into the tick strategies' decisions (owner, 11 Dec): it is written, not read.
+5. Within PD-08: it is used by the owner's live review of named trades (stage 4); it is not a shadow trading path.
+
+**Build plan.**
+- Not stacked onto tonight's integration snapshot (stage 0 is preserved).
+- Built on its own branch from the production line after the stage 1 results, with targeted tests, the full suite
+  outside trading hours, and the switch off.
+- Deployment and activation are the owner's decision, either with the stage 1 release or at the next restart.
+- The matrix gets a row (ND-14) now as approved, not built, and is updated at each step.
 
 ## 11. What this roadmap does not do
 
@@ -281,4 +318,5 @@ Decisions already pending elsewhere are listed so that they are seen together. T
 
 | Date | Change | By |
 |---|---|---|
+| 15 Dec 2026 | **Owner decisions:** O-2 approved (component ownership and one definition per timescale, in force); O-1 approved as recording only (specification section 10.1; not built; matrix ND-14). Production unchanged | Claude (owner's decision) |
 | 15 Dec 2026 | Created: architecture (six components and ownership), the five questions, workstream map W-1..W-9, gaps G-1..G-10, stages 0–7, results log, decisions O-1/O-2. Production unchanged (`5b5019e`, PID 2229529) | Claude (owner's brief, 15 Dec) |
