@@ -1,6 +1,7 @@
 # Market intelligence and trading profitability: roadmap and phase status
 
 **Maintained file.** It is updated at every phase change. Decisions are in `market_intelligence_decision_register.md`.
+**Above this file (15 Dec 2026):** `autobot_master_architecture_roadmap.md`, the master architecture and implementation roadmap that maps this programme, the later workstreams and the remaining gaps.
 **Last updated:** Tuesday 8 December 2026 (Phases 1, 2 and 3 built and functionally verified, integrated by Phase 4; ranging-market requirements PD-09 with the 7–8 December examples; Phases 1–4 LIVE since 11:24:45 UTC; Phase 5 design submitted).
 
 ## Objective

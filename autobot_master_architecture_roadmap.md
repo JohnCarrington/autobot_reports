@@ -1,0 +1,284 @@
+# AutoBot: master architecture and implementation roadmap
+
+**Maintained file.** It maps what AutoBot already has, what the owner has approved, what is built, what is still being
+researched, and what is missing, against one architecture. It is updated as each scheduled investigation reports
+(section 9).
+
+- **Created:** Tuesday 15 December 2026, about 17:30 UTC.
+- **Production at creation:** `5b5019e`, PID 2229529 (owner's restart 08:54:37 UTC 15 Dec). Configuration as in the
+  functional matrix, section 2.
+- **Nature:** an architecture and planning document. It changes no code, setting or service. It approves nothing.
+  Every item it lists keeps the status its own decision record gives it. Where this file and a decision record
+  disagree, the decision record wins.
+- **Companion files:**
+  - `autobot_functional_configuration_matrix.md`: the definitive record of approved, implemented, deployed, enabled
+    and operational status (GOV-01). The status codes A/I/D/E/O below are the matrix's.
+  - `market_intelligence_decision_register.md`: the decisions.
+  - `market_intelligence_roadmap.md`: the Phase 1–6 programme (complete and live). This file is the level above it.
+- **Terminology:** "the broker", "external analyst", "reference forecast" (governance rule 7).
+
+---
+
+## 1. Objective and the five questions
+
+**Owner's objective (15 Dec 2026):** AutoBot must identify and exploit the **next** market opportunity, rather than
+continue trading the previous one.
+
+At any moment of the trading day, AutoBot should be able to answer five questions:
+
+| # | Question | Short name |
+|---|---|---|
+| Q1 | Where is price most likely to travel next? | Direction and destination |
+| Q2 | How much of that movement remains? | Remaining travel |
+| Q3 | Where is the best entry location? | Entry location |
+| Q4 | Which existing strategy is best suited to exploit it? | Strategy selection |
+| Q5 | What would invalidate the opportunity? | Invalidation |
+
+Section 4 shows, for each question, which existing component answers it today, how strong the evidence is, and what
+is missing.
+
+## 2. Ground rules carried into this roadmap
+
+These are existing owner decisions. The roadmap is built inside them. It does not reopen any of them.
+
+| Rule | Source | Effect on the roadmap |
+|---|---|---|
+| Keep the existing machinery; no new governing component; no wholesale redesign | MI programme rules (8 Dec); owner brief 15 Dec | Every research result is mapped to an **existing** component. No new decision-maker is proposed |
+| Every capability must be used in a named trading decision; no permanent observe-only or shadow stage | PD-08 (8 Dec) | Each roadmap item names the decision that would use it |
+| The live demo is the judge; replays only check that code does what was said, on named trades | CF-05 (16 Nov); HT-12 | No item is justified by replay totals unless the owner asked for them |
+| No predictive exhaustion rule; exhaustion is used only through confirmed structure | P6-D3 (8 Dec); Research 6 (4 Dec) | Exhaustion may inform admission only through confirmed events, unless new evidence leads the owner to amend P6-D3 |
+| Continuation strategies stay independent of Market Intelligence | C-1 / P-TREND-IND (9 Dec); D-A (i) re-confirmed 15 Dec | Exhaustion reaches continuation strategies through the 5-minute analyser, not through the regime |
+| STP structural is an independent strategy; STP has no authority over other strategies; C2 stays off | P-STP-IND (8 Dec); PD-03 (8 Dec) | STP's view of the next opportunity is used by STP structural only |
+| Architecture coherence (STP phase, turning areas, phase admission) preserved, not activated | PD-1..PD-5 (5 Dec) | Revisited only when the trend-termination investigation has a credible method |
+| STP historical-performance research is closed; STP stays | Owner, 14 Dec | No further STP accuracy studies. STP work is functional only (Bi, zone entry) |
+| A rollback is not a withdrawal; approved decisions are not reopened without new evidence and the owner's approval | Governance rules 5 and 6 | Approved-but-off controls stay listed as such |
+| Retain every approved safety control | Owner brief 15 Dec; matrix 3.2 | Rule 12, the safety rules, hours, news, ladder, rule 3, MN-1 and D-MI-1 are untouched by every item here |
+| No lengthy replays in trading hours; heavy runs only when the market is closed | 1 Dec stall (HT-02); owner, 15 Dec | The schedule in section 8 respects it |
+
+## 3. The architecture: six components and what each owns
+
+The six components already exist. This section fixes **who owns which answer**, so that a research result has exactly
+one place to go.
+
+| # | Component | Owns (answers) | Does not own | Code (production) | Consumers today |
+|---|---|---|---|---|---|
+| C1 | **Market Intelligence** (Market Context, Phases 1–3) | The wider structural context: timeframe hierarchy, the 4-hour and hourly price journey (origin, destination, remaining travel, arrival, rejection, invalidation), the structural regime (TREND, EMERGING, AT BARRIER, REVERSAL RISK, CORRECTION, RANGING, UNKNOWN), range boundaries | Entry timing; per-trade exits; strategy choice | `analyser/context.py`, `analyser/journey.py`, `analyser/regime.py` (MI-01..03) | Phase 4 admission and Phase 5/6 management of the rejection strategies (range trade, level reversal) |
+| C2 | **Market Analyser** (5-minute states) | The current market state and direction on the trading timescale: trend, emerging trend, consolidation, ranging, possible reversal; trend proof (maturity); slow trend (ST-1/ST-2); failed extension; post-exhaustion consolidation (when approved) | Structural destinations; strategy permissions beyond the state table | `analyser/states.py`, `analyser/features.py` (MI-00, MI-12) | The state table for every candle strategy; rule 3, rule 9, the emerging ladder |
+| C3 | **Structural Trade Planner** (STP) | Anticipated turning locations, corrective opportunities, entry zones, destinations and invalidation, per recommendation, hourly | Permission for any other strategy (PD-03) | `planner/*`, `stp/*` (STP-01..14) | STP structural (zone entry) only |
+| C4 | **Strategy admission** | Which strategy may trade the opportunity now: state table, direction rule, regime admission for the rejection group, RT-1/RT-3 in ranging, entry filters, rule 3 | Reading the market (it reads C1–C3) | `strategies/common.py`, `strategies/entry_filters.py` (MI-04, MI-07, MI-09, ENT rows) | Every candle strategy; tick strategies bypass it by design |
+| C5 | **Strategy execution** | Precise entry timing and price: 8 EMA touch, breakout close, range edge (RT-2), level rejection, STP zone entry, tick signals | Whether the strategy is allowed | `strategies/*`, `trading/stp_zone_entry.py`, `trading/tick_strategies.py` | The broker orders, through the safety rules |
+| C6 | **Trade management** | Risk and profit retention per strategy: fixed stops/TPs, locks, emerging ladder, structural management (Phase 5/6), STP's own exits, tick trails, daily and news closes | Opening trades | `trade_manager/*`, `trade_premise`, strategy exit code (MG rows) | Open positions |
+
+**Account-wide safety** (`safety/rules.decide`, rules 1–12, size, risk, funds) sits outside the six and applies to
+every order. It is not touched by this roadmap.
+
+### 3.1 Information flow (as approved today)
+
+```
+              C1 Market Intelligence ───────────────► C4 admission (rejection group only) ──► C6 Phase 5/6 (rejection group)
+                     │ (regime is timing-free)
+C2 Market Analyser ──┼──────────────────────────────► C4 state table (all candle strategies) ──► C5 entries ──► C6
+                     │
+C3 STP planner ──────┴─► STP structural only (P-STP-IND; PD-03: no authority) ────────────────► C5 zone entry ──► C6 own exits
+Tick strategies (LSR, Momentum): no C1–C4 input by design (owner, 11 Dec); safety rules and C6 own exits only
+```
+
+Two consequences matter for the objective:
+- **Three readers of the market exist** (C1 regime, C2 states, C3 planner condition recipes). They are not
+  duplicates by accident: each was approved for a different consumer. The roadmap does **not** add a fourth. Research
+  results feed one of these three (section 6).
+- **The "next opportunity" is expressed in three places** (the C1 journey destination and range edges, the C3
+  recommendations, and the C2 state change itself, for example a breakout out of consolidation). No single
+  component states it for all strategies, by design (PD-03, C-1). Section 7, gap G-2.
+
+### 3.2 Market conditions the owner requires AutoBot to distinguish
+
+| Condition | C2 Market Analyser (5 min) | C1 regime (hourly/4-hour) | C3 STP | Status of the distinction |
+|---|---|---|---|---|
+| **Healthy trend** | "trend" (trend proof passed; ST-1 slow trend, live since 14 Dec) | TREND | condition recipes; STP phase HEALTHY exists only in ND-04 (not active) | **Partly.** Real one-way trends often stay "emerging" (AN-RC6; 10 Dec read "trend" 13% of the time). One-way proof built (ND-01), being assessed tonight (AN-5) |
+| **Pullback within a trend** | ST-2: the trend is held while the pullback holds | CORRECTION (with the journey intact) | corrective-opportunity scenarios | **Exists.** P-2 (built, off) restricts ST-2 to proved trends so it no longer hides a consolidation after a failed extension |
+| **Exhaustion** | Failed extension (ST-2 pullback that did not pass the trend proof; P-2's evidence); PEC (built, off). 5-minute exhaustion calls are deliberately not wired (MG-17) | AT BARRIER; X-1 at the 4-hour destination (MI-06) | STP's EXHAUSTION recipe (zone-entry Bollinger exception, STP-13) | **Event-based only** (P6-D3). No predictive method has survived testing (Research 6; DeMark 5 Dec; termination 5–6 Dec). The projection programme tests it again, by condition |
+| **Correction** | opposite "emerging trend" or "possible reversal" | CORRECTION, REVERSAL RISK | conditional corrective scenarios (6181055) | **Exists**, three readings, no conflict found in the 15 Dec investigations |
+| **Consolidation / range** | consolidation, ranging | RANGING with range edges (RB-1..RB-6) | STP keeps consolidation (STP-05, inert while STP-04 off) | **Weak on the 5-minute side:** range days are read "emerging trend" 59% of the time (RC-7, AN summary). The regime handles ranges for the rejection group (RT-1) |
+| **Confirmed reversal** | possible reversal → confirmed (30-pip move plus a confirmed level rejection) | transition with cause; X-2 break-even on a developing reversal | structure break; invalidation (fixed once published under Bi) | **Exists**, confirmation-based. Not a predictive signal by design |
+
+**Prevailing trend versus next opportunity.** Today the prevailing trend is the C2 state (timing for the continuation
+strategies) and the C1 regime (admission for the rejection strategies). The next opportunity is the C1 journey
+(destination, rejection or continuation there), the C3 recommendation (zone, destination, invalidation) and the
+range edges. They are distinct objects already. What is missing is not a component but **evidence** that any of them
+predicts the next move better than chance (section 7, G-1 and G-2).
+
+## 4. The five questions: current answer, evidence, gap
+
+| Q | Answered today by | Evidence on quality | Gap | Roadmap items |
+|---|---|---|---|---|
+| Q1 Direction and destination | C1 journey destination (planner rule + 4-hour limit); C3 recommendation destinations; C2 state direction | STP direction shows **no edge** over a matched baseline; its stops and targets are no better than random distances (`stp_predictive_accuracy_20261214.md`). Projected-level families tested null unconditionally (5 Dec) | **G-1** no validated destination source | Projection programme (W-7, W-8, W-9); Bi (W-2) fixes recommendation generation, not accuracy |
+| Q2 Remaining travel | C1 journey remaining travel (used in the Phase 4 destination rule) | Research 3 (4 Dec): no relationship between travel/risk at entry and outcome; no cut-off helps (closed). Termination model (6 Dec): the reversal-extent model passed at the 1-hour and 4-hour swing scales; the prospective recorder runs hourly (OB-02) | **G-3** no remaining-travel reading used by any continuation decision | Read the recorder's prospective record (no new research); projection programme stage 5 (destinations) |
+| Q3 Entry location | C5: STP zone entry (STP-10); RT-2 edge entry (MI-08); Phase 4 band rule (no chasing); 8 EMA touch; breakout close | STP zone entry and RT-2 edge entry are deployed but UNVERIFIED live | **G-6** range trade location and timing not yet measured | LSR and range trade history (W-5, W-6), 16 Dec |
+| Q4 Strategy selection | C4: state table, groups (continuation, rejection, independent), Phase 4, RT-1/RT-3 | Phase 4 refusals live (range trade 27); continuation group exempt (C-1); tick strategies admitted unconditionally | **G-4** LSR/Momentum use no market reading; **G-5** exhaustion reaches continuation admission only through the 5-minute state | P-2 + PEC (W-1); LSR conditional admission (W-5) |
+| Q5 Invalidation | C3 published invalidation (fixed under Bi); C1 premise invalidation (Phase 5 M-rules); strategy stops | Phase 5/6 actions disconnected until D-MI-1 (live 15 Dec 08:05); first live structural action UNVERIFIED | **G-7** verification debt | Live verification stage (section 8, stage 4) |
+
+## 5. Existing functionality mapped to the architecture
+
+Only the rows that bear on the objective are listed. The matrix holds every row.
+
+| Component | Live and enabled | Approved, off (by decision or by restoration) | Built, not deployed | Notes |
+|---|---|---|---|---|
+| C1 Market Intelligence | MI-01..03 context, journey, regime; MI-06 X-1/X-2 (D-MI-1 fixed 15 Dec) | – | ND-05 Phase 3 structural coherence (approved 28 Nov, partly superseded) | Start-up cost OI-START |
+| C2 Market Analyser | MI-00 states; MI-12 ST-1/ST-2 (14 Dec) | MI-13 TEIC, MI-14 CF, MI-16 H100 (DX-04, undecided); MI-15 P2 (off by decision); MI-17 P-1 (failed acceptance, retained off) | MI-18 P-2 and MI-19 PEC (ND-10/11); ND-01 pivot trend + one-way proof | AN-1: no analyser change stacked before P-2/PEC is decided and observed |
+| C3 STP | STP-01..03, STP-06..08, STP-10..13 (zone entry 14 Dec) | STP-04 authority/C2 (PD-03); STP-14 3-pip minimum width (owner, off) | STP-15 Bi (ND-12); ND-04 architecture coherence (preserved, PD-1..5); ND-03 publication entry (failed validation) | No predictive edge (14 Dec); research closed |
+| C4 Admission | state table; direction rule; MI-04 Phase 4; MI-07 RT-1; MI-09 RT-3; MI-11 C-1; ENT-06 rule 3 | ENT-03/04 RSI stretch (E-5); ENT-08 EMA trend-only (E-2); ENT-09 R3/S3 (E-3); SF-08 rule 11 | – | ENT-01, ENT-10 withdrawn |
+| C5 Execution | all enabled strategies (ST-01..05, 11..13); MI-08 RT-2 edge entry | ST-06..10 strategies off since R or by the LSR deployment | – | RT-2, zone entry UNVERIFIED live |
+| C6 Management | MG-01/02 locks; MG-03 chronology fix; MG-07 ladder (RST-01); MG-08 Phase 5/6; MG-09 STP exits; MG-10 tick exits; MG-11..15 | – | ND-13 PR-2 (EMA pullback out of the ladder) | MG-17 (5-minute exhaustion → exit) not approved, recorded so it is not mistaken for a gap |
+| Safety | SF-01..10, rule 12 (RST-01), MN-1 | SF-08 rule 11 | – | Untouched |
+
+## 6. The workstreams mapped to one owner each
+
+Each workstream has exactly one owning component. A successful result goes there and nowhere else.
+
+| ID | Workstream | Owning component | Decision it would serve | A / I / D / E | Evidence so far | Tonight / next | Owner decision needed | Depends on |
+|---|---|---|---|---|---|---|---|---|
+| **W-1** | **P-2 and PEC** (ST-2 holds only a proved trend; after a failed extension, a rejection in the exhausted direction restarts only with its close beyond the failed extreme) | C2 Market Analyser | C4 state table: no new continuation entries in a post-exhaustion consolidation (14 Dec 19:38 EMA sell refused) | A Y / I Y (branch `analyser-exhaustion-p1-p2-20261215`) / D N / E N | P-2 passes acceptance; alone it re-admits two losing breakouts (10 Nov 09:10, 10 Dec 11:25) and refuses nothing; PEC refuses 14 Dec 19:38 and nothing else in 7 weeks | **IDEA-1** (idea-level comparison, after 20:35 UTC 15 Dec); **integrated suite** to 04:15 UTC 16 Dec | Combined P-2 + PEC deployment (AN-1; DX-17 item 3) | Integrated suite; IDEA-1 |
+| **W-2** | **STP Bi** (observed-extreme reference beyond the last confirmed 4-hour swing; published invalidation fixed) | C3 STP | STP structural: recommendations issued in the hours previously refused (129 BUY + 20 SELL hours since 25 Nov) | A Y / I Y (`3480bdb`) / D N / E N | Switch off = production 160/160; on = investigation 157/160 (3 explained differences) | **Integrated suite**, then the **wired-path replays** on the integration code to 05:55 UTC 16 Dec | Deployment and activation | Integrated suite; wired-path replay with the switch on |
+| **W-3** | **PR-2** (EMA pullback out of the emerging ladder, through the existing per-strategy opt-out) | C6 Trade management | Profit retention per strategy: the ladder keeps protecting breakouts and level reversals (11 protected, 2 cut) but stops cutting EMA pullback trend winners (2 protected, 6 cut) | A Y / I Y (uncommitted, frozen in the integration snapshot) / D N / E N | Named-trade check: 23 Nov 14:39, 14 Dec 11:21, 14 Dec 14:30 reach TP with the switch on | **Integrated suite**; then commit on its branch (hook = full suite, outside trading hours) | Deployment | Integrated suite |
+| **W-4** | **One-way trend recognition** (ND-01: `ANALYSER_TREND_PROOF_ONE_WAY`; with `ANALYSER_PIVOT_TREND`) | C2 Market Analyser | State table: real one-way trends read "trend" sooner (10 Dec read "trend" 13% live), which also decides the ladder and rule 3 | A pivot rule questions Q1–Q4 open; one-way proof built / I Y (`5677682`, on `810ce30`) / D N / E N | Only a one-week trading comparison (`8fe8066`) | **AN-5** state-level comparison, 7 weeks, off/on, 20:31 UTC 15 Dec | Whether to proceed; Q1–Q4 of `pivot_trend_rule_prebuild_20261211.md` | **AN-1** (not stacked before P-2/PEC is decided and observed); **P-2 uses the trend proof's failure as its failed extension, so a one-way proof changes what P-2 treats as exhausted: W-4 must be tested together with W-1**; rebase from `810ce30` onto the production line |
+| **W-5** | **LSR conditional admission** | C4 Strategy admission (a condition in the existing admission path, for LSR only) | Whether LSR should be refused in named market conditions (hourly regime, REVERSAL RISK, 5-minute trend, levels) | Investigation only (owner brief 15 Dec, about 16:00 UTC) | LSR is state-free by design; the 15 Dec 12:57 LSR sell opened against a 5-minute emerging trend up during REVERSAL RISK down | **LSR and range trade history run, 20:45 UTC 16 Dec** (unit `lsr-range-hist-20261215`); report to this repository | Any admission condition would amend the owner's 11 Dec decision that LSR bypasses market readings | The run; the tick-clock question D-00 (`lsr_momentum_integration_review_20261211.md` F-2) bears on 24 of the 50 research dates |
+| **W-6** | **Range trade entry location and timing** | C5 Strategy execution (range trade, RT-2 edge entry) with C4 (Phase 4 band rule) | Where in the range and when the range trade enters; whether confirmation makes entries late | Investigation only (same brief) | RT-2 edge entry deployed, no live edge entry yet (MI-08 UNVERIFIED); RT-D6 opposite-band exit vs destination is design-only (MI-10) | **Same run, 16 Dec 20:45 UTC** | Any change to RT-2 or the band rule; RT-D6 | The run |
+| **W-7** | **DeMark exhaustion** (setup 9, countdown 13, TDST) **by market condition** | Research. Survivors go to **C2** (exhaustion as a confirmed event) or **C1** (X-1 at a destination); never a new component | C4: exhaustion informing admission, only if evidence supports it | Programme methodology published (`ad636a8`); nothing run | Unconditional tests null (4–5 Dec; frozen `1dc1fb0`); 15 Dec reference fit reproduced 0 of 9 earlier levels | Stage 1 (method validation) light, daytime 16–18 Dec; heavy precompute weekend 18 Dec 22:15 – 20 Dec | Five decisions before stage 2 (`projection_techniques_research_methodology_20261215.md` §11) | Owner decisions; a predictive survivor would need P6-D3 to be amended |
+| **W-8** | **AB=CD and Fibonacci structural projections** | Research. Survivors go to **C3** (destinations, turning locations) or **C1** (journey destination) | Q1/Q2: destinations and remaining travel | as W-7 | Unconditional: zone hit 16.4% vs 17.8% shuffled (5 Dec); the reversal-extent model beat fixed Fibonacci retracements (6 Dec) | as W-7, stage 5 | as W-7 | as W-7 |
+| **W-9** | **TDST structural levels and destinations** | Research. Survivors go to **C3** (planner level source) or the **C2** strong-level list | Q1/Q3: levels to enter at and travel to | as W-7 | Not tested on its own before (new in the programme) | as W-7 | as W-7 | as W-7 |
+
+### 6.1 Related items carried forward (not new work)
+
+| Item | Component | Status | Note |
+|---|---|---|---|
+| P-1 structural restart | C2 | Retained off; failed acceptance (owner, 15 Dec) | PEC is the narrower alternative. Not revisited |
+| P-3 (b)/(c)/(d) state-triggered protection | C6 | Rejected (15 Dec) | P-3 (a) "watch only" optional, undecided |
+| PR-2b | C6 | Deferred (15 Dec) | – |
+| AN-2 fade from the last new extreme | C2 | Deferred until W-1 is observed live | – |
+| AN-3 variants D and A | C2 | Rejected | – |
+| DX-04 TEIC, CF, H100 | C2 | Approved, not enabled, disposition undecided | Not exhaustion controls (f7889b8 §12) |
+| P-4 / E-3 R3/S3 | C4 | Retained off | – |
+| ND-04 architecture coherence | C3 → C4 | Preserved, not activated (PD-1..PD-5) | Revisit condition: a credible termination method (W-7/W-8 outcome) |
+| Termination recorder (OB-02) | Research outside the bot | Running hourly, every methodology kept (owner, 6 Dec) | Its prospective record is evidence for Q2 without new research |
+| Momentum entry methodology | C5 | Read-only finding (15 Dec): entries cannot be distinguished by construction; MN-1 live | No item |
+
+## 7. Gaps, duplications and contradictions
+
+### 7.1 Remaining gaps
+
+| ID | Gap | Classification | Covered by | If nothing is found |
+|---|---|---|---|---|
+| G-1 | No validated source for where price goes next (Q1) | Evidence gap | W-7, W-8, W-9 (conditional, by market state) | Accept: AutoBot keeps trading confirmed structure, not forecasts (P6-D3) |
+| G-2 | The next opportunity is stated in three places, and STP's view reaches no other strategy | Architectural, **by approved design** (PD-03, C-1, P-STP-IND) | ND-04 revisit condition | Accept. No authority is proposed. Reconsidered only with evidence for G-1 |
+| G-3 | No remaining-travel reading used by continuation decisions (Q2; RC-6 "young vs extended trend") | Evidence gap; Research 3 closed | Recorder's prospective record; W-8 stage 5 | Accept as a design limitation |
+| G-4 | Tick strategies use no market reading | By owner decision (11 Dec) | W-5 | Keep LSR independent |
+| G-5 | Exhaustion reaches continuation admission only through the 5-minute state | By decision (C-1, D-A (i)) | W-1 (PEC) is the approved route | – |
+| G-6 | Range trade location and timing unmeasured; RT-D6 open | Evidence gap | W-6 | Keep RT-1..RT-3 as approved |
+| G-7 | Live operation UNVERIFIED for many enabled controls: Phase 5/6 after D-MI-1, X-1, RT-1, RT-2, ladder, rule 12, rule 3, ST-1/ST-2, STP zone entry and its D1–D12, MN-1 | Verification debt (live demo is the judge) | Stage 4 | – |
+| G-8 | Range days read "emerging trend" (RC-7) | Approved design; partly addressed | W-1 (P-2: 59 → 55%); AN-2 later | Accept |
+| G-9 | EMA pullbacks opened in "trend" with TP 30 have no profit protection | Accepted design limitation (PR-RC4) | None (owner accepted 15 Dec) | – |
+| G-10 | No reading records the five answers together at the moment of a decision, so "next-opportunity" quality cannot be judged on the live demo | Observation gap | Option O-1 (section 10), owner's choice | Judge trades individually, as now |
+
+### 7.2 Duplicated analytical machinery (review)
+
+| Area | Readings that exist | Assessment | Rule for future work |
+|---|---|---|---|
+| Market state | C2 states; C1 regime; C3 condition recipes; OB-01 structure recorder (observe only) | Approved for different consumers; the 15 Dec investigations found no contradiction that causes trades | No new classifier. Research survivors refine one of C1, C2, C3 |
+| Exhaustion | X-1 (C1); failed extension and PEC (C2); STP EXHAUSTION recipe (C3); 5-minute exhaustion calls (not wired) | Three timescales, each used by one consumer | One definition per timescale. A projection-programme survivor must say which of the three it refines |
+| Levels | strong-level list (settings, 7 Nov); planner zones; daily pivots; P-1 level list (off); TDST candidates (W-9) | P-1 showed the level list is not the underlying problem | New level types are added to an existing list, not as a new list |
+| Destinations | C1 journey (uses the planner's rule plus the 4-hour limit); C3 recommendations; X-1 at the 4-hour destination | C1 already reuses the planner's rule, so one rule, two consumers | W-8/W-9 survivors change the planner's destination rule, and C1 inherits it |
+
+### 7.3 Contradictory permissions (review)
+
+| Case | Today | Assessment |
+|---|---|---|
+| STP recommends one direction while continuation strategies trade the other | Allowed: PD-03, C-1 | Owner's decision (coherence review 25 Nov; PD-03). Not reopened |
+| STP structural exempt from rule 12 both ways (D-10) | Live | Approved |
+| ST-2 keeps "trend" while the regime or price action shows consolidation | Live (RC-2) | Addressed by W-1 (P-2) |
+| Rule 3, rule 9 and the ladder all key off "emerging trend" | Live | Any W-1 or W-4 change moves all three. Acceptance must check them together |
+| LSR independent of market reading but under rule 12 | Live (D-22) | Approved |
+
+No permission was found that contradicts an approved decision.
+
+### 7.4 Unnecessary restrictions (review)
+
+The 14 Dec reconciliation (E-1..E-6) and the 15 Dec investigations already disposed of the entry restrictions:
+withdrawn where superseded, retained off where live evidence was against them. No further restriction is proposed
+here. Every W-item is required to show, on named trades, that it does not refuse the acceptance winners in
+`exhaustion_continuation_reversal_investigation_20261215.md` §11.
+
+## 8. Implementation roadmap (stages)
+
+Each stage needs the evidence named, and the owner's approval for any build, deployment or activation. The matrix is
+updated in the same piece of work as every change, as GOV-01 requires.
+
+| Stage | When | Content | Exit condition | Owner action |
+|---|---|---|---|---|
+| **0. Tonight's testing programme** (preserved, running) | 15 Dec 20:31 UTC – 16 Dec 05:55 UTC | AN-5 (20:31) → IDEA-1 (about 20:35) → integrated suite of P-2/PEC + PR-2 + Bi on the integration snapshot (to 04:15) → per-file targeted results → STP wired-path replays (to 05:55). No other research load | Results written to the paths in section 9 | None tonight |
+| **1. Consolidated decision on W-1, W-2, W-3** | 16 Dec, after the results | One deployment request covering the three built items (all on `5b5019e`, tested together), each behind its own switch; matrix section 3 reconciliation; every approved control listed; undo tag | Integrated suite passes; IDEA-1 shows no unexpected admission change; Bi wired-path replay as specified; `test_pec_real_candles` reported separately | Approve or decline each switch separately; restart |
+| **2. LSR and range trade evidence** (W-5, W-6) | Run 16 Dec 20:45 UTC; report 17 Dec | Per-condition tables, with the trades each restriction would lose or avoid | Report published | Decide whether any condition is wanted. Any proposal goes into the existing admission path (C4) or the range trade's entry (C5) |
+| **3. One-way trend proof** (W-4) | After AN-5, and **after W-1 has been live long enough to judge** (AN-1) | Rebase ND-01 onto the production line, tested combined with P-2/PEC on the acceptance days | AN-5 shows more "trend" on one-way days without new refusals; combined acceptance passes | Pivot-rule Q1–Q4; build and deployment approval |
+| **4. Live verification** | From 16 Dec, continuous | Clear the UNVERIFIED rows (G-7) from live records: first Phase 5/6 structural action, ladder stop move, rule 12 refusal, STP zone entry, ST-1/ST-2 decisions, MN-1 refusal; PR-5 ladder review | Each row moves to Y or gets a finding | – |
+| **5. Projection programme** (W-7, W-8, W-9) | Stage 1 daytime 16–18 Dec; heavy weekend 18 Dec 22:15 – 20 Dec | As the methodology, with matched controls and frozen hypotheses | Survivors identified, each with the condition in which it holds | Five decisions before stage 2 |
+| **6. Integrate survivors** | Only if stage 5 has survivors | Each survivor proposed as a change to its one owning component (section 6, 7.2), behind a switch, off if left out, with the trading decision that uses it (PD-08) | Owner approval of each design | Approve design, then build, then deployment |
+| **7. Conditional revisit of architecture coherence** | Only if stage 5 yields a credible termination method | Reassess ND-04 (PD-1..PD-5) against the current architecture | Owner's explicit decision | – |
+| **Housekeeping** | At the next code change | DX-06 dead `.env` lines (AN-4: production `.env` only), DX-07/DX-08 documentation | – | Approve |
+
+### 8.1 Sequencing constraints
+
+1. Nothing is added to tonight's load (stage 0).
+2. W-1 is decided before W-4 or AN-2 (AN-1). W-4 is always tested with W-1 because P-2 depends on the trend proof.
+3. W-2 and W-3 are independent of the analyser (W-2 by P-STP-IND, W-3 is management only); they need not wait for W-1,
+   but sharing one tested release avoids a second restart and a second suite.
+4. W-5 cannot change LSR without the owner amending the 11 Dec independence decision; the D-00 clock question limits
+   how far the historical LSR sample can be trusted.
+5. W-7..W-9 survivors that are predictive would need P6-D3 amended by the owner. Event-based survivors fit P6-D3 as is.
+6. No heavy replay during trading hours.
+
+## 9. Results log (progressive completion)
+
+This table is updated as each scheduled investigation reports. "Pending" means not yet available at the time of the
+last update.
+
+| Investigation | Scheduled | Runs in / owned by | Result location | Feeds | Result | Roadmap effect |
+|---|---|---|---|---|---|---|
+| AN-5: one-way proof, state level, 7 weeks | 15 Dec 20:31 UTC (timer `an5-oneway-20261215b`) | analyser simplification session | `~/research/analyser_simplification_20261215/an5/out_oneway_*.json` | W-4, stage 3 | Pending | – |
+| IDEA-1: idea-level comparison production / P-2 / P-2 + PEC | after 20:35 UTC 15 Dec | exhaustion session | `/home/autobot/research/integration_20261215/` and the PEC implementation report | W-1, stage 1 | Pending | – |
+| Integrated suite (P-2/PEC + PR-2 + Bi) | to 04:15 UTC 16 Dec | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/integrated_suite.txt`, `integrated_targeted.txt` | W-1, W-2, W-3, stage 1 | Pending | – |
+| STP wired-path replays on the integration code | to 05:55 UTC 16 Dec | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/` | W-2, stage 1 | Pending | – |
+| LSR and range trade history | 16 Dec 20:45 UTC (timer `lsr-range-hist-20261215`) | LSR/range session | `/home/autobot/research/lsr_range_hist_20261215/`; report in this repository | W-5, W-6, stage 2 | Pending | – |
+| Projection programme stage 1 | daytime 16–18 Dec | projection session | `~/research/projection_techniques_20261215/` | W-7..W-9, stage 5 | Pending (needs no decision) | – |
+| Projection programme heavy precompute | 18 Dec 22:15 – 20 Dec | projection session | as above | W-7..W-9 | Pending; stage 2+ needs owner decisions | – |
+| Termination recorder (prospective) | hourly, ongoing | crontab, outside the bot | `~/research/termination_observation/review/latest.md` | G-3 (Q2) | Running since 6 Dec | – |
+
+## 10. Decisions for the owner
+
+Decisions already pending elsewhere are listed so that they are seen together. This file adds only O-1 and O-2.
+
+| # | Decision | Where it is set out | Recommended |
+|---|---|---|---|
+| 1 | Combined P-2 + PEC deployment (W-1) | `exhaustion_post_exhaustion_consolidation_design_20261215.md` §7; DX-17 | Decide after the integrated suite and IDEA-1 |
+| 2 | Bi deployment and activation (W-2) | `stp_observed_extreme_implementation_20261215.md` §6 | Decide after the suite and the wired-path replay |
+| 3 | PR-2 deployment (W-3) | `profit_retention_investigation_20261215.md` §8 | Decide after the suite |
+| 4 | Release W-1..W-3 as one tested deployment, each switch decided separately | this file, stage 1 | Yes: one restart, one suite, one reconciliation |
+| 5 | Pivot rule Q1–Q4 and whether to proceed with the one-way proof (W-4) | `pivot_trend_rule_prebuild_20261211.md`; AN-5 | After AN-5, and after W-1 is observed |
+| 6 | Projection programme decisions before stage 2 | `projection_techniques_research_methodology_20261215.md` §11 | – |
+| 7 | DX-04 disposition (TEIC, CF, H100) | `analyser_completion_dx04_dx12_20261214.md` items 2–4 | Record as retained off by decision (as recommended there) |
+| 8 | LSR/Momentum open integration decisions D-00..D-31 (ND-08), D-00 first | `lsr_momentum_integration_review_20261211.md` | D-00 before relying on the historical LSR sample |
+| **O-1** | Add the five answers (regime, 5-minute state, the live STP recommendation and its invalidation, journey destination and remaining travel) to the **existing** idea and trade records, so the live demo can judge next-opportunity quality (G-10). Recording only; no trading effect, no new component | this file | Optional. It is recording inside an existing record, not an observe-only capability, but the owner should confirm it is consistent with PD-08 |
+| **O-2** | Adopt section 3 (component ownership) and section 7.2 (one definition per timescale; no new classifier) as the rule every future research result must follow | this file | Yes |
+
+## 11. What this roadmap does not do
+
+- It does not approve, build, merge, deploy or activate anything.
+- It does not restart completed research. The closed lines (STP accuracy, Research 3 remaining travel, Research 6,
+  continuation re-entry, missed opportunities, P-1) stay closed.
+- It does not touch tonight's testing programme, production, the shared reports clone's uncommitted work, or the
+  matrix (no functional or configuration change was made, so GOV-01 does not require a matrix update).
+
+## 12. Change log
+
+| Date | Change | By |
+|---|---|---|
+| 15 Dec 2026 | Created: architecture (six components and ownership), the five questions, workstream map W-1..W-9, gaps G-1..G-10, stages 0–7, results log, decisions O-1/O-2. Production unchanged (`5b5019e`, PID 2229529) | Claude (owner's brief, 15 Dec) |
