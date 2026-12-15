@@ -30,7 +30,16 @@ immediately, ready for my restart… No other changes."
 
 ## 3. Restart and verification
 
-Pending the owner's restart (`sudo systemctl restart autobot-prices.service`). This section is filled in afterwards.
+The owner restarted `autobot-prices`. New process **PID 2228241**, started **08:05:57 UTC** (NRestarts 0), HEAD `93b3b98`.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Health | Store check at start-up: 13,841 candles, 0 problems, 0 new gaps. Analyser states replayed: trend (down, slow grind) since 06:55. Market Context built. Login to the same DEMO account (****G4CJ) at 08:07:21. "Trading ON" at 08:07:35. Stream connected 08:07:36. 5-minute candles storing (08:05 candle at 08:10:00). **0 ERROR/Traceback/CRITICAL lines** since the start. `status.json` (08:10:09): trading on, not paused, no warnings | Healthy |
+| Position reconciliation | "Order record: found at IG" for both `AB261215070012-2aedb84d` (Momentum sell 12818.2) and `AB261215073803-f016d3a2` (LSR sell 12829.6). Saved bests restored (2.0 and 3.6 pips). "Tick strategies LSR, Momentum: warmed up from 12120 logged tick(s); 2 open trade(s) taken over". Stops unchanged (30 and 18) | Reconciled: 2 at the broker = 2 in the bot |
+| Configuration | `.env` md5 unchanged. Loader: `MARKET_CONTEXT`, `REGIME_MANAGEMENT`, `REGIME_EXHAUSTION`, `TREND_STRATEGIES_INDEPENDENT`, rule 3 (all three), `EMERGING_LADDER`, `ANALYSER_SLOW_TREND`, STP zone entry and exact destination, LSR and Momentum on; `OPPOSITE_POSITION_RULE=all` | All 14 Dec changes preserved |
+| Structural context lookup | The context is published per candle start. At 08:10:01 the context for the **08:05 candle** was written. The fixed engine asks at `floor_5m(arrival)` = 08:10:00, and `published_before` looks up 08:10 − 5 min = 08:05, the entry just published. The 7 regression tests with real arrival times passed in the full suite. 0 "no Market Context" warnings since the start | **Lookup path confirmed. Live action UNVERIFIED:** both open trades are tick strategies with no premise, so `_structure` stops before the lookup. The first live structural decision, or a warning, will come with the first premise trade (range trade or level reversal) |
+
+The matrix O column for MI-05, MI-06 and MG-08 stays **UNVERIFIED** until a "structure:" decision is recorded live.
 
 ## 4. Rollback
 
