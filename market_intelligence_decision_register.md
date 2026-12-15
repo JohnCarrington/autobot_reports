@@ -247,3 +247,12 @@ Review: `dx03_dx05_entry_controls_review_20261214.md`. All decided by the owner,
 | E-4 | `EMA_PULLBACK_SLOPE_DIRECTION` | **Withdrawn: superseded** by the unconditional signed hourly slope restored 6 Dec. Code not removed | Off |
 | E-5 | `RSI_STRETCH`, `TREND_DAY_RSI_OFF` | **Retained off by decision** | Off |
 | E-6 | `HOURLY_CONTEXT` (rule 1) | **Withdrawn: superseded** by Phase 4 regime admission (rejection strategies) and contrary to P-TREND-IND (continuation strategies). Code not removed | Off |
+
+## Momentum big-news window (15 Dec 2026)
+
+Incident: `momentum_news_spike_incident_20261215.md`. Investigation: `momentum_entry_methodology_exhaustion_20261215.md`.
+
+| ID | Control | Decision | Status |
+|---|---|---|---|
+| D-18 (b) Momentum / MN-1 | The existing big-news no-opens window for **Momentum only** (`MOMENTUM_NEWS_NO_OPENS`) | **Approved by the owner, 15 Dec 2026.** No compulsory pre-news closure (Momentum stays in `NEWS_ALLOWED`). LSR keeps D-18 (a) unchanged | Built on branch `momentum-news-no-opens-20261215` (from `6fb56da`), off if left out; **not deployed**, awaits separate authorisation |
+
