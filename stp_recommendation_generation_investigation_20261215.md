@@ -142,7 +142,7 @@ explicit decision.
 
 | Concept | 15 Dec 10:00 | Used for |
 |---|---|---|
-| Confirmed 4-hour swing | low 12897.3 (14 Dec 00:00 candle) | direction, structure, condition, reachability, structure-break invalidation |
+| Confirmed 4-hour swing | low 12897.3 (11 Dec 04:00 candle; corrected 15 Dec, was given as 14 Dec 00:00) | direction, structure, condition, reachability, structure-break invalidation |
 | Observed price extreme since that swing | 12813.6 (finished hourly candles) | nothing today |
 | Unconfirmed developing swing | 12813.6, pending confirmation | recorded as "new low … beyond the previous swing low" (condition evidence) |
 | Structurally defensible entry zone | e.g. 12839.6–12850 (Major, contains price) | zone class rules (unchanged) |

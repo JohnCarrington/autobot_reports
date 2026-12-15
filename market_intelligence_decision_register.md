@@ -248,6 +248,19 @@ Review: `dx03_dx05_entry_controls_review_20261214.md`. All decided by the owner,
 | E-5 | `RSI_STRETCH`, `TREND_DAY_RSI_OFF` | **Retained off by decision** | Off |
 | E-6 | `HOURLY_CONTEXT` (rule 1) | **Withdrawn: superseded** by Phase 4 regime admission (rejection strategies) and contrary to P-TREND-IND (continuation strategies). Code not removed | Off |
 
+## STP observed-extreme reference, Bi (15 Dec 2026)
+
+Investigation: `stp_recommendation_generation_investigation_20261215.md` (`76f370f`). Implementation:
+`stp_observed_extreme_implementation_20261215.md`. Owner's decisions of 15 Dec 2026.
+
+| ID | Decision | Implementation status | Deployment status |
+|---|---|---|---|
+| STP-Bi | **Approved.** While price is beyond the last confirmed 4-hour swing on a plan's side, the observed extreme since that swing is the reference for reachability (UNLIKELY, amends D-14 / design §9.2 item 7 in that case only) and for the 4-hour structure-break invalidation (amends ARCH §10.2's reference in that case only). Symmetric for BUY and SELL. Swing confirmation, direction, structure and condition unchanged; the observed extreme is never a confirmed swing. Supersedes, while the switch is on, the expected "no BUY proposal" result of the integration design §14.2 (24 Nov 00:00–09:00) | Built: `STP_OBSERVED_EXTREME_REFERENCE` (off if left out), branch `stp-observed-extreme-20261215` `3480bdb` | Not merged, not deployed, not activated |
+| STP-Bi-fixed | **Approved.** Once a recommendation is published, its structure-break level stays fixed: it is not moved further away as price makes new extremes | Built (same switch): a same-identity re-plan keeps the published level whenever either level is an observed extreme; the re-plan's level is recorded outside the invalidation | As above |
+| STP-A | Moderate primary destination: **not approved** (D-18 / OD-16 unchanged) | Not built | – |
+| STP-C | Ranked alternative entry zones: **not approved** (D-16 unchanged) | Not built | – |
+| STP-D1 | The destination-already-reached rule (D-1 correction, 18 Nov) stays as it is | Unchanged | – |
+
 ## Momentum big-news window (15 Dec 2026)
 
 Incident: `momentum_news_spike_incident_20261215.md`. Investigation: `momentum_entry_methodology_exhaustion_20261215.md`.

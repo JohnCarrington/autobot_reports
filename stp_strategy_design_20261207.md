@@ -491,3 +491,28 @@ These are added to the tests of §5. The full existing suite must still pass unc
 5. **Reconciliation:** in every run, the bot's records, IG's positions and the order journal agree. There is no
    order IG does not know about and no position the bot does not know about.
 
+## 12. Amendment, 15 December 2026: observed-extreme structural reference (Bi)
+
+Approved by the owner on 15 Dec 2026 (`stp_recommendation_generation_investigation_20261215.md`, `76f370f`). Built
+behind `STP_OBSERVED_EXTREME_REFERENCE`, off if left out (branch `stp-observed-extreme-20261215` `3480bdb`;
+`stp_observed_extreme_implementation_20261215.md`). Not deployed.
+
+1. **The case.** Price has moved beyond the last confirmed 4-hour swing on the plan's side: for a BUY, below the last
+   swing low; for a SELL, above the last swing high.
+2. **The reference.** In that case, the planner uses the **observed extreme** since that swing instead of the swing.
+   This is the lowest low (BUY) or highest high (SELL) of the finished 4-hour candles from the swing's candle, the
+   finished hourly candles after them, and the price.
+3. **What the reference decides:**
+   - which entry zones are UNLIKELY (reachability);
+   - the 4-hour structure-break close (the extreme ∓ 3 pips).
+4. **What stays with the confirmed swing:**
+   - it is still recorded;
+   - it still decides direction, structure and condition;
+   - swing confirmation is unchanged;
+   - the observed extreme is never treated as a confirmed swing.
+5. **Fixed after publication.** Once a recommendation is published, its structure-break level stays where it was
+   published. Re-plans that see further extension do not move it.
+6. **Unchanged:** every other validation (zone classes, minimum entry class, ranking, Major primary destination, D-1,
+   zone break, lifecycle), STP's independence, the zone-entry executor and trade management. Trade management reads
+   the published structure break, as before.
+
