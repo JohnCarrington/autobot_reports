@@ -4,7 +4,7 @@
 researched, and what is missing, against one architecture. It is updated as each scheduled investigation reports
 (section 9).
 
-- **Created:** Tuesday 15 December 2026, about 17:30 UTC.
+- **Created:** Tuesday 15 December 2026, about 17:05 UTC. **Revised 17:30 UTC: research priority (section 8.2).**
 - **Production at creation:** `5b5019e`, PID 2229529 (owner's restart 08:54:37 UTC 15 Dec). Configuration as in the
   functional matrix, section 2.
 - **Nature:** an architecture and planning document. It changes no code, setting or service. It approves nothing itself; the owner's decisions on it are recorded in section 10 (O-1, O-2 approved 15 Dec).
@@ -215,7 +215,7 @@ updated in the same piece of work as every change, as GOV-01 requires.
 
 | Stage | When | Content | Exit condition | Owner action |
 |---|---|---|---|---|
-| **0. Tonight's testing programme** (preserved, running) | 15 Dec 20:31 UTC – 16 Dec 05:55 UTC | AN-5 (20:31) → IDEA-1 (about 20:35) → integrated suite of P-2/PEC + PR-2 + Bi on the integration snapshot (to 04:15) → per-file targeted results → STP wired-path replays (to 05:55). No other research load | Results written to the paths in section 9 | None tonight |
+| **0. Tonight's testing programme** (**brought forward: started 17:15 UTC 15 Dec**, section 8.2) | ~~15 Dec 20:31 UTC – 16 Dec 05:55 UTC~~ now from 17:15 UTC | AN-5 → IDEA-1 → integrated suite of P-2/PEC + PR-2 + Bi on the integration snapshot (to 04:15) → per-file targeted results → STP wired-path replays (to 05:55). No other research load | Results written to the paths in section 9 | None tonight |
 | **1. Consolidated decision on W-1, W-2, W-3** | 16 Dec, after the results | One deployment request covering the three built items (all on `5b5019e`, tested together), each behind its own switch; matrix section 3 reconciliation; every approved control listed; undo tag | Integrated suite passes; IDEA-1 shows no unexpected admission change; Bi wired-path replay as specified; `test_pec_real_candles` reported separately | Approve or decline each switch separately; restart |
 | **2. LSR and range trade evidence** (W-5, W-6) | Run 16 Dec 20:45 UTC; report 17 Dec | Per-condition tables, with the trades each restriction would lose or avoid | Report published | Decide whether any condition is wanted. Any proposal goes into the existing admission path (C4) or the range trade's entry (C5) |
 | **3. One-way trend proof** (W-4) | After AN-5, and **after W-1 has been live long enough to judge** (AN-1) | Rebase ND-01 onto the production line, tested combined with P-2/PEC on the acceptance days | AN-5 shows more "trend" on one-way days without new refusals; combined acceptance passes | Pivot-rule Q1–Q4; build and deployment approval |
@@ -225,7 +225,56 @@ updated in the same piece of work as every change, as GOV-01 requires.
 | **7. Conditional revisit of architecture coherence** | Only if stage 5 yields a credible termination method | Reassess ND-04 (PD-1..PD-5) against the current architecture | Owner's explicit decision | – |
 | **Housekeeping** | At the next code change | DX-06 dead `.env` lines (AN-4: production `.env` only), DX-07/DX-08 documentation | – | Approve |
 
-### 8.1 Sequencing constraints
+### 8.2 Revised delivery schedule: research priority (owner, 15 Dec 2026, about 17:13 UTC)
+
+**Owner's instruction:** research, development and validation take priority over uninterrupted DEMO trading. Start
+everything at the earliest technically possible time; keep the technical safeguards, test integrity and methodology;
+do not reduce scope or quality; implementation and production activation of findings still need approval.
+
+**Trading.** The rule 1 pause switch has been on since **17:14:06 UTC** (file `data/control/pause_new_trades`; the
+engine recorded it). No strategy sends a new trade. Open trades are still managed by their own exits, the 20:30 close
+and the safety rules (two open at the time: STP structural sell, LSR sell). `TRADING=on` and `.env` are unchanged,
+with no restart. Undo: delete the file. Matrix SF-01 and section 2 are updated.
+
+**Scheduling delays removed.** The time-of-day gates (20:31, 20:35, 16 Dec 20:45, 18 Dec 22:15) and the "never
+beside another chain" wait.
+
+**Safeguards kept.**
+- `nice 19` on every research process.
+- The LSR run is capped at MemoryMax 600M and CPUQuota 90%. Projection heavy runs are capped at MemoryMax 1200M, ionice
+  idle, one at a time.
+- A watchdog, `accel-watchdog-20261215`, suspends every research unit while production's status is more than 180 s
+  stale, and resumes them when it is fresh again.
+- The test order inside lane A is unchanged: the integrated suite never runs beside another pytest.
+- The integration snapshot is frozen.
+- The frozen-before-run rule of the projection programme still applies.
+
+**Host:** 2 CPUs, 3.9 GB RAM, shared with the live service. That allows two lanes.
+
+| Lane | Work | Status | Started (UTC) | Estimated completion (UTC) | Genuine dependency |
+|---|---|---|---|---|---|
+| A1 | AN-5: one-way proof, state level (W-4) | **running** | 15 Dec 17:15 | about 17:25, 15 Dec | none |
+| A2 | IDEA-1: production / P-2 / P-2 + PEC idea comparison (W-1) | queued behind A1 | about 17:25 | 15 Dec evening (7 weeks × 3 variants; timed once the first week ends) | none (serial with the suite only for CPU and test integrity) |
+| A3 | Integrated full suite, P-2/PEC + PR-2 + Bi, then targeted results (W-1..W-3) | queued behind A2 | after A2 | about 1–2 h after its start (38 min uncontended earlier; slower beside lane B) | needs a single pytest on the host: no other suite may run beside it |
+| A4 | STP wired-path replays, 3 reference weeks, baseline and Bi (W-2) | queued behind A3 | after A3 | up to about 2.8 h after A3 | the integrated code must pass A3 first |
+| B1 | LSR and range trade history, context run (W-5, W-6) | **running** | 15 Dec 17:15 | about 19:30–20:00, 15 Dec (1.5 h nominal, slower beside lane A); then analysis and report by the LSR/range session the same evening | none. The D-00 tick clock limits how far the historical LSR sample can be trusted (a caveat, not a blocker) |
+| B2 | O-1 opportunity recording: build on its own branch with targeted tests (`nice 19`) | **running** (development) | 15 Dec 17:20 | build and targeted tests 15 Dec evening; **full suite queued after A3** (not beside it); then ready for the owner's deployment decision on 16 Dec | full suite only after A3 (one pytest at a time) |
+| B3 | Projection programme stage 1: method validation, reference cases, precompute scripts (W-7..W-9) | asked to start now (projection session) | 15 Dec evening | about 1 working day: 16 Dec | none |
+| B4 | Projection heavy precompute (DeMark events on 5 timeframes, swings, flags; D, V, H stored, only D read) | queued behind B1 and B3 | **moved from 18 Dec 22:15** to the first free heavy slot after B1 and B3 (expected 16 Dec) | about 1 day | needs B3's validated scripts; one heavy job at a time |
+| B5 | Projection C1 analyser-state history and C6 planner-zone history | queued | with B4 | about 25 min (C1) and several hours (C6) | **owner decision 2 of methodology §11** |
+| B6 | Projection stages 2–6 on D, then frozen hypotheses; V then H runs; stage 7 | queued | after B4 and B5 | development about 2 days after B4; V/H runs about 1 day after the frozen list | **owner decisions 1–4 of methodology §11** (periods, C1/C6, bid basis, stage 7 scope); the owner's review of the frozen list before V |
+| C | Stage 1 consolidated deployment request (W-1..W-3, + O-1 if its suite passes) | queued | after A3, A4 and IDEA-1 | 16 Dec morning | results; owner approval |
+| C | One-way proof combined with P-2/PEC (W-4) | queued | after AN-5 and the W-1 decision | – | AN-1: W-1 decided and observed live first. **With entries paused there is no live observation, so the owner must decide whether a combined test replaces it** |
+
+**Dependencies that are genuine, not scheduling:**
+1. One full test suite at a time on this host. Two at once clashed before (memory note; HT rule).
+2. The integrated code passes its suite before its replays are trusted.
+3. The projection programme's frozen-before-run rule and the five owner decisions (§11 of its methodology).
+4. AN-1's "observe P-2/PEC live before stacking analyser changes". While DEMO entries are paused, live observation is
+   not possible. This is an owner decision, not a computing limit.
+5. Production must not be starved while it manages open trades (the watchdog).
+
+
 
 1. Nothing is added to tonight's load (stage 0).
 2. W-1 is decided before W-4 or AN-2 (AN-1). W-4 is always tested with W-1 because P-2 depends on the trend proof.
@@ -243,13 +292,14 @@ last update.
 
 | Investigation | Scheduled | Runs in / owned by | Result location | Feeds | Result | Roadmap effect |
 |---|---|---|---|---|---|---|
-| AN-5: one-way proof, state level, 7 weeks | 15 Dec 20:31 UTC (timer `an5-oneway-20261215b`) | analyser simplification session | `~/research/analyser_simplification_20261215/an5/out_oneway_*.json` | W-4, stage 3 | Pending | – |
-| IDEA-1: idea-level comparison production / P-2 / P-2 + PEC | after 20:35 UTC 15 Dec | exhaustion session | `/home/autobot/research/integration_20261215/` and the PEC implementation report | W-1, stage 1 | Pending | – |
-| Integrated suite (P-2/PEC + PR-2 + Bi) | to 04:15 UTC 16 Dec | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/integrated_suite.txt`, `integrated_targeted.txt` | W-1, W-2, W-3, stage 1 | Pending | – |
-| STP wired-path replays on the integration code | to 05:55 UTC 16 Dec | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/` | W-2, stage 1 | Pending | – |
-| LSR and range trade history | 16 Dec 20:45 UTC (timer `lsr-range-hist-20261215`) | LSR/range session | `/home/autobot/research/lsr_range_hist_20261215/`; report in this repository | W-5, W-6, stage 2 | Pending | – |
-| Projection programme stage 1 | daytime 16–18 Dec | projection session | `~/research/projection_techniques_20261215/` | W-7..W-9, stage 5 | Pending (needs no decision) | – |
-| Projection programme heavy precompute | 18 Dec 22:15 – 20 Dec | projection session | as above | W-7..W-9 | Pending; stage 2+ needs owner decisions | – |
+| AN-5: one-way proof, state level, 7 weeks | **started 17:15 UTC 15 Dec** (lane A, `accel-laneA-20261215`; timer stopped) | analyser simplification session | `~/research/analyser_simplification_20261215/an5/out_oneway_*.json` | W-4, stage 3 | Pending | – |
+| IDEA-1: idea-level comparison production / P-2 / P-2 + PEC | lane A after AN-5 (from about 17:25 UTC) | exhaustion session | `/home/autobot/research/integration_20261215/` and the PEC implementation report | W-1, stage 1 | Pending | – |
+| Integrated suite (P-2/PEC + PR-2 + Bi) | lane A after IDEA-1 | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/integrated_suite.txt`, `integrated_targeted.txt` | W-1, W-2, W-3, stage 1 | Pending | – |
+| STP wired-path replays on the integration code | lane A after the suite | STP Bi coordinator | `~/research/stp_observed_extreme_20261215/` | W-2, stage 1 | Pending | – |
+| LSR and range trade history | **started 17:15 UTC 15 Dec** (`accel-lsr-range-20261215`; timer stopped) | LSR/range session | `/home/autobot/research/lsr_range_hist_20261215/`; report in this repository | W-5, W-6, stage 2 | Pending | – |
+| Projection programme stage 1 | from 15 Dec evening | projection session | `~/research/projection_techniques_20261215/` | W-7..W-9, stage 5 | Pending (needs no decision) | – |
+| Projection programme heavy precompute | first free heavy slot (expected 16 Dec) | projection session | as above | W-7..W-9 | Pending; stage 2+ needs owner decisions | – |
+| O-1 build, targeted tests, then full suite after the integrated suite | started 17:20 UTC 15 Dec | this session (background) | branch `opportunity-recording-20261215` | O-1, stage 1 | Pending | – |
 | Termination recorder (prospective) | hourly, ongoing | crontab, outside the bot | `~/research/termination_observation/review/latest.md` | G-3 (Q2) | Running since 6 Dec | – |
 
 ## 10. Decisions for the owner
@@ -318,5 +368,6 @@ It holds the five answers as they stood at that moment, read from what is alread
 
 | Date | Change | By |
 |---|---|---|
+| 15 Dec 2026 | **Research priority (owner, about 17:13 UTC):** pause switch on 17:14:06 (new entries suspended, open trades managed); AN-5, IDEA-1, the integrated suite, the STP replays, the LSR/range run, O-1 and the projection programme brought forward; section 8.2 schedule; stage 0 and results log updated | Claude (owner's instruction) |
 | 15 Dec 2026 | **Owner decisions:** O-2 approved (component ownership and one definition per timescale, in force); O-1 approved as recording only (specification section 10.1; not built; matrix ND-14). Production unchanged | Claude (owner's decision) |
 | 15 Dec 2026 | Created: architecture (six components and ownership), the five questions, workstream map W-1..W-9, gaps G-1..G-10, stages 0–7, results log, decisions O-1/O-2. Production unchanged (`5b5019e`, PID 2229529) | Claude (owner's brief, 15 Dec) |
