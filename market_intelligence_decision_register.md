@@ -269,3 +269,19 @@ Incident: `momentum_news_spike_incident_20261215.md`. Investigation: `momentum_e
 |---|---|---|---|
 | D-18 (b) Momentum / MN-1 | The existing big-news no-opens window for **Momentum only** (`MOMENTUM_NEWS_NO_OPENS`) | **Approved by the owner, 15 Dec 2026.** No compulsory pre-news closure (Momentum stays in `NEWS_ALLOWED`). LSR keeps D-18 (a) unchanged | Built (`ecfaeca`), integrated with D-MI-1 as `5b5019e`; **deployment authorised 15 Dec** with the switch on; **live since the owner's restart at 08:54:37 UTC (PID 2229529, `5b5019e`)**; O UNVERIFIED until a live refusal (`deployment_record_momentum_news_20261215.md`) |
 
+## Roadmap: profit retention and Market Analyser (15 Dec 2026)
+
+Reports: `profit_retention_investigation_20261215.md`, `market_analyser_simplification_investigation_20261215.md`.
+
+| ID | Control | Decision | Status |
+|---|---|---|---|
+| PR-2 | EMA pullback out of the emerging-trend ladder (`EMERGING_LADDER_EXCLUDES_EMA_PULLBACK`); ladder kept for every other eligible strategy; all other EMA pullback management kept | **Approved by the owner, 15 Dec 2026** | Built on `ema-pullback-ladder-opt-out-20261215` (on `5b5019e`), targeted tests pass; in tonight's integrated suite; not merged, not deployed, not activated (matrix ND-13) |
+| PR-2b | Break-even at +15 alternative | **Deferred**, 15 Dec 2026 | Not built |
+| P-3 (b), (c), (d) | Protection triggered by a change of market state (and variant d) | **Rejected**, 15 Dec 2026 | Not built |
+| AN-1 | Combined P-2/PEC decision | **Retained as pending** | With the exhaustion session's P-2/PEC work |
+| AN-2 | Emerging fade counted from the last new extreme (variant B) | **Deferred**, 15 Dec 2026 | Not built |
+| AN-3 | Variants D (no flip) and A (ranging ends emerging) | **Rejected**, 15 Dec 2026 | Not built |
+| AN-4 | Dead configuration lines out of the development templates only | **Approved**, 15 Dec 2026 | Checked: none in any tracked template; nothing to remove; production `.env` untouched (matrix DX-06) |
+| AN-5 | Short overnight ND-01 one-way proof assessment (analyser-only) | **Approved**, 15 Dec 2026, not to interfere with scheduled testing | Scheduled 20:31 UTC, coordinated with the integrated-suite coordinator; results to follow |
+| S-B, S-C, S-D (9 Dec) | Remaining M5 simplification proposals | **Closed as not pursued**, 15 Dec 2026 | S-E recorded as answered by C-1 + RT-1 |
+
