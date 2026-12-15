@@ -43,7 +43,15 @@ and functionality."
 
 ## 4. Restart and verification
 
-Pending the owner's restart (`sudo systemctl restart autobot-prices.service`). This section is filled in afterwards.
+The owner restarted `autobot-prices`. New process **PID 2229529**, started **08:54:37 UTC** (NRestarts 0), HEAD `5b5019e`.
+
+| Check | Evidence | Result |
+|---|---|---|
+| Health | Store check: 13,850 candles, 0 problems, 0 new gaps. States replayed: consolidation since 08:25. Market Context built 08:56:03. DEMO login (****G4CJ) 08:56:04. Tick strategies warmed up from 6,564 logged ticks. "Trading ON" 08:56:15. "Every tick to the engine: LSR, Momentum, STP zone entry". Stream connected 08:56:15. **0 ERROR/Traceback/CRITICAL lines.** `status.json` 08:56:27: trading on, not paused, no warnings | Healthy |
+| Position reconciliation | **0 open at the broker, 0 in the bot.** No "found at IG" line; "0 open trade(s) taken over"; `status.json` lists no open trades. Both trades open at the preparation had closed **before** the restart, under PID 2228241 and unaffected by this change: Momentum `…2aedb84d` closed by its own 30-pip ratchet trail at 08:23:14 (12844.5, **−26.3 pips, −£263**); LSR `…f016d3a2` stopped at the broker at 08:25:35 (12847.6, **−18.0 pips, −£180**; the bot's own close then got "already closed", as designed) | Reconciled |
+| Configuration | Loader: `momentum_news_no_opens` True. `read_switches`: only this switch differs from the backup. All other settings as before | Correct |
+| Momentum news gate | Tested on the real calendar before deployment (section 2). **No big-news window remains today after 09:00 UTC**, so a live refusal cannot occur today | **Live action UNVERIFIED** until the next big-news window in Momentum's hours |
+| D-MI-1 | Still in the code (`5b5019e` includes `93b3b98`). No premise trade open | Live action UNVERIFIED (unchanged) |
 
 ## 5. Rollback
 
