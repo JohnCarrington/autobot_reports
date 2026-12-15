@@ -282,7 +282,7 @@ Reports: `profit_retention_investigation_20261215.md`, `market_analyser_simplifi
 | AN-2 | Emerging fade counted from the last new extreme (variant B) | **Deferred**, 15 Dec 2026 | Not built |
 | AN-3 | Variants D (no flip) and A (ranging ends emerging) | **Rejected**, 15 Dec 2026 | Not built |
 | AN-4 | Dead configuration lines out of the development templates only | **Approved**, 15 Dec 2026 | Checked: none in any tracked template; nothing to remove; production `.env` untouched (matrix DX-06) |
-| AN-5 | Short overnight ND-01 one-way proof assessment (analyser-only) | **Approved**, 15 Dec 2026, not to interfere with scheduled testing | Scheduled 20:31 UTC, coordinated with the integrated-suite coordinator; results to follow |
+| AN-5 | Short overnight ND-01 one-way proof assessment (analyser-only) | **Approved**, 15 Dec 2026, not to interfere with scheduled testing | Done 15 Dec 17:15–17:18 UTC (brought forward by another session's accelerated lane A): `an5_nd01_one_way_proof_assessment_20261215.md`. Parity exact with the switch off. On, it lifts trend readings on trend days but also on range days (16→27%), newly refuses 1 trade and newly admits 6 (2 profit, 4 loss). Recommendation: keep ND-01 not deployed; owner decision AN-5-D1 |
 | S-B, S-C, S-D (9 Dec) | Remaining M5 simplification proposals | **Closed as not pursued**, 15 Dec 2026 | S-E recorded as answered by C-1 + RT-1 |
 
 ## Master architecture roadmap (15 Dec 2026)
