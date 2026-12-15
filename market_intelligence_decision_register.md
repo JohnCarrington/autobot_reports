@@ -254,5 +254,5 @@ Incident: `momentum_news_spike_incident_20261215.md`. Investigation: `momentum_e
 
 | ID | Control | Decision | Status |
 |---|---|---|---|
-| D-18 (b) Momentum / MN-1 | The existing big-news no-opens window for **Momentum only** (`MOMENTUM_NEWS_NO_OPENS`) | **Approved by the owner, 15 Dec 2026.** No compulsory pre-news closure (Momentum stays in `NEWS_ALLOWED`). LSR keeps D-18 (a) unchanged | Built on branch `momentum-news-no-opens-20261215` (from `6fb56da`), off if left out; **not deployed**, awaits separate authorisation |
+| D-18 (b) Momentum / MN-1 | The existing big-news no-opens window for **Momentum only** (`MOMENTUM_NEWS_NO_OPENS`) | **Approved by the owner, 15 Dec 2026.** No compulsory pre-news closure (Momentum stays in `NEWS_ALLOWED`). LSR keeps D-18 (a) unchanged | Built (`ecfaeca`), integrated with D-MI-1 as `5b5019e`; **deployment authorised 15 Dec** with the switch on; prepared 08:53 UTC (`deployment_record_momentum_news_20261215.md`), live from the owner's restart |
 
