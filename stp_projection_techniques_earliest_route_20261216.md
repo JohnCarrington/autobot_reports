@@ -167,3 +167,34 @@ asks.
   MI-06.
 - `projection_techniques_stage1_validation_20261215.md` (668a4c8).
 - Termination model (`cf4cbe3`) and recorder (`~/research/termination_observation`).
+
+## 8. Addendum (16 Dec, evening): turning locations, entry zones and destinations
+
+**Why this addendum.** The owner's emphasis, as relayed by the session that wrote 44cd2d4:
+
+> "The objective is to incorporate the predictive capabilities of DeMark, TDST, AB=CD and Fibonacci into STP, not
+> simply record their outputs or improve existing trade management. Particular emphasis is on anticipating future
+> turning locations, entry zones, structural invalidation and subsequent destinations."
+
+R1–R4 cover invalidation (R2, R3) and destinations or management (R1, R4). Only R3 touches turning location, and only
+as corrective evidence. Two further uses are added to step 0. The section 3 exclusion of "new level families in
+`level_map`" is **not** reopened. R5 is a narrower form that leaves zone classification untouched.
+
+| Use | Technique | What it does | STP function | Decision affected |
+|---|---|---|---|---|
+| **R5** | 1h Fibonacci extension, 1h AB=CD/equal leg, TDST (M15/H1), active DeMark risk levels (M5–H1) | Projection-sourced **candidate turning locations and entry zones**. STP publishes them **alongside** its existing zones, each with its source and timeframe. They are **not** fed into `level_map` or the Major/Moderate classification. When the switch is on, a candidate inside or next to a published zone marks that zone as a projected turning location (Q2). When the owner chooses this option, a candidate standing alone may be published as a separate **projection zone** that STP may recommend from | Recommendation generation, entry zones | P6-D3 (4.1). For stand-alone projection zones, an amendment to the zone-source rule: today zones come only from the level map. Wording: "…or, when `STP_PROJECTION_ZONES` is on, from the projection candidates of `stp_projection_techniques_earliest_route_20261216.md` §8, published as projection zones with their own class, outside Major/Moderate" |
+| **R6** | 1h Fibonacci extension and AB=CD; reversal extent for corrective plans | Projection-sourced **destination candidates for the primary and extended destinations**, not only the intermediate. The owner chooses one of three forms: (a) published beside the zone-based ones; (b) the nearer of the two sets the take-profit; (c) the projection replaces the zone-based destination when none lies within [z] pips | Destinations, take-profit | P6-D3, plus the destination rule (`assess.py:450-485`). R4's wording is extended to the primary and extended destinations for all plans, not only corrective ones |
+
+**Step 0 now also asks the owner:**
+- whether R5 and R6 go into the first build;
+- for R5: marking only, or also stand-alone projection zones that can be recommended;
+- for R6: form (a), (b) or (c).
+
+**Ownership (agreed between sessions, 16 Dec):**
+- **This session:** step 0, the register, the roadmap and sequencing with Stage 1.
+- **The 44cd2d4 session:** step 1, the functional design note. It may draft the note now as option sets. The build
+  (step 2) and verification (step 3) follow once the owner approves step 0.
+- **The projection programme:** stages 4–6, V/H after B6, and the `td.py` reference.
+
+**Timeline.** The route's timeline does not change: the design note now covers six uses instead of four, but it is
+drafted in parallel with step 0.
