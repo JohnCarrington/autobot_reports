@@ -1,289 +1,479 @@
-# STP projection techniques: functional design, step 1 (draft as option sets), 16 December 2026
+# STP projection techniques: functional design, step 1, revision 2 (16 December 2026)
 
-**Status: DRAFT for the owner's step 0.** This is step 1 of `stp_projection_techniques_earliest_route_20261216.md`
-(60788ec, addendum §8 d166d41). Each use, R1 to R6, is written as an option set keyed to the step 0 questions. The
-owner's answers drop straight in: strike the options not chosen and the rest is the build specification.
+**Status: revision 2, for the owner's approval.**
+- Revision 1 (`4636e0f`) gave R1–R6 as option sets.
+- The owner's step 0 decisions (16 Dec, relayed by the roadmap session) are now applied.
+- This revision answers the owner's items 5, 6, 7, 9 and 10, which asked for mechanics, risk controls and credibility
+  rules before implementation.
+- Nothing is built, configured, deployed or run. The build (step 2, a branch from the Stage 1 commit `a81e9ce`) starts
+  only after the owner approves this note and the final P6-D3 wording, which the roadmap session drafts.
 
-Nothing is built, configured, deployed or run. The build (step 2) starts only after the owner approves step 0. It goes
-on a branch from the Stage 1 deployable commit `a81e9ce`. Ownership was agreed between the sessions on 16 Dec: the
-roadmap session owns step 0, the register and sequencing; this session owns steps 1–3; the projection programme owns
-stages 4–6, V/H after B6, and the `td.py` reference.
+**Limits kept (the owner's general rules).**
+- Existing evidence and existing machinery only. No new research workstream.
+- Where a credibility rule would need research it is shown as an option and **flagged RESEARCH-NEEDED**. Nothing is
+  commissioned.
+- No capability is dropped on historical profitability.
+- Every approved decision a mechanic amends is named.
+- The projection programme's V run is separate. Nothing here waits for it.
 
-Not reopened here:
-- A1–A3;
-- the 60788ec §3 exclusions (H4 13 rules, TD Range Projection, day-scale equal leg, new `level_map` families);
-- Bi (off);
-- the Q1–Q4 decisions. Q2's answer is consumed by R3 and R5 when the owner gives it.
+**Not reopened.**
+- A1–A3.
+- The 60788ec §3 exclusions: H4 13 rules, TD Range Projection, day-scale equal leg, new `level_map` families.
+- Bi (off).
+- Q1, Q3, Q4 (their answers are consumed when given). Q2 is touched only as R3 states.
 
-## 0. The owner's objective, and how the six uses cover it
+## 0. The owner's step 0 decisions, and where each is applied
 
-> "…incorporate the predictive capabilities of DeMark, TDST, AB=CD and Fibonacci into STP, not simply record their
-> outputs or improve existing trade management. Particular emphasis is on anticipating future turning locations,
-> entry zones, structural invalidation and subsequent destinations."
-
-| STP function the owner named | Uses | Predictive (changes what STP publishes or does) when |
+| # | Owner's words (16 Dec) | Applied in |
 |---|---|---|
-| Turning locations | R5, R3 | R5 marking or projection zones on; R3 under Q2-B (recorded marker) or Q2-C/D (evidence) |
-| Entry zones | R5 | R5 option R5-b (stand-alone projection zones that can be recommended) |
-| Structural invalidation | R2, R3 | R2 on (stop beyond TDST); R3-inv on (risk-level exit) |
-| Destinations | R6, R1, R4 | R6 form (a)/(b)/(c); R1 (intermediate); R4 (corrective take-profit) |
+| 1 | "Approve in principle the P6-D3 amendment permitting predictive use within STP. Provide the exact replacement wording for final approval." | All uses. The wording is drafted by the roadmap session |
+| 2 | "Include R1–R6 in the first build, with independently controlled switches." | F5 |
+| 3 | "Approve the projection recorder's swing methodology, recording STP's own swings alongside it for comparison." | F2 = S1, with S2 recorded |
+| 4 | "Approve converting the reversal-extent model to plain production code, subject to numerical equivalence testing." | F3 = M1 |
+| 5 | "For R1, partial profit retention and protection of the remaining position are preferred. Present the detailed mechanics before implementation." | §2 R1 |
+| 6 | "For R2, invalidation must remain structurally meaningful. Explain the resulting risk implications and propose appropriate controls rather than selecting an arbitrary additional stop distance." | §2 R2 |
+| 7 | "For R3, DeMark must be capable of contributing to actionable recommendations, not merely recording observations." | §2 R3 |
+| 8 | "Approve the middle estimate of the reversal-extent model." | R4/R6: q50 |
+| 9 | "For R5, permit separate projection zones capable of generating STP recommendations. Do not automatically subordinate them to existing structural zones. Explain how STP will assess their relative credibility." | §1 F7, §2 R5 |
+| 10 | "For R6, projections must be capable of influencing actual destinations. Do not automatically choose the nearest destination. Explain how the planner determines the most credible destination." | §1 F7, §2 R6 |
+| 12 | "Continue functional design independently of the validation research." | This note |
 
-R1, R2 and R4 mainly change management and stops. R3, R5 and R6 change what STP anticipates and publishes. A first build
-that meets the owner's emphasis needs **at least R5 and R6**, plus R3 as Q2 allows.
-
-## 1. Foundations shared by every use (built once, used by R1–R6)
+## 1. Foundations (built once, used by R1–R6)
 
 ### F1. Where the code lives
 
-- A new package, `planner/projection/`. It is pure Python with no research imports, using the same Decimal arithmetic
-  and the same candle store reads as the rest of `planner/`.
-  - `td.py`: TD setup 9 (perfected, deferred perfection under A1), countdown 13, TDST, TD risk level. It is ported
-    line by line from the stage 1 reference (`worktrees/autobot-demark-method/research/demark_methodology_20261205/td.py`,
-    187 lines of pure Python), with the stage 1 defaults (`cancel=true`, `recycle=perl2008`, Combo not ported).
-  - `swings.py`: the 1-hour move (A, B, C, extreme so far) on the basis the owner chooses in F2.
-  - `levels.py`: Fibonacci extensions F0.618 … F2.618 of the previous leg from C; the equal leg (F1.000 = AB=CD).
-  - `extent.py`: the reversal-extent projection (only if R4 or R6-corrective is chosen; see F3).
+- A new package, `planner/projection/`. It is pure Python, with no research imports and no numpy.
+  - `td.py`: TD setup 9 (perfected; deferred perfection under A1), countdown 13, TDST, TD risk level. It is ported line
+    by line from the stage 1 reference (`demark_methodology_20261205/td.py`, 187 lines of pure Python, defaults
+    `cancel=true`, `recycle=perl2008`). Combo is not ported.
+  - `swings.py`: the 1-hour move (A, B, C, extreme so far): S1 primary, S2 recorded (F2).
+  - `levels.py`: Fibonacci extensions of the previous leg from C (F0.618, F1.000, F1.272, F1.618, F2.000, F2.618). F1.000
+    is the equal leg (AB=CD): **the same anchor and the same family**, so they never count as two sources.
+  - `extent.py`: the reversal-extent model (F3).
+  - `credibility.py`: the projection credibility rule (F7).
   - `block.py`: the record block (F4).
-- `planner/assess.py` calls `projection.block(...)` once per plan, after the destinations are set. Nothing else in
-  `assess()` changes unless a use's switch is on.
-- STP Structural (`strategies/stp_structural/strategy.py`) reads only what the plan publishes. It never computes a
-  projection itself. `frozen_plan()` copies the fields its switches need.
+- `planner/assess.py` calls the projection code once per plan. Each use changes `assess()` only while its switch is on.
+- STP Structural and the zone-entry executor (`trading/stp_zone_entry.py`) read only what the plan publishes.
+  `frozen_plan()` copies the fields each switch needs.
 
-### F2. Swing basis for Fibonacci and AB=CD (owner choice: S1 or S2)
+### F2. Swing basis: S1 (owner, item 3)
 
-The two candidate bases differ, and the evidence was gathered on only one of them.
-
-| | **S1: the recorder's move** | **S2: STP's own hourly swings** |
+| Basis | Definition | Role |
 |---|---|---|
-| Definition | Zigzag on 1-hour candles, reversal 1.5 × ATR14(1h) (`termination_model_20261206/dataset.py`, K = 1.5) | `planner/structure.py swings()` on 1h: 3 candles each side, 20-pip move within 6 candles (`[levels] turning_*`) |
-| Evidence | **The 5.8-pip median on 13 live swing ends and 57/72 are on S1** | None. Never scored |
-| Architecture | A second hourly swing reader inside the planner | The planner's own swings (60788ec §2 condition) |
-| Agreement test | Exact against the recorder's hourly values for 6–16 Dec | Not possible (no reference) |
+| **S1**, the recorder's move | 1-hour zigzag, reversal 1.5 × ATR14(1h) (`termination_model_20261206/dataset.py`, K = 1.5). The prospective evidence (5.8-pip median, 57 of 72) was gathered on this basis | Used by every rule |
+| S2, STP's own hourly swings | `planner/structure.py swings()`: 3 candles each side, 20 pips within 6 | Recorded beside S1 for comparison only |
 
-**Recommendation: S1 for every use, with S2's values recorded beside it** in the record block, so DEMO shows whether S2
-would have done as well. This keeps the build on the basis the evidence comes from. 60788ec §2 named S2. Choosing S1
-is a step 0 decision, not a reopening of an exclusion.
+### F3. Reversal-extent model: M1 (owner, items 4 and 8)
 
-### F3. Reversal-extent model (only for R4, R6-corrective and R5 corrective candidates)
+- The frozen `cf4cbe3` 1h and 4h reversal models are exported once to JSON trees.
+- `extent.py` evaluates them in pure Python.
+- Numerical equivalence with scikit-learn is required to ≤ 1e-9 on the 6–16 Dec recorder rows, as a step 3 condition.
+- The middle estimate (q50) is the projection used. q10–q90 are recorded.
+- The features (TD counts, RSI, divergence, ATR ratios) are computed with F1's `td.py` and the planner's indicators.
+  Feature equivalence is tested the same way.
 
-The frozen model (`cf4cbe3`, `model_1h_R.pkl`, `model_4h_R.pkl`) is a scikit-learn HistGradientBoosting quantile
-model. **The production environment has neither numpy nor scikit-learn.**
+### F4. The record block
 
-| Option | What | Verdict |
-|---|---|---|
-| **M1** | Export the fitted trees once to a JSON file and evaluate them in pure Python in `extent.py`. The agreement test runs against scikit-learn in research (difference ≤ 1e-9 on the 6–16 Dec recorder rows) | **Recommended**: no new production dependency, and the frozen model is preserved exactly |
-| M2 | Add numpy and scikit-learn to the production environment and load the pickle | A deployment change (dependency and pickle-version risk); the owner's approval would be needed separately |
-| M3 | STP reads the recorder's hourly output file | **Not recommended**: production would depend on research code that is outside the functional matrix |
-
-Its features include TD counts and RSI divergence. M1 computes them with F1's `td.py` and the planner's indicators.
-The feature agreement test is part of step 3.
-
-### F4. The record block (on every recommendation, every opportunity and every STP Structural trade)
-
-The block is written whenever any projection switch is on. With all switches off, it is absent (switch-off identity).
+The block is written on every recommendation, opportunity and STP Structural trade while any projection switch is on.
+It is absent when all switches are off.
 
 ```
 projection:
-  basis: S1|S2
-  move_1h: {dir, A, B, C, extreme, extreme_utc, atr}
-  move_1h_s2: {...}                                  # S2 recorded beside S1 (F2)
-  fib_ext: {F0.618.., ahead: [..], next}             # the levels still ahead of the extreme
-  equal_leg: price
-  reversal_extent: {q10..q90, projected} | null       # only when a reversal is confirmed (F3)
-  td: {tf: {setup: {side, n, perfected, tdst, risk}, cd13: {...}, tdst_active: {buy, sell}}}   # M5, M15, M30, H1
-  td_mid_agrees: {tf: bool}                          # A3-style robustness, recorded for 9s and 13s
-  uses: {R1..R6: {on, applied, effect, counterfactual}}  # what each switch changed and what off would have done
+  basis: S1;  move_1h: {dir, A, B, C, extreme, extreme_utc, atr};  move_1h_s2: {...}
+  fib_ext: {F0.618..F2.618, ahead: [...]};  reversal_extent: {q10..q90} | null
+  td: {M5|M15|M30|H1: {setup9: {side, perfected, completed_utc, tdst, risk}, cd13: {...}, tdst_active: {buy, sell}}}
+  td_mid_agrees: {tf: bool}                     # A3-style robustness, recorded
+  candidates: [{price, low, high, sources, families, tier, credibility, structural_confluence}]   # F7
+  uses: {R1..R6: {on, applied, effect, counterfactual, reason}}   # what the switch changed; what off would have done
 ```
 
-`uses.*.counterfactual` holds the switch-off value: the zone-based intermediate, the unwidened stop, and so on. The
-weekly DEMO review (60788ec step 5) compares each use with the trade as it would have been, straight from the record,
-with no replay.
+`uses.*.counterfactual` lets each DEMO weekly review compare a use with the switch-off behaviour from the records
+alone, with no replay.
 
-### F5. Switches and settings
+### F5. Switches
 
-- One switch per use: `STP_PROJECTED_INTERMEDIATE` (R1), `STP_TDST_STOP` (R2), `STP_DEMARK_CORRECTIVE` (R3),
-  `STP_REVERSAL_EXTENT` (R4), `STP_PROJECTION_ZONES` (R5), `STP_PROJECTED_DESTINATIONS` (R6).
-- Each switch is off if left out, and identical to `a81e9ce` when off.
-- All numbers go in a new `[stp_projection]` settings section, each with a settings-test entry and a matrix row
-  ("implemented, not deployed").
+Each switch is off if left out, and off is identical to `a81e9ce`.
+
+| Use | Switch |
+|---|---|
+| R1 | `STP_PROJECTED_INTERMEDIATE` |
+| R2 | `STP_TDST_STOP` |
+| R3 | `STP_DEMARK_EVIDENCE`, plus the sub-switch `STP_DEMARK_RISK_EXIT` |
+| R4 | `STP_REVERSAL_EXTENT` |
+| R5 | `STP_PROJECTION_ZONES` |
+| R6 | `STP_PROJECTED_DESTINATIONS` |
+
+- All numbers live in a new `[stp_projection]` settings section.
+- Every number this note uses is an existing approved number, unless it is marked **NEW NUMBER (owner)**.
 
 ### F6. Boundary (O-2)
 
-- Only C3 (the planner and STP Structural) reads `planner/projection/`. A boundary test fails if `analyser/`,
-  `trading/` admission or regime code imports it. This is P6-D3 as amended in 60788ec §4.1.
-- R3 reads the analyser's emerging-trend state inside STP. This is recorded as an owner-approved dependency, as O-1 was.
+- Only C3 reads `planner/projection/`. A boundary test fails if analyser, Market Context, admission or regime code
+  imports it. This is the amended P6-D3.
+- R3 reads the analyser's emerging-trend state inside C3. That is recorded as an **owner-approved dependency**, as was
+  done for O-1.
 
-## 2. The uses, as option sets
+### F7. Projection credibility (the shared rule behind R5 and R6, owner items 9 and 10)
 
-Each use states:
-- **Rule**: the options keyed to step 0;
-- **Inputs**;
-- **Publishes / does**;
-- **Off**: the behaviour today;
-- **Golden cases**.
+**Principle.**
+- STP already judges a zone's credibility by **independent confluence**: `classify()` (`planner/zones.py:280`) makes a
+  zone Major at 3 or more level families including a daily or weekly level, and Moderate at 2 or more.
+- F7 applies **the same principle and the same approved numbers** (`[planner] major_min_families = 3`,
+  `moderate_min_families = 2`) to projection candidates.
+- The role a daily or weekly level plays in Major is taken by a technique with **prospective or out-of-sample
+  support**.
+- `classify()` itself is untouched (the §3 exclusion is kept). F7 is a parallel classifier on the same scale, so a
+  projection zone is **never automatically ranked below** a structural zone.
 
-### R1: projected intermediate destination (1h Fibonacci extension or equal leg)
+**Step 1: the evidence tier of each source.** Tiers come only from completed research, with nothing new.
 
-- **Inputs:** F2 move; `fib_ext.ahead` and `equal_leg` between the fill and the primary destination.
-- **Projected intermediate:** the nearest of those levels lying beyond the fill by at least
-  `[stp_projection] min_projected_intermediate_pips` (proposed 5, roughly the live median error), and before the
-  primary by at least the same distance.
-- **Rule: the owner chooses one action.**
-  - **R1-a, break-even:** D-6 break-even triggers at the nearer of the zone-based intermediate and the projected
-    intermediate.
-  - **R1-b, part-close:** close [x]% at the projected intermediate (D-5 gains "and [x]% at the projected intermediate").
-    The half at the primary is unchanged and applies to the remainder.
-  - **R1-c, both:** part-close [x]% and break-even at the projected intermediate.
-- **Does:** `trade_exits()` gains `projected_intermediate_pips` and the action. The trade manager acts on it as it does
-  on `break_even_after` today. STP_BREAK_EVEN_STEPPING room-wait applies unchanged.
-- **Off:** D-6 unchanged.
-- **Golden cases:**
-  - the 16 Dec STP trades that reached the first destination and surrendered the profit;
-  - a trade with no level between the fill and the primary (R1 not applied, recorded).
+| Tier | Source | Completed evidence |
+|---|---|---|
+| **T1** prospective or out-of-sample support | 1h Fibonacci extension (S1) | Live recorder: median 5.8 pips on 13 swing ends, beats "ends here" 57/72 (44cd2d4) |
+| **T1** | Reversal-extent q50 (corrective moves only) | Frozen out-of-sample test, 1h and 4h: 0.614 ATR vs 0.708–0.768 for fixed retracements (`cf4cbe3`) |
+| **T2** defined structural significance | TDST, M15/H1 (active: not yet closed through) | Larger excursions both ways at a TDST test, M5/M15, false-discovery controlled (stage 2 D). A significance level, with no direction |
+| **T2** | TD risk level of a perfected setup 9, M5–H1 | Definitional: it marks where the count stops applying (15 Dec cases) |
+| **T3** computed, evidence thin | 1h equal leg, when it is not also an F1.000 used above | 5 live swing ends |
+| **T3** | Perfected 9 + analyser emerging trend against the prior move (M5–M30) | Development period only, V not run |
 
-### R2: TDST widens the stop
+**Step 2: grouping.**
+- Candidates within `[levels] line_up_within_pips` (5) of each other form one projection candidate.
+- Its **families** are the distinct techniques among the four: {Fibonacci/equal leg}, {reversal extent}, {TDST},
+  {TD risk level}. Timeframes of the same technique count once.
 
-- **Inputs:** active M15 and H1 TDST lines on the trade's adverse side (for a SELL, a sell-setup TDST above the entry),
-  at the trigger.
-- **Rule:** if an active TDST lies between the entry and the D-4 stop, or within the stop buffer beyond it, the stop
-  goes to the TDST plus the buffer.
-- **Owner chooses:**
-  - the maximum widening, [y] pips;
-  - whether to use M15 and H1 or H1 only.
-- **Beyond the maximum:** the stop stays as today and the case is recorded (`uses.R2.applied=false, reason=max`).
-- **Exits unchanged:** the hourly zone-break close exit and the 4h structure-break exit stay as they are, so R2 changes
-  only the broker stop. It does not change the thesis invalidation.
-- **Position size:** the risk per trade is unchanged if sizing reads the stop distance. If it does not, the owner
-  decides whether a wider stop keeps the size (to be confirmed in step 2 against `orders/`).
-- **Off:** D-4 B unchanged.
-- **Golden case:** 14 Dec, the three stop-outs with entries 0.2–0.6 pips from the zone break.
+**Step 3: projection class, on the same scale as STP's classes.**
 
-### R3: DeMark corrective evidence and risk-level invalidation
+| Class | Rule (mirrors `classify()`) |
+|---|---|
+| **Major** (projection) | At least `major_min_families` (3) families, at least one T1 |
+| **Moderate** (projection) | At least `moderate_min_families` (2) families |
+| **Minor** (projection) | One family: published as a marking (R5) only, never an entry zone or destination |
 
-- **Inputs:** a perfected setup 9 (M5, M15, M30; A1 deferred-perfection rule) in the plan's direction, completed within
-  `[stp_projection] demark_recent_candles` (proposed 12 candles of its timeframe) before the plan time; the analyser's
-  emerging-trend direction against the prior move (the only cell with a development-period result).
-- **Rule: the owner's Q2 answer selects the option.**
-  - **R3-B (Q2-B):** the plan records `corrective_marker = demark` with the timeframe, the count and the risk level.
-    Nothing else changes.
-  - **R3-C/D (Q2-C/D):** the marker becomes one admissible piece of corrective evidence. Exactly what it admits follows
-    the owner's Q2-C/D wording, which is not yet given.
-  - **R3-inv (independent, own sub-switch `STP_DEMARK_RISK_EXIT`):** for a trade opened with the marker, an hourly
-    close beyond the 9's TD risk level is an added exit ("turn thesis invalidated"). It does not replace D-20.
-- **Not used:** 13s and H4 counts. 13s are recorded only, with `td_mid_agrees` (A3).
-- **Off:** today's plan.
-- **Golden case:** 15 Dec, where the H4, H1 and M30 risk levels were invalidated by 07:00 while the M5 and M15 13s
-  stayed intact (R3-inv would have fired on the lower-timeframe 9s only).
+- **Structural confluence** is recorded with no effect on the class. A projection candidate inside, or within 5 pips
+  of, a structural zone is recorded as `structural_confluence = <zone>`.
+- Options for how confluence counts (owner):
+  - **F7-c0:** the two zones stay separate and each keeps its own class. *Recommended for the first build: it amends
+    nothing in `classify()`.*
+  - **F7-c1:** the structural zone gains one class step (a Moderate zone with a projection Moderate or Major becomes
+    Major-equivalent for selection). This changes which zone is chosen. It amends D-16's tie-breaking reading of
+    "strongest class".
 
-### R4: reversal-extent take-profit for corrective plans
+**What F7 deliberately does not do.**
+- It does not weight techniques numerically.
+- It does not estimate a probability of turning.
+- It does not compare a projection Major with a structural Major beyond equality.
 
-- **Inputs:** F3 model output, once the F2 move has a confirmed reversal; plans labelled "corrective reversal" or
-  "countertrend reversal".
-- **Rule:**
-  - the take-profit of the half closed at the primary becomes the nearer of the primary and the q50 projection;
-  - the owner may choose q25 (more conservative) instead.
-- **Published destinations:** unchanged under R4 alone. R6 governs publication.
-- **Off:** D-5 unchanged.
-- **Golden case:** one corrective Bi BUY, 15 Dec 12812–12817.6 → 12839.6 (Bi itself stays off; the case runs with Bi on
-  in the test only).
+Any such calibration would need new research, and is **flagged RESEARCH-NEEDED; not proposed**. Live DEMO judges the
+tiers, through `candidates[*].tier` and the outcome records.
 
-### R5: projection-sourced turning locations and entry zones (§8)
+## 2. The uses: mechanics for approval
 
-- **Candidates (all from F1):**
-  - each 1h Fibonacci extension or equal-leg level still ahead of the current move;
-  - each active M15 or H1 TDST;
-  - each active M5–H1 TD risk level;
-  - each reversal-extent q25–q75 band (corrective only).
-- Candidates within `[levels] line_up_within_pips` (5) of each other group into one projection candidate, recording
-  its sources.
-- **Not fed into** `level_map`, `zones()` or `classify()`. The Major/Moderate/Minor classes are untouched. This is the
-  60788ec §3 exclusion, kept.
-- **Option R5-a, marking only:** a published zone that contains or lies within 5 pips of a projection candidate gets
-  `projected_turn = {sources, timeframes}` and the dashboard marks it. The choice of entry zone, the destinations and
-  the invalidation are unchanged. Under Q2-B this mark is the turning-location classification.
-- **Option R5-b, also stand-alone projection zones:** a candidate that is not inside a published zone, is reachable by
-  today's reachability rule, and has at least `[stp_projection] min_sources` (proposed 2) independent sources is
-  published as a zone of class `Projection`, outside Major/Moderate. The zone-source amendment is as worded in §8.
-- **R5-b owner sub-choices:**
-  1. Whether a `Projection` zone may be chosen as the entry zone:
-     - only when no Major/Moderate zone qualifies; or
-     - also ahead of a Moderate one.
-     Recommendation: only when none qualifies, so today's recommendations are never displaced.
-  2. Its width: candidate ± max(STP's `min_executable_zone_pips` 3, half the group's spread).
-  3. Its invalidation: an hourly close 3 pips beyond the zone, as D-20, and a 4h structure break unchanged.
-- **Destinations of a Projection-zone plan:** R6 if on; otherwise the zone-based rule unchanged.
-- **STP Structural:** it trades a Projection zone exactly as any other STP zone (same rejection rule, same zone
-  boundary, same key rule). `stp/levels.py` lists its edges.
-- **Golden cases:**
-  - 15 Dec 15:33 (the two SELLs): would a BUY projection zone have been published near 12812?
-  - 16 Dec silent periods (no Major support below at a fresh low): would R5-b give a plan?
+### R1: partial profit retention at the projected intermediate, and protection of the rest (owner item 5)
 
-### R6: projection-sourced primary and extended destinations (§8)
+**Projected intermediate (PI).**
+- The nearest F7 candidate of Moderate or above (projection class), or the nearest T1 single source, lying ahead of
+  the fill.
+- It must be at least STP's stop buffer beyond the fill, and at least the stop buffer short of the primary.
+- The stop buffer (`stop_buffer`, `strategy.py:119`) is the existing structural distance, so no new pip number is
+  added.
+- PI is fixed at entry and carried in the frozen plan.
 
-- **Candidates:** 1h Fibonacci extension or equal-leg levels beyond the entry zone. For corrective plans, also the
-  reversal-extent q50 (and q75 for the extended destination).
-- **Owner chooses a form:**
-  - **R6-a, published beside:** `destinations.projected = {primary, extended, sources}`. The take-profit and the
-    half-close are unchanged.
-  - **R6-b, the nearer governs:** the take-profit and half-close use the nearer of the zone-based and projected
-    primary or extended. The zone-based values are still published, and both appear in the record.
-  - **R6-c, fills gaps:** when no Major zone lies within [z] pips, the projection becomes the primary and extended.
-    This removes the "no Major zone beyond: no recommendation" refusal in that case only.
-- **R6-c knock-on:**
-  - R6-c changes recommendation generation (more plans).
-  - The "destination reached first" invalidation and the D-1 reached check apply to the projected primary exactly as
-    to a zone-based one.
-  - [z] is the owner's choice; the proposal is 1 ADR.
-- **Off:** D-18 and D-19 unchanged.
-- **Golden case:** a 16 Dec plan with the primary far beyond the 1h projections (R6-b effect), and one refused for
-  no Major zone beyond (R6-c effect).
+**Mechanics, in order.** Each step is done once, survives a restart, and is persisted in `open_trades.json`.
 
-## 3. Step 3 verification (functional, no profitability condition)
+| Step | Trigger | Action | Protection of the remainder |
+|---|---|---|---|
+| 1 | PI reached: chart price for a BUY; the bid for a SELL under `STP_SPREAD_AWARE_EXITS`, as targets are today | Close **one third** | The stop moves to **break-even** (the existing `_break_even` path, with `room_wait` stepping under `STP_BREAK_EVEN_STEPPING`) |
+| 2 | An **hourly close** at least `break_beyond_pips` (3) beyond PI | – | The stop moves to **PI less STP's stop buffer**. The passed projection becomes the floor, in the D-20 close form. A wick never moves it. The stop is never moved backwards (`_closer`) |
+| 3 | Primary reached | Close **one half of the remainder** (one third of the original) | The stop stays where step 2 or step 1 left it |
+| 4 | Extended reached | The broker take-profit closes the last third | – |
+
+- **Without an extended destination:** step 3 closes the whole remainder at the primary (the broker take-profit there,
+  as D-5 today).
+- **Close shares:** thirds are proposed so that the original D-5 structure (part at the primary, rest to the extended)
+  keeps an equal weight. This is a **NEW NUMBER (owner)**, with no evidence behind any particular share. Alternatives:
+  - a quarter at PI;
+  - a half at PI, then the remainder by D-5.
+- **Broker minimum:** the stake is £10 per pip, so a third is £3.33. Step 2 confirms the broker's minimum and size step.
+  If a third cannot be sent, the share rounds down to the step, and the reason is recorded.
+
+**Code impact.**
+- The trade manager supports a single partial today (`half_done`, `half_share`, `manager.py:171-173`). R1 generalises it
+  to an ordered list of partial steps, each with its own done flag and retry timer, as `half_retry_at` is today.
+- Step 2 is a new hourly-close stop step through `_move_stop`, the same footprint as Q3-C.
+
+**Amends.**
+- STRAT **D-5**: the half at the primary becomes "a third at PI, a third at the primary, the rest at the extended".
+- STRAT **D-6**: break-even at PI, the nearer of PI and the zone-based intermediate.
+- **EC D-3 C**: the owner declined a partial close before the primary on 9 Dec ("changes the objective rather than
+  protecting it"). Item 5 now prefers partial retention. With R1 on, EC D-3 C's refusal is superseded **for the
+  projected intermediate only**. It is the owner's call whether the zone-based intermediate (Q3) follows.
+- **Q3**: R1 applies the Q3-C protection mechanism to the PI. It does not decide Q3 for zone-based intermediates.
+
+**Off:** D-5 and D-6 unchanged.
+
+**Golden cases.**
+- The 16 Dec trades that reached the first destination and surrendered the profit.
+- A trade with no PI (recorded as not applied).
+- A restart between steps 1 and 2.
+
+### R2: TDST and the stop, with invalidation kept structural (owner item 6)
+
+**What changes, and the risk it brings.**
+- Today the broker stop sits at the zone break plus STP's buffer (D-4 B). The bot also exits on an hourly close at or
+  beyond the zone break (D-20).
+- A TDST just beyond the zone break is where DeMark says the setup would fail. A stop between the zone break and the
+  TDST can be taken by a probe that the TDST then holds. This is the 14 Dec pattern: three stop-outs with entries
+  0.2–0.6 pips from the zone break.
+
+| Risk implication | Today | With R2 |
+|---|---|---|
+| Worst intrabar loss | Zone break + buffer | TDST + buffer |
+| Loss at an hourly-close exit | Close beyond the zone break: usually before the stop | **R2-a:** unchanged. **R2-b:** a close beyond TDST, larger |
+| Money per pip | Fixed £10 per pip (`size_gbp_per_pip`), so the loss scales with the distance | Same, unless control C4 |
+| Stops taken by probes inside the TDST | Yes | No, by design |
+| News and the 20:30 close | Unchanged | Unchanged |
+
+**Two forms (owner chooses one).**
+- **R2-a, broker stop only.**
+  - The thesis invalidation stays the hourly close beyond the zone break (D-20).
+  - The broker stop moves to TDST plus the buffer, as catastrophe protection.
+  - Structurally, the zone still defines the trade. The TDST only stops a wick from closing it.
+- **R2-b, invalidation moves to the TDST.**
+  - The hourly close test and the broker stop both use TDST plus the 3-pip break distance and the buffer.
+  - Structurally, the trade's invalidation becomes "the DeMark setup failed", not "the zone broke".
+  - **Recommended:** both rules then describe the same structural event, which is what item 6 asks.
+
+**Structural controls.** None of them is a pip number.
+- **C1, the structure ceiling.**
+  - R2 applies only when the TDST lies **between the zone break and the plan's 4-hour structure break**. That span is
+    the plan's own outermost invalidation (D-20).
+  - A TDST at or beyond the structure break is not used, and the reason is recorded.
+  - This is the ceiling the owner asked for: the thesis's own limit, not an arbitrary distance.
+- **C2, active and timely only.**
+  - The TDST must belong to the latest same-side setup on M15 or H1. It must not have been closed through since the
+    setup completed (td.py's own cancel rule).
+  - It must be on the trade's adverse side.
+  - M5 TDSTs are not used. Their excursion effect is the noisiest, and M5 sits below STP's hourly structure.
+- **C3, reward stays at least the risk.**
+  - With the moved stop, the distance from the entry-zone reference to the primary destination must still be at least
+    the risk distance: `reward_to_invalidation` ≥ 1. This uses STP's own existing observation (`assess.py:567`).
+  - Otherwise R2 is not applied, and the reason is recorded.
+  - The 1 is a structural ratio, not a pip amount, but it is a **NEW NUMBER (owner)**.
+- **C4, money risk (owner chooses one).**
+  - **C4-a:** keep £10 per pip. The money risk rises with the distance and is recorded.
+  - **C4-b:** scale the stake so the money at risk equals the stake times the switch-off stop distance. This needs an
+    order sender change, and the result must respect the broker's minimum size. It amends the fixed-size rule for STP
+    Structural only.
+
+**Amends.**
+- STRAT **D-4 B** (the stop) under R2-a.
+- **D-4 B and D-20's** hourly zone-break exit for the traded plan under R2-b. The published invalidation of the
+  recommendation is unchanged; only the trade's exit test moves.
+- C4-b also amends the **fixed `size_gbp_per_pip`** for STP Structural.
+
+**Off:** D-4 B unchanged.
+
+**Golden cases.**
+- 14 Dec: the three stop-outs.
+- A TDST beyond the structure break (C1 refuses).
+- A TDST closed through before entry (C2 refuses).
+
+### R3: DeMark as actionable evidence (owner item 7)
+
+**The evidence.**
+- A perfected setup 9 (M5, M15 or M30; A1 deferred perfection) in the plan's direction, completed within the last
+  `demark_recent_candles` candles of its timeframe. This is a **NEW NUMBER (owner)**; the proposal is the setup's own
+  9-candle span.
+- Together with the analyser's emerging trend against the prior move. This is the only cell with a result, and it is
+  development period only (T3 in F7).
+- 13s and H4 counts are recorded only (A3).
+
+**Under today's approved design every published zone is already actionable** (OD-06, OD-16, the 14 Dec direct-entry
+intent). So "actionable" has to come from one of the routes below. They are not exclusive, and the owner chooses which
+are built.
+
+| Route | What DeMark does | Actionable how | Amends |
+|---|---|---|---|
+| **R3-1, location** | The 9's TDST and risk level are F7 candidates (T2), and the 9 itself is T3 evidence. Together with a Fibonacci level (T1) they can make a projection zone Moderate or Major | Through R5: a projection zone can generate a recommendation | P6-D3 (amended), D-16 via R5 |
+| **R3-2, authorisation (Q2-C)** | For a counter-H4 plan, the marker is **admissible corrective evidence alongside** STP's 4-hour condition classes | If the owner adopts Q2-C: the plan authorises when the condition qualifies **or** the DeMark marker is present | OD-06/OD-16 (the no-gate amendment of D-10), STRAT D-2 "no extra filter" (both reversed by Q2-C itself; R3-2 widens Q2-C's evidence) |
+| **R3-3, turn confirmation (Q2-D)** | For an observed-extreme recommendation, a perfected M15 or M30 9 completed **at or inside the zone** counts as the turn, as an alternative to a confirmed hourly swing (which takes 3 hours or more, and by which time price may have left the zone, per the Q2-D note) | If the owner adopts Q2-D: authorises the earlier of the swing and the 9 | The 14 Dec direct-entry intent and STP-Bi (both through Q2-D itself) |
+| **R3-4, invalidation** (`STP_DEMARK_RISK_EXIT`) | For a trade whose plan carried the marker, an hourly close beyond the 9's TD risk level closes it ("the turn thesis failed") | Exit | Adds to D-20; replaces nothing |
+
+**Recommendation.** Build R3-1 and R3-4 unconditionally. Build R3-2 and R3-3 behind their own sub-switches, activated
+only with the owner's Q2-C or Q2-D answer.
+
+R3-2 and R3-3 do not decide Q2. They define what the DeMark evidence does once Q2 is decided. Under Q2-B, which only
+records, R3-2 and R3-3 stay off, and DeMark is actionable through R3-1.
+
+**Golden cases.**
+- 15 Dec: the H4, H1 and M30 risk levels were invalidated by 07:00 while the M5 and M15 13s stayed intact (R3-4 fires
+  only on the 9s used).
+- 19 Nov 1600-54, and 14 Dec 1600-12 under R3-2/R3-3 with Q2-C/D on.
+
+### R4: reversal-extent take-profit for corrective plans (owner item 8: q50)
+
+- **Folded into R6** for corrective plans: the q50 is a T1 destination candidate, and it is chosen by the R6 rule, not
+  "the nearer of the primary and q50".
+- Reason: 60788ec's R4 wording was "the nearer of", and item 10 says "do not automatically choose the nearest". The two
+  conflict.
+- **Option R4-n (owner):** keep 60788ec's "nearer" form for the corrective half's take-profit only.
+- Recommendation: fold into R6.
+- **Amends:** D-5 (through R6).
+- **Golden case:** one corrective Bi BUY (Bi on in the test only).
+
+### R5: projection zones that can generate recommendations (owner item 9)
+
+**Publication.**
+- Each F7 candidate of **Moderate or Major** projection class that is not already inside a structural zone is published
+  as a zone with `class = Moderate|Major`, `source = projection`, its families, tiers and timeframes.
+- **Width:** the candidate group's own span, widened to at least `planner.min_executable_zone_pips` (3), as OD-Z3 does.
+- Minor candidates are markings only.
+- The zone is not added to `level_map` or `zones()`. Structural zones are unchanged.
+
+**Entry-zone choice, without automatic subordination.**
+- `choose_zone()` (`assess.py:281`) today picks, among NEAR or PLAUSIBLE zones of at least `min_entry_class`, the
+  strongest class, and the nearer of equals (D-16).
+- With R5 on, projection zones enter that list with their F7 class, on the **same scale**:
+  - a projection Major beats a structural Moderate;
+  - a structural Major beats a projection Moderate;
+  - equal classes go to the nearer (D-16's existing tie-break).
+- So which zone is chosen follows credibility, not the source.
+
+**Reachability:** D-14 applies unchanged: UNLIKELY beyond the last 4-hour swing (or the observed extreme under Bi),
+EXTENDED behind a Major (either source), NEAR, PLAUSIBLE.
+
+**Alternative (owner): R5-p, parallel publication.**
+- The best projection zone is published as **its own recommendation**, with its own ID and lineage, alongside the
+  structural one.
+- Neither displaces the other, and the executor trades whichever zone price visits.
+- This removes competition altogether, but it can produce two same-direction recommendations. OD-17 allows one new
+  opportunity per direction per hour, so R5-p **amends OD-17** to "one per direction per source".
+- Recommended: the single shared ranking above, because it keeps OD-17 and is the closest to D-16.
+
+**Invalidation of a projection-zone plan.**
+- An hourly close 3 pips beyond the zone (D-20 form), and the 4-hour structure break, as for any plan.
+- R2 and R3-4 apply when on.
+
+**Destinations:** by R6 when on; otherwise the zone-based rule.
+
+**Execution:** the zone-entry executor trades it as any STP zone (identity, visits, D-8 keys, exact boundary). Its
+edges are listed by `stp/levels.py`.
+
+**Amends.**
+- D-16 (entry zone among "zones": now includes projection zones of equal scale).
+- ARCH zone-source rule (zones only from the level map), with the §8 wording in 60788ec.
+- OD-17 only under R5-p.
+- F7-c1 (if chosen) amends D-16's "strongest class" reading.
+
+**Golden cases.**
+- 15 Dec 15:33: would a BUY projection zone near 12812 have been published, with what class and sources?
+- The 15–16 Dec silent periods (no Major support below at a fresh low): what would R5 publish?
+- A projection Major against a structural Moderate (projection chosen), and the reverse.
+
+### R6: the most credible destination, not simply the nearest (owner item 10)
+
+**Candidates in the trade's direction beyond the entry zone.**
+- Structural zones (today's), with their class.
+- F7 projection candidates, with their projection class.
+- For corrective plans (labelled corrective reversal or countertrend reversal), the reversal-extent q50 as a T1 source
+  in F7.
+
+**Selection.** This mirrors D-18/D-19: today primary = the first Major, so credibility first and distance only within
+it.
+
+1. **Credibility rank:**
+   - (i) **confluent Major**: a structural Major zone with a projection candidate of Moderate or above within 5 pips,
+     or a projection Major inside a structural Moderate or above;
+   - (ii) Major of either source;
+   - (iii) Moderate of either source.
+2. **Within reach of the move:**
+   - A candidate beyond the reversal-extent **q90** (corrective plans) is ranked below every candidate inside q90 of
+     the same rank. It stays published.
+   - For non-corrective plans there is no extent test. The 1h extension model passed only marginally and 4h failed, so
+     it is **not used**, which would otherwise be a RESEARCH-NEEDED calibration.
+3. **Primary** = the highest-ranked candidate. Ties go to the nearer (D-18's existing tie-break).
+4. **Extended** = the next highest-ranked candidate beyond the primary.
+5. **Intermediate** = unchanged (the first zone beyond the entry), or PI under R1.
+
+**Why this is not "the nearest".**
+- A nearer Moderate projection never displaces a farther confluent Major.
+- A farther projection Major can be chosen ahead of a nearer structural Major only when it is confluent (rank i) and the
+  structural one is not.
+- Distance decides only between equals, as today.
+
+**Effect on generation.**
+- Today "no Major zone beyond: no recommendation" (`assess.py:507-512`).
+- With R6, a projection Major beyond the entry zone counts as a primary. Some plans that are silent today will be
+  issued.
+- D-1 (primary already reached), destination-first (D-20) and executable width apply unchanged to the chosen primary.
+
+**Published.**
+- `destinations.primary/extended` = the R6 choice.
+- `destinations.structural_*` = what D-18/D-19 alone would give, as the counterfactual.
+- The rank and the sources of each.
+
+**Amends.**
+- STRAT D-18/D-19 (destination rule).
+- D-5 (take-profit and half at the R6 primary and extended).
+- The "no Major: no recommendation" rule.
+- R4 as above.
+
+**Golden cases.**
+- A 16 Dec plan whose primary is far beyond the 1h projections.
+- One refused today for no Major beyond.
+- A corrective plan with the q50 inside the structural primary.
+
+## 3. Step 3 verification (functional; no profitability condition)
 
 1. **Switch-off identity.** All six switches off gives byte-identical plans, opportunities, orders and trades against
-   `a81e9ce`, using the Stage 1 state-level parity method. Each switch on alone changes only its own fields.
-2. **Agreement.**
-   - `planner/projection/td.py` against the stage 1 reference on the stage 1 sample (21,239 events).
-   - F2 S1 levels against the recorder's hourly records for 6–16 Dec (exact to 0.1 pip).
-   - F3 M1 against scikit-learn (≤ 1e-9).
-3. **Causality.** Closed candles only. There is a dedicated test for the one-candle look-ahead trap (a state change
-   time is the candle start, known at its end).
-4. **Golden cases** as listed per use.
-5. **Boundary tests (F6).**
-6. **Settings, matrix and docs tests** for the six switches and the `[stp_projection]` section.
-7. **Full suite** in the hook. It needs a CPU slot from the roadmap session; about 1 h on 8 CPUs is expected, against
-   about 3 h before the resize (to be confirmed).
+   `a81e9ce` (the Stage 1 state-level parity method). Each switch on alone changes only its own fields.
+2. **Equivalence.**
+   - Ported `td.py` against the stage 1 reference (21,239 events).
+   - S1 levels against the recorder's hourly records for 6–16 Dec (0.1 pip).
+   - M1 against scikit-learn (≤ 1e-9; owner item 4).
+3. **Causality.** Closed candles only. There is a dedicated test for the one-candle look-ahead trap.
+4. **Mechanics.**
+   - R1 steps 1–4: each once, restart in between, broker size rounding.
+   - R2 controls C1–C3 refusals, and C4.
+   - R3 routes 1–4 each behind its switch.
+   - R5 ranking both ways.
+   - R6 ranks (i)–(iii) and the q90 rule.
+5. **Golden cases** as listed per use.
+6. **Boundary (F6), settings, matrix and documentation tests.**
+7. **Full suite:** a slot reserved by the roadmap session, with no other pytest running.
 
-## 4. What the owner decides at step 0 (consolidated, so the answers drop into §2)
+## 4. What the owner approves now (revision 2)
 
-| # | Decision | Options | Recommendation |
+| # | Item | Proposal | Alternatives |
 |---|---|---|---|
-| 0.1 | P6-D3 amendment | 60788ec §4.1 wording | Approve. Every use here needs it |
-| 0.2 | Uses in the first build | R1–R6 | R5, R6, R3 at least, for the owner's emphasis. R1, R2 and R4 are cheap add-ons on the same foundations |
-| 0.3 | Swing basis (F2) | S1 recorder move / S2 STP swings | S1, with S2 recorded |
-| 0.4 | Reversal-extent model (F3) | M1 / M2 / M3 | M1 |
-| 0.5 | R1 action | a break-even / b part-close [x]% / c both | Owner. Note: b and c change D-5 |
-| 0.6 | R2 maximum widening [y]; timeframes | pips; M15+H1 or H1 | Owner (risk policy) |
-| 0.7 | R3 | Q2-B / Q2-C/D; R3-inv on or off | Follows Q2 |
-| 0.8 | R4 quantile | q50 / q25 | q50 |
-| 0.9 | R5 | a marking / b plus projection zones; b sub-choices 1–3 | b, entry only when no Major/Moderate zone qualifies |
-| 0.10 | R6 form | a / b / c, [z] | Owner. a is the lowest risk; c changes how many plans STP issues |
+| A | R1 mechanics | Thirds: PI / primary / extended. Break-even at PI. Stop to PI less buffer after an hourly close beyond PI | A quarter at PI; a half at PI |
+| B | R2 form | **R2-b** (invalidation moves to TDST), controls C1–C3 | R2-a (broker stop only) |
+| C | R2 money risk | C4-a (fixed £10 per pip, recorded) | C4-b (constant money risk) |
+| D | R3 routes | R3-1 + R3-4 now; R3-2 / R3-3 built, activated only with Q2-C / Q2-D | – |
+| E | F7 confluence | F7-c0 (separate) | F7-c1 (one class step) |
+| F | R5 | One shared ranking (keeps OD-17) | R5-p, parallel publication (amends OD-17) |
+| G | R4 | Folded into R6 | R4-n ("nearer" for the corrective half) |
+| H | NEW NUMBERS | R1 shares; R2 C3 ratio 1; R3 recency 9 candles | – |
+| I | P6-D3 final wording | Drafted by the roadmap session | – |
 
-## 5. Effort (60788ec step 2, unchanged timeline)
-
-- F1–F6: about 1 working day. The `td.py` port is the largest part, and its agreement test exists.
-- R1, R2, R4: about half a day together.
-- R3, R5, R6: about 1–1.5 days. R5-b and R6-c touch recommendation generation and have the most tests.
-- Within 60788ec's 18–21 Dec window if step 0 is decided on 17 Dec.
+**Flagged RESEARCH-NEEDED (not proposed, not commissioned):**
+- numeric weighting between techniques;
+- a probability-of-turn score;
+- an extent test for non-corrective destinations.
 
 ## Sources
 
 - `stp_projection_techniques_earliest_route_20261216.md` (60788ec, §8 d166d41).
-- `stp_projection_techniques_incorporation_plan_20261216.md` (44cd2d4/ccff487): evidence detail.
+- Revision 1 of this note (`4636e0f`); `stp_projection_techniques_incorporation_plan_20261216.md` (44cd2d4/ccff487).
+- `stp_four_design_questions_options_20261216.md` (acf2214): Q2-B/C/D, Q3-B/C/D, EC D-3 C.
 - Code at `a81e9ce`:
-  - `planner/assess.py:401-572` (destinations 535-539, invalidation 542-563);
+  - `planner/assess.py` (choose_zone :281, assess :401, no-Major refusal :507-512, destinations :535-539,
+    invalidation :542-563, reward_to_invalidation :567);
   - `planner/zones.py` (Zone :244, classify :280);
-  - `planner/structure.py swings` :87;
-  - `strategies/stp_structural/strategy.py` (stop_buffer :119, frozen_plan :137, trade_exits :258).
-- Recorder: `termination_model_20261206/observe.py`, `dataset.py` (K = 1.5; F levels = C ± r × |AB|).
-- DeMark reference: `demark_methodology_20261205/td.py`. Stage 1 `668a4c8`.
+  - `strategies/stp_structural/strategy.py` (stop_buffer :119, frozen_plan :137, trade_exits :258);
+  - `trade_manager/manager.py` (single partial :171-173, `_break_even` :709, `_move_stop` :751, `_closer` :346);
+  - `trading/stp_zone_entry.py`;
+  - `config/settings.toml` (`size_gbp_per_pip` 10, `major_min_families` 3, `moderate_min_families` 2).
+- Recorder `termination_model_20261206/` (`dataset.py` K = 1.5; F levels = C ± r × |AB|; models `model_*_R.pkl`,
+  sklearn HistGradientBoosting).
+- DeMark reference `demark_methodology_20261205/td.py`. Stage 1 `668a4c8`.
