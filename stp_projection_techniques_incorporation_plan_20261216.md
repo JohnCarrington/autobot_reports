@@ -207,8 +207,9 @@ The live record is the judge, but it needs more swings.
 computes them every hour.
 
 **Research still needed:**
-- **Prospective:** at least 40 more 1-hour swing ends (about 4 weeks at the present rate), with a shuffled-distance
-  control added to the recorder's scoring.
+- **Prospective:** at least 40 more scored 1-hour swing ends, with a shuffled-distance control added to the
+  recorder's scoring. The recorder has seen 46 swing ends since 4 Dec; 13 had an advance Fibonacci-extension
+  projection, about 1.6 per trading day. That makes about 5 trading weeks, so late January with the holidays.
 - **Stage 5** of the programme (Fibonacci/AB=CD by condition), not built yet.
 
 ### 3.4 AB=CD and the equal-leg measured move
@@ -259,7 +260,7 @@ zigzag.
 | **P3** | **Q2-B classification with DeMark evidence:** "corrective opportunity" also when a perfected 9 completes, in the plan's direction, while the analyser reads an emerging trend against the prior move. Recorded, not authorising | DeMark | recommendation generation | Record only | The owner's Q2 choice; this adds one evidence item to Q2-B | Small: the P1 data plus the analyser state | With P1, if Q2-B is chosen |
 | **P4** | **TDST and the stop question:** from P1 records and the 14–15 Dec cases, does a TDST between entry and the zone break go with stop-outs that later reach the primary? | TDST | invalidation, stops | Research | none | Light | After 2–3 weeks of P1 records; a historical version in stage 2 V/H |
 | **P5** | **Stage 2 V run, and stages 4–6** (combinations, AB=CD/Fibonacci by condition, confluence) | all | evidence | Research (programme, approved methodology) | B6: the owner reviews the draft hypothesis list before V | Programme's own plan; heavy steps out of hours | Continuing (C6 chain running now) |
-| **P6** | **Destination candidate in use:** when P2 shows a projection beats STP's zone-based intermediate on enough live recommendations (at least 40 swing ends, with a control), use it as an additional intermediate destination: break-even or half-close timing (`trade_exits`, `strategy.py:258`). The primary stays zone-based | Fibonacci extension (or equal leg) | destinations, management | **Predictive** | **P6-D3 amendment**, plus approval of the rule | Medium; behind a switch | Not before about mid-January at the present rate |
+| **P6** | **Destination candidate in use:** when P2 shows a projection beats STP's zone-based intermediate on enough live recommendations (at least 40 swing ends, with a control), use it as an additional intermediate destination: break-even or half-close timing (`trade_exits`, `strategy.py:258`). The primary stays zone-based | Fibonacci extension (or equal leg) | destinations, management | **Predictive** | **P6-D3 amendment**, plus approval of the rule | Medium; behind a switch | Not before late January at the present rate (section 6) |
 | **P7** | **Event-based corrective authorisation** (only if Q2-C/Q2-D are taken up and P5 V confirms the 9 + emerging-against cells): the DeMark event as an alternative piece of corrective evidence | DeMark | authorisation | Event-based, arguably within P6-D3 | Q2 decision; P6-D3 wording check | Medium | After V |
 | **P8** | **TDST-aware stop buffer**, only if P4 and V show the effect at STP's timeframes | TDST | invalidation | Structural / risk | Owner approval; amends the D-4 stop rule | Small | After P4 and V |
 
