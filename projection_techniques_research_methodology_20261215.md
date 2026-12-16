@@ -279,3 +279,5 @@ All documents are pushed to autobot_reports (flat files), with protocol commits 
 5. **Prospective observation:** whether survivors may later be added to the existing recorder (a decision for later, not now).
 
 Stage 1 needs no decision and can start on 16 Dec during the day.
+
+**Decision record.** Decisions 1–5 above: **approved by the owner on 15 Dec 2026** (confirmed by the owner about 21:20 UTC 15 Dec). Stage 1 amendments **A1–A3** (`projection_techniques_stage1_validation_20261215.md` §6): **approved explicitly by the owner on the evening of 15 Dec 2026** (recorded 16 Dec on the owner's instruction: "A1–A3 were explicitly approved yesterday evening… Do not reopen these decisions"). Stage 2 proceeds under §11 plus A1–A3; none of these decisions is to be reopened.

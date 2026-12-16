@@ -147,10 +147,10 @@ Stage 1 found three things that stage 2 must handle. Each is proposed as a proto
 - Setup 9 findings get the same check reported, but it is not a pass condition, because setup 9 timing is largely shared across bases.
 - This makes the criterion stricter. It does not select a basis.
 
-A1 to A3 are added to the decisions in methodology §11 for the owner's approval.
+A1 to A3 are added to the decisions in methodology §11 for the owner's approval. **Approved explicitly by the owner on the evening of 15 Dec 2026** (recorded 16 Dec; not to be reopened).
 
 ## 7. Next
 
-- **Stage 2 and later** wait for the owner's decisions (§11 plus A1–A3).
+- **Stage 2 and later** wait for the owner's decisions (§11 plus A1–A3). *16 Dec: all approved (§11 on 15 Dec, A1–A3 on the evening of 15 Dec); stage 2 resumes at the earliest available slot.*
 - **The heavy precompute** (DeMark events on all timeframes, analyser states, planner zones, swings, MACD/BB/failed-breakout flags) is ready to write. It starts when a heavy slot is free under the accelerated plan, under the same guards.
 - **Only development-period outcomes** will be read before the frozen hypothesis list is committed.
