@@ -198,3 +198,40 @@ as corrective evidence. Two further uses are added to step 0. The section 3 excl
 
 **Timeline.** The route's timeline does not change: the design note now covers six uses instead of four, but it is
 drafted in parallel with step 0.
+
+## 9. P6-D3: final replacement wording, for the owner's approval (16 Dec)
+
+The owner approved the amendment in principle on 16 Dec and asked for the exact wording. This text replaces section
+4.1's proposal. It also covers R5 and R6, and R3 as actionable evidence.
+
+> **P6-D3 (amended, owner, [date]).** No predictive exhaustion rule (travel, ADR, count, divergence or projection
+> threshold) is used in the analyser's market states, the Market Context, regime admission or regime management
+> (components C1 and C2). This rests on the 4–6 Dec evidence and is unchanged for those components. The 5-minute
+> exhaustion calls stay unwired to any exit (MG-17).
+>
+> **Exception: the Structural Trade Planner and STP Structural (component C3)** may use these techniques
+> predictively:
+> - DeMark setup and countdown events and their risk levels;
+> - TDST;
+> - the Fibonacci extension;
+> - the AB=CD / equal-leg projection;
+> - the reversal-extent projection.
+>
+> They may be used to:
+> - anticipate turning locations and entry zones, including separate projection zones that can generate STP
+>   recommendations;
+> - provide evidence for actionable STP recommendations;
+> - inform structural invalidation and stop placement;
+> - set or influence STP's destinations and its management of open trades.
+>
+> **Conditions on each use:**
+> - it has its own switch and is off if left out;
+> - behaviour is identical to the existing build when the switch is off;
+> - it is recorded on every recommendation and trade it affects;
+> - it is judged on live DEMO;
+> - no component other than C3 consumes these projections, and the architecture tests enforce this.
+>
+> Historical replay profitability is diagnostic and is not a condition of use.
+
+**Status.** Until the owner approves this wording, P6-D3 stays in force as written (register line 147). Every switch is
+off, and nothing is built.
