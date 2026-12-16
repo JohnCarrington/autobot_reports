@@ -382,6 +382,7 @@ It holds the five answers as they stood at that moment, read from what is alread
 
 | Date | Change | By |
 |---|---|---|
+| 16 Dec 2026 | **Stage 1 deployable committed `a81e9ce`** (branch `stage1-deploy-20261216`, local): full suite in the hook 4,015 passed, 6 skipped, 0 failed (18:05:51 UTC). Consolidated recommendation `deployment_recommendation_stage1_20261216.md`; trade parity (all off vs production, O-1 on vs off) pending tonight. P-1 retained `c2e051d`. STP projection earliest route `stp_projection_techniques_earliest_route_20261216.md` (awaits owner step 0). Not deployed; entries paused | Claude |
 | 15 Dec 2026 | Projection stage 1 done (`668a4c8`); amendments A1–A3 added to decision 6; lane B3 updated | Claude |
 | 15 Dec 2026 | **Research priority (owner, about 17:13 UTC):** pause switch on 17:14:06 (new entries suspended, open trades managed); AN-5, IDEA-1, the integrated suite, the STP replays, the LSR/range run, O-1 and the projection programme brought forward; section 8.2 schedule; stage 0 and results log updated | Claude (owner's instruction) |
 | 15 Dec 2026 | **Owner decisions:** O-2 approved (component ownership and one definition per timescale, in force); O-1 approved as recording only (specification section 10.1; not built; matrix ND-14). Production unchanged | Claude (owner's decision) |
