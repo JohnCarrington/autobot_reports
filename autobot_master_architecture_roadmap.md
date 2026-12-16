@@ -322,7 +322,7 @@ Decisions already pending elsewhere are listed so that they are seen together. T
 
 | # | Decision | Where it is set out | Recommended |
 |---|---|---|---|
-| 1 | Combined P-2 + PEC deployment (W-1) | `exhaustion_post_exhaustion_consolidation_design_20261215.md` §7; DX-17 | **Option (a) approved (owner, 16 Dec):** P-1 separated onto its own branch, retained OFF (not a withdrawal); P-2 + PEC proceed in the stage 1 deployable commit with the one-way proof |
+| 1 | Combined P-2 + PEC deployment (W-1) | `exhaustion_post_exhaustion_consolidation_design_20261215.md` §7; DX-17 | **Option (a) approved (owner, 16 Dec):** P-1 separated onto its own branch, retained OFF (not a withdrawal), committed `c2e051d` with the owner-approved one-time hook exception (16 Dec); P-2 + PEC proceed in the stage 1 deployable commit with the one-way proof |
 | 2 | Bi deployment and activation (W-2) | `stp_observed_extreme_implementation_20261215.md` §6 | **Bi retained (owner, 16 Dec):** "Historical replay performance is not grounds for abandoning an approved feature that addresses a genuine functional deficiency." Deployment and activation still need the owner's approval, after the targeted investigation of three STP findings (16 Dec) and the all-switches-on integrated test |
 | 3 | PR-2 deployment (W-3) | `profit_retention_investigation_20261215.md` §8 | Decide after the suite |
 | 4 | Release W-1..W-3 as one tested deployment, each switch decided separately | this file, stage 1 | Yes: one restart, one suite, one reconciliation |
