@@ -28,12 +28,12 @@ approvals.
 
 | Feature | Functional evidence | Ready? |
 |---|---|---|
-| **All, with every switch off** | State-level parity over 2 Nov – 15 Dec (9,240 candles): identical to `5b5019e` (1,200 state changes). The full suite passes. The trade-level replay with everything off is running now (section 4) | **Yes** for the state level; trade level pending tonight |
+| **All, with every switch off** | State-level parity over 2 Nov – 15 Dec (9,240 candles): identical to `5b5019e` (1,200 state changes). The full suite passes. Trade-level parity on three weeks: identical (section 4) | **Yes** |
 | **P-2 + PEC** | Acceptance passed on the reference days (15 Dec report). Technical and real-candle tests pass, including a 19/19 subset. With the switches on, state parity is identical to the research tree that was accepted. P-1 has been removed, and no test or code path needs it | **Yes** |
 | **One-way, min 3 + B** | 14 dedicated tests. The setting is validated (1–50) and documented. With min 1 and B off it is identical to the ND-01 build. The full all-on state parity is identical to the research tree (1,255 changes) | **Yes** |
 | **PR-2** | Dedicated tests. In the all-on replay its only effect is on EMA pullback exits: 4 trades exit by their own rules instead of the ladder. The trade manager never names STP | **Yes** |
 | **Bi** | Dedicated tests. In the replay it issues recommendations at fresh extremes, which was the deficiency. **Three findings (16 Dec) are all intended behaviour.** One design gap is known: the OD-31 reclaim uses the current zone edge (Q4). Four design questions are open (Q1–Q4, `acf2214`). None is a defect, and none blocks deployment | **Yes** (design questions open) |
-| **O-1** | Recording only. The owner-approved boundary test enforces that admission, execution, safety and trade management never consume the recording. In the all-on replay the field is present (1,559 occurrences in the 6–11 Dec records). Trade parity with O-1 on and off is pending (section 4) | **Yes**, subject to the pending parity result |
+| **O-1** | Recording only. The owner-approved boundary test enforces that admission, execution, safety and trade management never consume the recording. In the all-on replay the field is present (1,559 occurrences in the 6–11 Dec records). Trade parity with O-1 on and off: identical on three weeks (section 4) | **Yes** |
 
 ## 3. Historical replay performance (diagnostic only, not the basis)
 
@@ -61,20 +61,31 @@ variants, because Bi was not in W-4.
   execution or management faults.
 - No trade-keeper errors occurred in any run.
 
-## 4. Conditions still open before deployment
+## 4. Trade-level parity (completed 16 Dec, 19:56 UTC)
 
-1. **Trade parity, all new switches off, against production.** This is the `ALLOFF` replay: it must give the same
-   trades as the W-4 production runs. Expected tonight.
-2. **Trade parity, O-1 on vs off.** This is `ALLON_NOO1` against `ALLON`: it must give identical trades. Expected
-   tonight.
-3. **Owner decisions:**
-   - approve deployment of `a81e9ce`;
-   - approve which switches to enable;
-   - separately, approve resuming DEMO entries.
+Both conditions passed. The runs used the deployable code `a81e9ce` over the three reference weeks. Script:
+`~/research/allon_integration_20261216/compare_parity.py`; output in `parity_results.txt`.
+
+| Week | O-1 on vs off (all other new switches on) | All new switches off vs production (`5b5019e`, W-4 PROD) |
+|---|---|---|
+| 15–20 Nov | **Identical**: 88 trades, 76 STP recommendations, 1,222 zone-entry events | **Identical**: 67 of 67 trades |
+| 6–11 Dec | **Identical**: 82 trades, 76 recommendations, 997 events | **Identical**: 70 of 70 trades |
+| 13–15 Dec (to 13:00) | **Identical**: 22 trades, 20 recommendations, 253 events | **Identical**: 14 of 14 trades opened before 13:00 |
+
+How the comparison was made:
+- The O-1 comparison ignores only two things: the O-1 field itself, and the random suffix the sandboxed broker adds to
+  simulated deal references.
+- The O-1 field is present only with O-1 on: 1,370, 1,559 and 405 occurrences, against 0 with it off.
+- No run had a trade-keeper error.
+
+**Owner decisions still needed:**
+- approve deployment of `a81e9ce`;
+- approve which switches to enable;
+- separately, approve resuming DEMO entries.
 
 ## 5. Recommendation
 
-- **Deploy `a81e9ce`, and enable all five features together**, once conditions 1 and 2 pass.
+- **Deploy `a81e9ce`, and enable all five features together.** Both parity conditions have passed (section 4).
 - **Why together:** this is the combination that was integration-tested, both in the suite and in the all-on replay.
   O-1 records the context each feature acts in, so DEMO can attribute outcomes without enabling the features one at a
   time.
