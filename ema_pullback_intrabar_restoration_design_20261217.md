@@ -54,7 +54,7 @@ The rule "the touch candle's close beyond the 21 EMA cancels" is kept when the i
 ## 3. Finished candles, restarts and stream gaps (live)
 
 - When a 5-minute candle finishes, the strategy only updates its lines (8 and 21 EMA, the last 5 completed candles). It does **not** arm or enter from the candle, so nothing is sent late. The EMA pullback is taken out of the once-a-second copy check, so nothing is sent twice.
-- **Stream gap** (no tick for more than `trading.tick_gap_seconds` while the market is open; the existing tick-log rule): touches and entries in the gap are not seen and are recorded as "not seen: no live prices".
+- **Stream gap** (no tick for more than `tick_strategies.max_gap_seconds` while the market is open, the existing tick-log rule): touches and entries in the gap are not seen and are recorded as "not seen: no live prices".
   - A waiting setup survives a gap unless the 21 EMA was crossed in it. A crossing is detected from the finished candle's low or high, and the setup is then cancelled.
 - **Start-up:** waiting setups are rebuilt from the broker tick log on disk (data/ticks, kept since 14 Dec), fed through the same code. Where the log does not cover the 20 minutes before start-up, nothing is armed until a fresh touch.
 
@@ -92,7 +92,7 @@ All 303 recorded EMA pullback ideas, 9 Nov – 16 Dec, measured on whether the b
 | Decided by | Ideas | 12 with first | 12 against first | With / (with + against) |
 |---|---|---|---|---|
 | Allowed | 104 | 48 | 46 | **51%** |
-| Blocked by the analyser's state (consolidation 109, emerging 62, ranging 6, opposite trend 15) | 195 | 52 | 86 | **38%** |
+| Blocked by the analyser's state (consolidation 109, emerging trend 62, ranging 6, other state reasons 18) | 195 | 52 | 86 | **38%** |
 
 On this evidence, the analyser's state removes worse-directed ideas rather than good ones. Your approved direction controls stay as they are.
 
