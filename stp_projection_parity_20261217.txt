@@ -1,0 +1,3 @@
+2026-11-15 candles 1440, trades 88/88, issued 76/76, zone events 1222/1222, keeper errors 0/0: IDENTICAL
+2026-12-06 candles 1434, trades 82/82, issued 76/76, zone events 997/997, keeper errors 0/0: IDENTICAL
+2026-12-13 candles 464, trades 22/22, issued 20/20, zone events 253/253, keeper errors 0/0: IDENTICAL
