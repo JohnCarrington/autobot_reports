@@ -2,6 +2,8 @@
 
 V period: 1 Jul – 31 Dec 2025. **The holdout (H) was not touched.** The list and code were frozen as `stage2/frozen_20261216` (`588dca2`). Stage 4–6 outcomes were independently verified before V (VERIFIED).
 
+> **Correction (17 Dec 2026, independent verification `projection_v_eval_verification_20261217.md`: DEFECTS FOUND).** The scoring code reproduces its numbers exactly, but 1,000 bootstrap resamples are too few for borderline lines: with 200,000, **S2-33 fails**, so **6 of 70 pass** (S2-23, 25, 28, 29, 31, 32). S2-24's opposite-sign significance is borderline. S4-8 would meet the §7 interval but fails A3. A second defect, missing C1 analyser state for 28–31 Dec 2025, affects only lines that do not pass. S2-23 passes in only 25% of random control draws. **The holdout has NOT been run:** the owner's approval is conditional on the verification passing.
+
 **Result:** 7 of 70 lines pass the methodology §7 rule (same sign as in D, and the V day-block bootstrap 95% CI excludes 0). All 7 are TDST lines (stage 2/3, M5/M15). No stage 4 or stage 5 line passes.
 
 **Caveats:**
