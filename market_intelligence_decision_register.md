@@ -343,3 +343,4 @@ Investigation: `exhaustion_continuation_reversal_investigation_20261215.md` (`f7
 | DX-04 | TEIC, CF, H100 unchanged | Unchanged | Off |
 | S-A..S-E | M5 simplification deferred for separate review | Unchanged | – |
 | P2 (MI-15) | `ANALYSER_CONSOLIDATION_ENDS_ON_BREAKOUT` confirmed OFF | Unchanged | Off |
+| Trade authorisation investigation 18 Dec (trade_authorisation_investigation_20261218.md) | (A) narrow TREND_STRATEGIES_INDEPENDENT so A-1/A-3 refuse continuation again; (B) A-3: rejection with an ARRIVED journey treated as continuation; (C) regime band kept across REVERSAL RISK to RANGING, or ENTRY_NEAR_EMA8 for level reversal only, or neither; (D) spread rule in hourly swings (pre-existing defect); (E) no change for news table, STP both-ways, ST-2, H-3 | Awaiting owner decision; nothing built |
