@@ -20,7 +20,7 @@ ARB (ST-08, off since R): dc261d7 16 Nov, Asian range 00-07 UK, close beyond 07-
 Shared: TSI on -> Phase 4/5/6 not applied; Stage B off (PD-03); rule 12 all; admission correction A (18 Dec) approved, not built.
 Doc inconsistency: DESIGN.md §3.5/§4/§6 breakout stop 6, EMA pullback held overnight (contradicts settings).
 
-## Rejection strategies: original intent, layers, drift (read-only audit, 18 Dec 2026, efc7754). Not yet spot-checked.
+## Rejection strategies: original intent, layers, drift (read-only audit, 18 Dec 2026, efc7754). Key claims re-checked in the code (see header).
 
 Range trade (ST-04, on): 015ce1a 7 Nov design 3.4: 5m BB pierce, next candle rejection, trigger in the following candle; half at the other band; ranging only.
  Now: + RT-2 edge entry, Phase 4 A-2/RT-1/RT-3, Phase 5/6, full close at opposite band, level-rejection close, stop 12.
