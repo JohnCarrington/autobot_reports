@@ -1,0 +1,170 @@
+{
+  "source_manifest_sha256": "78c6a75a5141fb07117fa829cac08a80e7c9761f82175097c703ca547a834123",
+  "quotes_read": 1338982,
+  "outside_market": 8657,
+  "archived_quote_observations": 332584,
+  "completed": {
+    "1w": 3,
+    "1d": 23,
+    "4h": 114,
+    "1h": 437,
+    "5m": 5221
+  },
+  "established_state_events": {
+    "1w": 0,
+    "1d": 0,
+    "4h": 1,
+    "1h": 4,
+    "5m": 30
+  },
+  "known_bars": {
+    "1w": 0,
+    "1d": 0,
+    "4h": 25,
+    "1h": 301,
+    "5m": 5098
+  },
+  "warning_count": {
+    "1w": 0,
+    "1d": 0,
+    "4h": 1,
+    "1h": 8,
+    "5m": 152
+  },
+  "quote_discontinuities": 19,
+  "event_counts": {
+    "('5m', 'confirmed_state')": 30,
+    "('1h', 'confirmed_state')": 4,
+    "('5m', 'extension')": 1297,
+    "('1h', 'protection_breach_observed')": 46,
+    "('1h', 'protection_reclaim_observed')": 45,
+    "('1h', 'extension')": 524,
+    "('4h', 'confirmed_state')": 1,
+    "('4h', 'extension')": 94,
+    "('5m', 'protection_breach_observed')": 19,
+    "('5m', 'protection_reclaim_observed')": 17
+  },
+  "opposing_samples": {
+    "('1h', '5m')": 455,
+    "('4h', '5m')": 954,
+    "('4h', '1h')": 648
+  },
+  "known_samples": {
+    "('1w', 'known')": 0,
+    "('1d', 'known')": 0,
+    "('4h', 'known')": 1164,
+    "('1h', 'known')": 1356,
+    "('5m', 'known')": 1356,
+    "('1h', '5m')": 1356,
+    "('4h', '1h')": 1164,
+    "('4h', '5m')": 1164
+  },
+  "examples": [
+    {
+      "time": "2026-01-07T11:00:00.038000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:05:00.204000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:10:00.455000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:15:00.138000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "trend_extension"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:20:02.167000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:25:00.655000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:30:00.095000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    },
+    {
+      "time": "2026-01-07T11:35:00.188000+00:00",
+      "parent": "4h",
+      "parent_direction": "up",
+      "h1": "down",
+      "h1_phase": [
+        "unresolved"
+      ]
+    }
+  ],
+  "timeframe_sequence": {
+    "1w": {
+      "W1": "unknown",
+      "W2": "unknown",
+      "W3": "unknown"
+    },
+    "1d": {
+      "W1": "up",
+      "W2": "unknown",
+      "W3": "unknown"
+    },
+    "4h": {
+      "W1": "down",
+      "W2": "mixed",
+      "W3": "unknown"
+    },
+    "1h": {
+      "W1": "mixed",
+      "W2": "down",
+      "W3": "up"
+    },
+    "5m": {
+      "W1": "mixed",
+      "W2": "mixed",
+      "W3": "mixed"
+    }
+  },
+  "established_directions": {
+    "1w": "UNKNOWN",
+    "1d": "UNKNOWN",
+    "4h": "UP",
+    "1h": "DOWN",
+    "5m": "DOWN"
+  }
+}
