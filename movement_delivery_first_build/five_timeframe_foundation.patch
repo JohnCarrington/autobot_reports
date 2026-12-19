@@ -1,0 +1,58 @@
+--- a/movement.py
++++ b/movement.py
+@@ -1,6 +1,6 @@
+ """Offline movement-observation foundation. No execution, storage or service hooks.
+ 
+-Inputs to the 4H/1H layers are externally established, point-in-time structural
++Inputs to the W1/D1/4H/1H layers are externally established, point-in-time structural
+ facts from existing AutoBot providers, not direction guessed from ticks.
+ The optional M5 comparator uses the historical strict three-bar swing rule.
+ """
+@@ -10,7 +10,8 @@
+ from typing import Literal
+ 
+ D = Decimal
+-TF = ("4h", "1h", "5m")
++TF = ("4h", "1h", "5m")  # v1 default: preserve existing callers
++ALL_TF = ("1w", "1d", *TF)
+ Direction = Literal["up", "down", "mixed", "unknown", "range"]
+ 
+ 
+@@ -59,7 +60,7 @@
+ 
+     def __post_init__(self):
+         dt(self.asof)
+-        if self.timeframe not in TF or self.direction not in ("up","down","mixed","unknown","range") or not self.source:
++        if self.timeframe not in ALL_TF or self.direction not in ("up","down","mixed","unknown","range") or not self.source:
+             raise ValueError("invalid structure")
+         for r in (self.origin, self.protected, self.upper, self.lower, self.swing_high, self.swing_low):
+             if r is not None and r.known > self.asof:
+@@ -261,13 +262,16 @@
+ 
+ 
+ class MovementContext:
+-    """Deterministic common clock, same price events delivered to all three layers."""
+-    def __init__(self, points_per_pip, chart_side="sell"):
++    """Deterministic common clock, same price events delivered to all enabled layers."""
++    def __init__(self, points_per_pip, chart_side="sell", *, timeframes=TF):
++        timeframes = tuple(timeframes)
++        if not timeframes or any(tf not in ALL_TF for tf in timeframes) or len(set(timeframes)) != len(timeframes):
++            raise ValueError("invalid or duplicate movement timeframes")
+         self.ppp = px(points_per_pip)
+         if chart_side not in ("buy", "sell"):
+             raise ValueError("chart side must match AutoBot buy or sell reference")
+         self.chart_side = chart_side
+-        self.frames = {tf: Frame(tf) for tf in TF}
++        self.frames = {tf: Frame(tf) for tf in timeframes}
+         self.clock = None
+ 
+     def _advance(self, at):
+@@ -277,6 +281,8 @@
+         self.clock = at
+ 
+     def structure(self, fact):
++        if fact.timeframe not in self.frames:
++            raise ValueError("structure supplied for a disabled timeframe")
+         self._advance(fact.asof)
+         return self.frames[fact.timeframe].update(fact)
+ 
