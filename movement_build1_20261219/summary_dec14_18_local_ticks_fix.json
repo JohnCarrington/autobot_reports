@@ -1,0 +1,3389 @@
+{
+ "window": [
+  "2026-12-14T00:00:00+00:00",
+  "2026-12-19T00:00:00+00:00"
+ ],
+ "ticks": true,
+ "local_w1": true,
+ "tick_bars": 1301,
+ "m5_bars": 1404,
+ "legs": {
+  "1h": 15,
+  "4h": 3,
+  "5m": 251
+ },
+ "raw_crossings": 1638,
+ "structural": {
+  "5m": {
+   "legs": 251,
+   "recognised": 21,
+   "carried": 123,
+   "missed": 107,
+   "missed_pips_median": 10.8,
+   "delay_min_median": 15,
+   "delay_pips_median": 5.3,
+   "remaining_pct_median": 52.2,
+   "recognised_and_held": 21,
+   "share_with": 50.0,
+   "share_opposite": 50.0,
+   "share_none": 0.0
+  },
+  "1h": {
+   "legs": 15,
+   "recognised": 1,
+   "carried": 4,
+   "missed": 10,
+   "missed_pips_median": 50.4,
+   "delay_min_median": 450,
+   "delay_pips_median": 41.9,
+   "remaining_pct_median": 27.6,
+   "recognised_and_held": 1,
+   "share_with": 9.9,
+   "share_opposite": 32.0,
+   "share_none": 58.1
+  },
+  "4h": {
+   "legs": 3,
+   "recognised": 0,
+   "carried": 1,
+   "missed": 2,
+   "missed_pips_median": 78.7,
+   "delay_min_median": null,
+   "delay_pips_median": null,
+   "remaining_pct_median": null,
+   "recognised_and_held": 0,
+   "share_with": 62.9,
+   "share_opposite": 37.1,
+   "share_none": 0.0
+  }
+ },
+ "changes": {
+  "5m": {
+   "with": 21,
+   "early": 15,
+   "false": 0,
+   "to_none": 0,
+   "total": 37
+  },
+  "1h": {
+   "with": 1,
+   "early": 1,
+   "false": 0,
+   "to_none": 1,
+   "total": 4
+  },
+  "4h": {
+   "with": 0,
+   "early": 0,
+   "false": 0,
+   "to_none": 0,
+   "total": 0
+  }
+ },
+ "episodes": {
+  "5m": {
+   "failed": {
+    "n": 57,
+    "already_turned": 53,
+    "continued": 4,
+    "share_already_turned": 93.0,
+    "lag_min_median": 10,
+    "lag_pips_median": 9.1
+   },
+   "held": {
+    "n": 71,
+    "already_turned": 70,
+    "continued": 1,
+    "share_already_turned": 98.6,
+    "lag_min_median": 20.0,
+    "lag_pips_median": 9.2
+   },
+   "superseded": {
+    "n": 17,
+    "already_turned": 7,
+    "continued": 10,
+    "share_already_turned": 41.2,
+    "lag_min_median": 10,
+    "lag_pips_median": 6.8
+   },
+   "open": {
+    "n": 0,
+    "already_turned": 0,
+    "continued": 0,
+    "share_already_turned": null,
+    "lag_min_median": null,
+    "lag_pips_median": null
+   },
+   "turns_without_held": 194,
+   "turns": 251
+  },
+  "1h": {
+   "failed": {
+    "n": 14,
+    "already_turned": 13,
+    "continued": 1,
+    "share_already_turned": 92.9,
+    "lag_min_median": 115,
+    "lag_pips_median": 23.8
+   },
+   "held": {
+    "n": 14,
+    "already_turned": 13,
+    "continued": 1,
+    "share_already_turned": 92.9,
+    "lag_min_median": 190,
+    "lag_pips_median": 29.9
+   },
+   "superseded": {
+    "n": 1,
+    "already_turned": 1,
+    "continued": 0,
+    "share_already_turned": 100.0,
+    "lag_min_median": 50,
+    "lag_pips_median": 49.4
+   },
+   "open": {
+    "n": 0,
+    "already_turned": 0,
+    "continued": 0,
+    "share_already_turned": null,
+    "lag_min_median": null,
+    "lag_pips_median": null
+   },
+   "turns_without_held": 9,
+   "turns": 15
+  },
+  "4h": {
+   "failed": {
+    "n": 17,
+    "already_turned": 13,
+    "continued": 4,
+    "share_already_turned": 76.5,
+    "lag_min_median": 680,
+    "lag_pips_median": 82.7
+   },
+   "held": {
+    "n": 14,
+    "already_turned": 10,
+    "continued": 4,
+    "share_already_turned": 71.4,
+    "lag_min_median": 615.0,
+    "lag_pips_median": 82.7
+   },
+   "superseded": {
+    "n": 0,
+    "already_turned": 0,
+    "continued": 0,
+    "share_already_turned": null,
+    "lag_min_median": null,
+    "lag_pips_median": null
+   },
+   "open": {
+    "n": 0,
+    "already_turned": 0,
+    "continued": 0,
+    "share_already_turned": null,
+    "lag_min_median": null,
+    "lag_pips_median": null
+   },
+   "turns_without_held": 1,
+   "turns": 3
+  }
+ },
+ "turns": {
+  "5m": [
+   {
+    "t0": "2026-12-14T00:15:00+00:00",
+    "dir": "up",
+    "size_pips": 8.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T00:35:00+00:00",
+    "dir": "down",
+    "size_pips": 9.8,
+    "first_episode": {
+     "t": "2026-12-14T00:50:00+00:00",
+     "min": 15,
+     "pips": 9.1
+    },
+    "first_held": {
+     "t": "2026-12-14T00:50:00+00:00",
+     "min": 15,
+     "pips": 9.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T00:50:00+00:00",
+    "dir": "up",
+    "size_pips": 7.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T01:10:00+00:00",
+    "dir": "down",
+    "size_pips": 14.8,
+    "first_episode": {
+     "t": "2026-12-14T01:15:00+00:00",
+     "min": 5,
+     "pips": 4.5
+    },
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-14T01:25:00+00:00",
+     "min": 15,
+     "pips": 3.7
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-14T02:10:00+00:00",
+    "dir": "up",
+    "size_pips": 14.0,
+    "first_episode": {
+     "t": "2026-12-14T02:15:00+00:00",
+     "min": 5,
+     "pips": 4.8
+    },
+    "first_held": {
+     "t": "2026-12-14T02:15:00+00:00",
+     "min": 5,
+     "pips": 4.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T02:40:00+00:00",
+    "dir": "down",
+    "size_pips": 11.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T03:05:00+00:00",
+    "dir": "up",
+    "size_pips": 15.4,
+    "first_episode": {
+     "t": "2026-12-14T03:35:00+00:00",
+     "min": 30,
+     "pips": 2.4
+    },
+    "first_held": {
+     "t": "2026-12-14T03:50:00+00:00",
+     "min": 45,
+     "pips": 6.4
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T04:40:00+00:00",
+    "dir": "down",
+    "size_pips": 4.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T04:55:00+00:00",
+    "dir": "up",
+    "size_pips": 4.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T05:10:00+00:00",
+    "dir": "down",
+    "size_pips": 3.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T05:25:00+00:00",
+    "dir": "up",
+    "size_pips": 4.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T05:30:00+00:00",
+    "dir": "down",
+    "size_pips": 17.1,
+    "first_episode": {
+     "t": "2026-12-14T05:50:00+00:00",
+     "min": 20,
+     "pips": 4.5
+    },
+    "first_held": {
+     "t": "2026-12-14T05:55:00+00:00",
+     "min": 25,
+     "pips": 8.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T06:25:00+00:00",
+    "dir": "up",
+    "size_pips": 12.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T07:05:00+00:00",
+    "dir": "down",
+    "size_pips": 30.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-14T07:20:00+00:00",
+     "min": 15,
+     "pips": 5.3
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-14T08:00:00+00:00",
+    "dir": "up",
+    "size_pips": 16.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T08:15:00+00:00",
+    "dir": "down",
+    "size_pips": 27.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T09:25:00+00:00",
+    "dir": "up",
+    "size_pips": 13.4,
+    "first_episode": {
+     "t": "2026-12-14T09:57:01.939000+00:00",
+     "min": 30,
+     "pips": 11.3
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T10:00:00+00:00",
+    "dir": "down",
+    "size_pips": 9.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T10:20:00+00:00",
+    "dir": "up",
+    "size_pips": 7.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T10:25:00+00:00",
+    "dir": "down",
+    "size_pips": 9.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T10:35:00+00:00",
+    "dir": "up",
+    "size_pips": 13.8,
+    "first_episode": {
+     "t": "2026-12-14T10:37:49.349000+00:00",
+     "min": 0,
+     "pips": 2.0
+    },
+    "first_held": {
+     "t": "2026-12-14T10:45:00+00:00",
+     "min": 10,
+     "pips": 13.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T10:50:00+00:00",
+    "dir": "down",
+    "size_pips": 17.0,
+    "first_episode": {
+     "t": "2026-12-14T11:22:06.673000+00:00",
+     "min": 30,
+     "pips": 10.4
+    },
+    "first_held": {
+     "t": "2026-12-14T11:25:00+00:00",
+     "min": 35,
+     "pips": 15.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T11:25:00+00:00",
+    "dir": "up",
+    "size_pips": 8.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T11:35:00+00:00",
+    "dir": "down",
+    "size_pips": 17.4,
+    "first_episode": {
+     "t": "2026-12-14T11:43:42.335000+00:00",
+     "min": 5,
+     "pips": 3.9
+    },
+    "first_held": {
+     "t": "2026-12-14T11:45:00+00:00",
+     "min": 10,
+     "pips": 9.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T12:20:00+00:00",
+    "dir": "up",
+    "size_pips": 13.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T12:30:00+00:00",
+    "dir": "down",
+    "size_pips": 11.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-14T12:45:00+00:00",
+     "min": 15,
+     "pips": 8.6
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-14T12:50:00+00:00",
+    "dir": "up",
+    "size_pips": 9.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T12:55:00+00:00",
+    "dir": "down",
+    "size_pips": 6.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T13:10:00+00:00",
+    "dir": "up",
+    "size_pips": 8.5,
+    "first_episode": {
+     "t": "2026-12-14T13:20:10.076000+00:00",
+     "min": 10,
+     "pips": 5.6
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T13:25:00+00:00",
+    "dir": "down",
+    "size_pips": 8.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T13:45:00+00:00",
+    "dir": "up",
+    "size_pips": 19.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T14:20:00+00:00",
+    "dir": "down",
+    "size_pips": 30.4,
+    "first_episode": {
+     "t": "2026-12-14T14:36:57.391000+00:00",
+     "min": 15,
+     "pips": 12.5
+    },
+    "first_held": {
+     "t": "2026-12-14T14:40:00+00:00",
+     "min": 20,
+     "pips": 23.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T15:00:00+00:00",
+    "dir": "up",
+    "size_pips": 9.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T15:10:00+00:00",
+    "dir": "down",
+    "size_pips": 15.3,
+    "first_episode": {
+     "t": "2026-12-14T15:17:16.803000+00:00",
+     "min": 5,
+     "pips": 5.6
+    },
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-14T15:25:00+00:00",
+     "min": 15,
+     "pips": 9.4
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-14T15:30:00+00:00",
+    "dir": "up",
+    "size_pips": 10.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T15:45:00+00:00",
+    "dir": "down",
+    "size_pips": 11.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T15:55:00+00:00",
+    "dir": "up",
+    "size_pips": 18.3,
+    "first_episode": {
+     "t": "2026-12-14T16:10:00.389000+00:00",
+     "min": 15,
+     "pips": 11.4
+    },
+    "first_held": {
+     "t": "2026-12-14T16:15:00+00:00",
+     "min": 20,
+     "pips": 16.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T16:20:00+00:00",
+    "dir": "down",
+    "size_pips": 30.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T17:30:00+00:00",
+    "dir": "up",
+    "size_pips": 10.1,
+    "first_episode": {
+     "t": "2026-12-14T17:40:04.132000+00:00",
+     "min": 10,
+     "pips": 8.2
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T17:45:00+00:00",
+    "dir": "down",
+    "size_pips": 12.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T18:05:00+00:00",
+    "dir": "up",
+    "size_pips": 12.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T19:05:00+00:00",
+    "dir": "down",
+    "size_pips": 10.1,
+    "first_episode": {
+     "t": "2026-12-14T19:27:18.768000+00:00",
+     "min": 20,
+     "pips": 3.3
+    },
+    "first_held": {
+     "t": "2026-12-14T19:30:00+00:00",
+     "min": 25,
+     "pips": 4.4
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T19:50:00+00:00",
+    "dir": "up",
+    "size_pips": 8.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T20:25:00+00:00",
+    "dir": "down",
+    "size_pips": 8.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T21:15:00+00:00",
+    "dir": "up",
+    "size_pips": 5.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T21:35:00+00:00",
+    "dir": "down",
+    "size_pips": 6.3,
+    "first_episode": {
+     "t": "2026-12-14T21:59:30.274000+00:00",
+     "min": 20,
+     "pips": 0.3
+    },
+    "first_held": {
+     "t": "2026-12-14T22:00:00+00:00",
+     "min": 25,
+     "pips": 6.3
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T22:00:00+00:00",
+    "dir": "up",
+    "size_pips": 10.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T22:10:00+00:00",
+    "dir": "down",
+    "size_pips": 8.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T22:25:00+00:00",
+    "dir": "up",
+    "size_pips": 5.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T23:10:00+00:00",
+    "dir": "down",
+    "size_pips": 3.1,
+    "first_episode": {
+     "t": "2026-12-14T23:20:55.821000+00:00",
+     "min": 10,
+     "pips": 0.7
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T23:25:00+00:00",
+    "dir": "up",
+    "size_pips": 2.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T23:45:00+00:00",
+    "dir": "down",
+    "size_pips": 2.9,
+    "first_episode": {
+     "t": "2026-12-14T23:45:49.608000+00:00",
+     "min": 0,
+     "pips": 0.7
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-14T23:50:00+00:00",
+    "dir": "up",
+    "size_pips": 3.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T00:00:00+00:00",
+    "dir": "down",
+    "size_pips": 9.9,
+    "first_episode": {
+     "t": "2026-12-15T00:05:46.717000+00:00",
+     "min": 5,
+     "pips": 2.3
+    },
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-15T00:15:00+00:00",
+     "min": 15,
+     "pips": 5.7
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-15T00:50:00+00:00",
+    "dir": "up",
+    "size_pips": 5.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T01:00:00+00:00",
+    "dir": "down",
+    "size_pips": 7.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T01:15:00+00:00",
+    "dir": "up",
+    "size_pips": 11.2,
+    "first_episode": {
+     "t": "2026-12-15T01:30:28.003000+00:00",
+     "min": 15,
+     "pips": 6.3
+    },
+    "first_held": {
+     "t": "2026-12-15T01:35:00+00:00",
+     "min": 20,
+     "pips": 10.4
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T01:35:00+00:00",
+    "dir": "down",
+    "size_pips": 8.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T02:10:00+00:00",
+    "dir": "up",
+    "size_pips": 5.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-15T02:25:00+00:00",
+     "min": 15,
+     "pips": 2.7
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-15T02:30:00+00:00",
+    "dir": "down",
+    "size_pips": 8.4,
+    "first_episode": {
+     "t": "2026-12-15T02:52:11.552000+00:00",
+     "min": 20,
+     "pips": 4.0
+    },
+    "first_held": {
+     "t": "2026-12-15T02:55:00+00:00",
+     "min": 25,
+     "pips": 6.3
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T03:00:00+00:00",
+    "dir": "up",
+    "size_pips": 9.5,
+    "first_episode": {
+     "t": "2026-12-15T03:15:02.701000+00:00",
+     "min": 15,
+     "pips": 7.4
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T03:35:00+00:00",
+    "dir": "down",
+    "size_pips": 8.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T03:45:00+00:00",
+    "dir": "up",
+    "size_pips": 6.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-15T04:00:00+00:00",
+     "min": 15,
+     "pips": 5.0
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-15T04:50:00+00:00",
+    "dir": "down",
+    "size_pips": 4.1,
+    "first_episode": {
+     "t": "2026-12-15T04:53:39.713000+00:00",
+     "min": 0,
+     "pips": 0.9
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T04:55:00+00:00",
+    "dir": "up",
+    "size_pips": 6.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T05:20:00+00:00",
+    "dir": "down",
+    "size_pips": 6.8,
+    "first_episode": {
+     "t": "2026-12-15T05:30:48.973000+00:00",
+     "min": 10,
+     "pips": 4.9
+    },
+    "first_held": {
+     "t": "2026-12-15T05:35:00+00:00",
+     "min": 15,
+     "pips": 6.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T05:45:00+00:00",
+    "dir": "up",
+    "size_pips": 9.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T06:00:00+00:00",
+    "dir": "down",
+    "size_pips": 17.2,
+    "first_episode": {
+     "t": "2026-12-15T06:07:37.958000+00:00",
+     "min": 5,
+     "pips": 5.2
+    },
+    "first_held": {
+     "t": "2026-12-15T06:10:00+00:00",
+     "min": 10,
+     "pips": 16.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T06:10:00+00:00",
+    "dir": "up",
+    "size_pips": 9.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T06:35:00+00:00",
+    "dir": "down",
+    "size_pips": 27.8,
+    "first_episode": {
+     "t": "2026-12-15T06:35:03.655000+00:00",
+     "min": 0,
+     "pips": 1.9
+    },
+    "first_held": {
+     "t": "2026-12-15T06:40:00+00:00",
+     "min": 5,
+     "pips": 5.3
+    },
+    "structural": {
+     "t": "2026-12-15T06:50:00+00:00",
+     "min": 15,
+     "pips": 6.6
+    },
+    "held_before_structural": true
+   },
+   {
+    "t0": "2026-12-15T07:05:00+00:00",
+    "dir": "up",
+    "size_pips": 20.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T07:35:00+00:00",
+    "dir": "down",
+    "size_pips": 9.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T07:45:00+00:00",
+    "dir": "up",
+    "size_pips": 23.3,
+    "first_episode": {
+     "t": "2026-12-15T07:46:57.424000+00:00",
+     "min": 0,
+     "pips": 4.1
+    },
+    "first_held": {
+     "t": "2026-12-15T08:10:00+00:00",
+     "min": 25,
+     "pips": 10.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T08:30:00+00:00",
+    "dir": "down",
+    "size_pips": 30.0,
+    "first_episode": {
+     "t": "2026-12-15T08:46:06.999000+00:00",
+     "min": 15,
+     "pips": 4.8
+    },
+    "first_held": {
+     "t": "2026-12-15T09:00:00+00:00",
+     "min": 25,
+     "pips": 13.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T09:45:00+00:00",
+    "dir": "up",
+    "size_pips": 25.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T10:10:00+00:00",
+    "dir": "down",
+    "size_pips": 12.8,
+    "first_episode": {
+     "t": "2026-12-15T10:30:22.968000+00:00",
+     "min": 20,
+     "pips": 3.8
+    },
+    "first_held": {
+     "t": "2026-12-15T10:35:00+00:00",
+     "min": 25,
+     "pips": 7.6
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T10:40:00+00:00",
+    "dir": "up",
+    "size_pips": 9.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T10:50:00+00:00",
+    "dir": "down",
+    "size_pips": 28.4,
+    "first_episode": {
+     "t": "2026-12-15T11:00:40.778000+00:00",
+     "min": 10,
+     "pips": 6.4
+    },
+    "first_held": {
+     "t": "2026-12-15T11:05:00+00:00",
+     "min": 15,
+     "pips": 11.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T12:10:00+00:00",
+    "dir": "up",
+    "size_pips": 17.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T12:55:00+00:00",
+    "dir": "down",
+    "size_pips": 11.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-15T13:10:00+00:00",
+     "min": 15,
+     "pips": 5.5
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-15T13:35:00+00:00",
+    "dir": "up",
+    "size_pips": 6.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T13:40:00+00:00",
+    "dir": "down",
+    "size_pips": 7.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T13:50:00+00:00",
+    "dir": "up",
+    "size_pips": 7.7,
+    "first_episode": {
+     "t": "2026-12-15T14:01:06.375000+00:00",
+     "min": 10,
+     "pips": 4.1
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T14:05:00+00:00",
+    "dir": "down",
+    "size_pips": 8.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T14:15:00+00:00",
+    "dir": "up",
+    "size_pips": 17.9,
+    "first_episode": {
+     "t": "2026-12-15T14:22:52.628000+00:00",
+     "min": 5,
+     "pips": 4.4
+    },
+    "first_held": {
+     "t": "2026-12-15T14:25:00+00:00",
+     "min": 10,
+     "pips": 9.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T14:40:00+00:00",
+    "dir": "down",
+    "size_pips": 11.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T14:45:00+00:00",
+    "dir": "up",
+    "size_pips": 14.5,
+    "first_episode": {
+     "t": "2026-12-15T14:50:19.838000+00:00",
+     "min": 5,
+     "pips": 9.0
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T14:55:00+00:00",
+    "dir": "down",
+    "size_pips": 15.4,
+    "first_episode": {
+     "t": "2026-12-15T15:17:22.166000+00:00",
+     "min": 20,
+     "pips": 7.8
+    },
+    "first_held": {
+     "t": "2026-12-15T15:20:00+00:00",
+     "min": 25,
+     "pips": 15.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T15:20:00+00:00",
+    "dir": "up",
+    "size_pips": 23.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T16:10:00+00:00",
+    "dir": "down",
+    "size_pips": 9.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T16:45:00+00:00",
+    "dir": "up",
+    "size_pips": 26.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T18:15:00+00:00",
+    "dir": "down",
+    "size_pips": 19.6,
+    "first_episode": {
+     "t": "2026-12-15T18:54:48.313000+00:00",
+     "min": 35,
+     "pips": 9.8
+    },
+    "first_held": {
+     "t": "2026-12-15T18:55:00+00:00",
+     "min": 40,
+     "pips": 16.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T19:10:00+00:00",
+    "dir": "up",
+    "size_pips": 9.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T19:20:00+00:00",
+    "dir": "down",
+    "size_pips": 9.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-15T19:35:00+00:00",
+     "min": 15,
+     "pips": 2.6
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-15T21:05:00+00:00",
+    "dir": "up",
+    "size_pips": 5.4,
+    "first_episode": {
+     "t": "2026-12-15T21:18:51.447000+00:00",
+     "min": 10,
+     "pips": 3.3
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T21:30:00+00:00",
+    "dir": "down",
+    "size_pips": 10.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T22:05:00+00:00",
+    "dir": "up",
+    "size_pips": 6.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T22:10:00+00:00",
+    "dir": "down",
+    "size_pips": 8.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T23:05:00+00:00",
+    "dir": "up",
+    "size_pips": 7.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T23:40:00+00:00",
+    "dir": "down",
+    "size_pips": 10.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T00:20:00+00:00",
+    "dir": "up",
+    "size_pips": 7.6,
+    "first_episode": {
+     "t": "2026-12-16T00:44:47.294000+00:00",
+     "min": 20,
+     "pips": 2.8
+    },
+    "first_held": {
+     "t": "2026-12-16T00:45:00+00:00",
+     "min": 25,
+     "pips": 7.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T00:45:00+00:00",
+    "dir": "down",
+    "size_pips": 6.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T01:00:00+00:00",
+    "dir": "up",
+    "size_pips": 4.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T01:05:00+00:00",
+    "dir": "down",
+    "size_pips": 19.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T02:25:00+00:00",
+    "dir": "up",
+    "size_pips": 6.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T03:00:00+00:00",
+    "dir": "down",
+    "size_pips": 8.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T03:50:00+00:00",
+    "dir": "up",
+    "size_pips": 5.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T04:00:00+00:00",
+    "dir": "down",
+    "size_pips": 11.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T05:20:00+00:00",
+    "dir": "up",
+    "size_pips": 3.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T05:50:00+00:00",
+    "dir": "down",
+    "size_pips": 4.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T06:00:00+00:00",
+    "dir": "up",
+    "size_pips": 3.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T06:20:00+00:00",
+    "dir": "down",
+    "size_pips": 4.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T06:35:00+00:00",
+    "dir": "up",
+    "size_pips": 3.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T06:40:00+00:00",
+    "dir": "down",
+    "size_pips": 34.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T07:05:00+00:00",
+    "dir": "up",
+    "size_pips": 30.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T07:10:00+00:00",
+    "dir": "down",
+    "size_pips": 20.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T07:15:00+00:00",
+    "dir": "up",
+    "size_pips": 11.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T07:25:00+00:00",
+    "dir": "down",
+    "size_pips": 37.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T08:20:00+00:00",
+    "dir": "up",
+    "size_pips": 14.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T08:30:00+00:00",
+    "dir": "down",
+    "size_pips": 11.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T08:35:00+00:00",
+    "dir": "up",
+    "size_pips": 10.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T08:55:00+00:00",
+    "dir": "down",
+    "size_pips": 11.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T09:10:00+00:00",
+    "dir": "up",
+    "size_pips": 11.7,
+    "first_episode": {
+     "t": "2026-12-16T09:17:32.509000+00:00",
+     "min": 5,
+     "pips": 9.8
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T09:20:00+00:00",
+    "dir": "down",
+    "size_pips": 18.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T09:35:00+00:00",
+    "dir": "up",
+    "size_pips": 26.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T10:05:00+00:00",
+    "dir": "down",
+    "size_pips": 27.0,
+    "first_episode": {
+     "t": "2026-12-16T10:19:42.828000+00:00",
+     "min": 10,
+     "pips": 6.0
+    },
+    "first_held": {
+     "t": "2026-12-16T10:20:00+00:00",
+     "min": 15,
+     "pips": 11.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T11:00:00+00:00",
+    "dir": "up",
+    "size_pips": 6.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T11:05:00+00:00",
+    "dir": "down",
+    "size_pips": 5.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-16T11:20:00+00:00",
+     "min": 15,
+     "pips": 4.5
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-16T11:20:00+00:00",
+    "dir": "up",
+    "size_pips": 4.4,
+    "first_episode": {
+     "t": "2026-12-16T11:37:49.123000+00:00",
+     "min": 15,
+     "pips": 1.5
+    },
+    "first_held": {
+     "t": "2026-12-16T11:40:00+00:00",
+     "min": 20,
+     "pips": 2.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T11:40:00+00:00",
+    "dir": "down",
+    "size_pips": 30.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T12:25:00+00:00",
+    "dir": "up",
+    "size_pips": 33.2,
+    "first_episode": {
+     "t": "2026-12-16T12:45:12.994000+00:00",
+     "min": 20,
+     "pips": 25.7
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T13:40:00+00:00",
+    "dir": "down",
+    "size_pips": 10.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T13:45:00+00:00",
+    "dir": "up",
+    "size_pips": 14.2,
+    "first_episode": {
+     "t": "2026-12-16T13:45:05.303000+00:00",
+     "min": 0,
+     "pips": 8.1
+    },
+    "first_held": {
+     "t": "2026-12-16T13:50:00+00:00",
+     "min": 5,
+     "pips": 13.4
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T13:55:00+00:00",
+    "dir": "down",
+    "size_pips": 12.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T14:05:00+00:00",
+    "dir": "up",
+    "size_pips": 17.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-16T14:10:00+00:00",
+     "min": 5,
+     "pips": 4.1
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-16T14:35:00+00:00",
+    "dir": "down",
+    "size_pips": 15.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T14:50:00+00:00",
+    "dir": "up",
+    "size_pips": 13.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T15:00:00+00:00",
+    "dir": "down",
+    "size_pips": 20.2,
+    "first_episode": {
+     "t": "2026-12-16T15:13:31.912000+00:00",
+     "min": 10,
+     "pips": 9.0
+    },
+    "first_held": {
+     "t": "2026-12-16T15:15:00+00:00",
+     "min": 15,
+     "pips": 14.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T15:20:00+00:00",
+    "dir": "up",
+    "size_pips": 11.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T15:35:00+00:00",
+    "dir": "down",
+    "size_pips": 38.9,
+    "first_episode": {
+     "t": "2026-12-16T15:45:58.648000+00:00",
+     "min": 10,
+     "pips": 3.1
+    },
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-16T15:50:00+00:00",
+     "min": 15,
+     "pips": 10.7
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-16T16:30:00+00:00",
+    "dir": "up",
+    "size_pips": 23.7,
+    "first_episode": {
+     "t": "2026-12-16T17:01:53.467000+00:00",
+     "min": 30,
+     "pips": 14.0
+    },
+    "first_held": {
+     "t": "2026-12-16T17:05:00+00:00",
+     "min": 35,
+     "pips": 21.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T17:20:00+00:00",
+    "dir": "down",
+    "size_pips": 18.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T18:05:00+00:00",
+    "dir": "up",
+    "size_pips": 18.9,
+    "first_episode": {
+     "t": "2026-12-16T18:25:38.244000+00:00",
+     "min": 10,
+     "pips": 5.9
+    },
+    "first_held": {
+     "t": "2026-12-16T18:40:00+00:00",
+     "min": 25,
+     "pips": 8.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T19:15:00+00:00",
+    "dir": "down",
+    "size_pips": 7.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T19:25:00+00:00",
+    "dir": "up",
+    "size_pips": 10.6,
+    "first_episode": {
+     "t": "2026-12-16T20:03:12.323000+00:00",
+     "min": 35,
+     "pips": 3.0
+    },
+    "first_held": {
+     "t": "2026-12-16T20:05:00+00:00",
+     "min": 40,
+     "pips": 7.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T20:10:00+00:00",
+    "dir": "down",
+    "size_pips": 5.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T20:15:00+00:00",
+    "dir": "up",
+    "size_pips": 13.2,
+    "first_episode": {
+     "t": "2026-12-16T20:21:18.311000+00:00",
+     "min": 5,
+     "pips": 3.5
+    },
+    "first_held": {
+     "t": "2026-12-16T20:30:00+00:00",
+     "min": 15,
+     "pips": 6.6
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T20:40:00+00:00",
+    "dir": "down",
+    "size_pips": 7.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T21:05:00+00:00",
+    "dir": "up",
+    "size_pips": 5.2,
+    "first_episode": {
+     "t": "2026-12-16T21:05:59.806000+00:00",
+     "min": 0,
+     "pips": 4.3
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T21:10:00+00:00",
+    "dir": "down",
+    "size_pips": 18.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T22:20:00+00:00",
+    "dir": "up",
+    "size_pips": 22.0,
+    "first_episode": {
+     "t": "2026-12-16T23:25:00.253000+00:00",
+     "min": 65,
+     "pips": 17.5
+    },
+    "first_held": {
+     "t": "2026-12-16T23:35:00+00:00",
+     "min": 75,
+     "pips": 18.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T00:15:00+00:00",
+    "dir": "down",
+    "size_pips": 9.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T00:35:00+00:00",
+    "dir": "up",
+    "size_pips": 15.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-17T00:50:00+00:00",
+     "min": 15,
+     "pips": 4.9
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-17T01:45:00+00:00",
+    "dir": "down",
+    "size_pips": 6.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T02:00:00+00:00",
+    "dir": "up",
+    "size_pips": 11.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T02:40:00+00:00",
+    "dir": "down",
+    "size_pips": 8.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T03:05:00+00:00",
+    "dir": "up",
+    "size_pips": 5.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T03:15:00+00:00",
+    "dir": "down",
+    "size_pips": 5.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T03:50:00+00:00",
+    "dir": "up",
+    "size_pips": 6.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T04:05:00+00:00",
+    "dir": "down",
+    "size_pips": 6.8,
+    "first_episode": {
+     "t": "2026-12-17T04:26:22.847000+00:00",
+     "min": 20,
+     "pips": 2.7
+    },
+    "first_held": {
+     "t": "2026-12-17T04:30:00+00:00",
+     "min": 25,
+     "pips": 4.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T04:40:00+00:00",
+    "dir": "up",
+    "size_pips": 6.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T04:55:00+00:00",
+    "dir": "down",
+    "size_pips": 4.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T05:15:00+00:00",
+    "dir": "up",
+    "size_pips": 3.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T05:40:00+00:00",
+    "dir": "down",
+    "size_pips": 4.0,
+    "first_episode": {
+     "t": "2026-12-17T05:50:19.117000+00:00",
+     "min": 10,
+     "pips": 2.5
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T05:55:00+00:00",
+    "dir": "up",
+    "size_pips": 5.5,
+    "first_episode": {
+     "t": "2026-12-17T06:12:04.876000+00:00",
+     "min": 15,
+     "pips": 2.4
+    },
+    "first_held": {
+     "t": "2026-12-17T06:15:00+00:00",
+     "min": 20,
+     "pips": 3.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T06:20:00+00:00",
+    "dir": "down",
+    "size_pips": 4.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T06:30:00+00:00",
+    "dir": "up",
+    "size_pips": 4.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T06:40:00+00:00",
+    "dir": "down",
+    "size_pips": 6.8,
+    "first_episode": {
+     "t": "2026-12-17T06:50:37.206000+00:00",
+     "min": 10,
+     "pips": 3.1
+    },
+    "first_held": {
+     "t": "2026-12-17T07:00:00+00:00",
+     "min": 20,
+     "pips": 5.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T07:05:00+00:00",
+    "dir": "up",
+    "size_pips": 10.0,
+    "first_episode": {
+     "t": "2026-12-17T07:20:05.328000+00:00",
+     "min": 15,
+     "pips": 7.4
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T07:25:00+00:00",
+    "dir": "down",
+    "size_pips": 9.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T07:40:00+00:00",
+    "dir": "up",
+    "size_pips": 5.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T07:45:00+00:00",
+    "dir": "down",
+    "size_pips": 14.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T08:15:00+00:00",
+    "dir": "up",
+    "size_pips": 13.5,
+    "first_episode": {
+     "t": "2026-12-17T08:19:47.945000+00:00",
+     "min": 0,
+     "pips": 9.2
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T08:25:00+00:00",
+    "dir": "down",
+    "size_pips": 8.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T08:30:00+00:00",
+    "dir": "up",
+    "size_pips": 29.6,
+    "first_episode": {
+     "t": "2026-12-17T08:33:18.834000+00:00",
+     "min": 0,
+     "pips": 4.9
+    },
+    "first_held": {
+     "t": "2026-12-17T08:35:00+00:00",
+     "min": 5,
+     "pips": 10.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T09:30:00+00:00",
+    "dir": "down",
+    "size_pips": 10.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T09:40:00+00:00",
+    "dir": "up",
+    "size_pips": 12.3,
+    "first_episode": {
+     "t": "2026-12-17T09:43:54.726000+00:00",
+     "min": 0,
+     "pips": 5.5
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T09:45:00+00:00",
+    "dir": "down",
+    "size_pips": 16.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T10:10:00+00:00",
+    "dir": "up",
+    "size_pips": 18.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-17T10:25:00+00:00",
+     "min": 15,
+     "pips": 3.2
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-17T10:45:00+00:00",
+    "dir": "down",
+    "size_pips": 14.1,
+    "first_episode": {
+     "t": "2026-12-17T11:25:49.176000+00:00",
+     "min": 40,
+     "pips": 12.4
+    },
+    "first_held": {
+     "t": "2026-12-17T11:30:00+00:00",
+     "min": 45,
+     "pips": 13.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T11:30:00+00:00",
+    "dir": "up",
+    "size_pips": 8.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T11:40:00+00:00",
+    "dir": "down",
+    "size_pips": 76.7,
+    "first_episode": {
+     "t": "2026-12-17T11:59:48.424000+00:00",
+     "min": 15,
+     "pips": 2.9
+    },
+    "first_held": {
+     "t": "2026-12-17T12:00:00+00:00",
+     "min": 20,
+     "pips": 7.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T12:05:00+00:00",
+    "dir": "up",
+    "size_pips": 38.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T12:10:00+00:00",
+    "dir": "down",
+    "size_pips": 23.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T12:15:00+00:00",
+    "dir": "up",
+    "size_pips": 56.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T13:25:00+00:00",
+    "dir": "down",
+    "size_pips": 46.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T14:15:00+00:00",
+    "dir": "up",
+    "size_pips": 13.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T14:20:00+00:00",
+    "dir": "down",
+    "size_pips": 29.4,
+    "first_episode": {
+     "t": "2026-12-17T14:24:10.024000+00:00",
+     "min": 0,
+     "pips": 6.1
+    },
+    "first_held": {
+     "t": "2026-12-17T14:25:00+00:00",
+     "min": 5,
+     "pips": 16.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T14:50:00+00:00",
+    "dir": "up",
+    "size_pips": 14.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T14:55:00+00:00",
+    "dir": "down",
+    "size_pips": 13.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-17T15:05:00+00:00",
+     "min": 10,
+     "pips": 9.3
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-17T15:10:00+00:00",
+    "dir": "up",
+    "size_pips": 19.1,
+    "first_episode": {
+     "t": "2026-12-17T15:12:29.945000+00:00",
+     "min": 0,
+     "pips": 5.6
+    },
+    "first_held": {
+     "t": "2026-12-17T15:15:00+00:00",
+     "min": 5,
+     "pips": 17.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T15:15:00+00:00",
+    "dir": "down",
+    "size_pips": 19.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T15:45:00+00:00",
+    "dir": "up",
+    "size_pips": 68.3,
+    "first_episode": {
+     "t": "2026-12-17T15:46:33.291000+00:00",
+     "min": 0,
+     "pips": 6.1
+    },
+    "first_held": {
+     "t": "2026-12-17T15:50:00+00:00",
+     "min": 5,
+     "pips": 16.6
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T17:05:00+00:00",
+    "dir": "down",
+    "size_pips": 23.5,
+    "first_episode": {
+     "t": "2026-12-17T17:15:22.991000+00:00",
+     "min": 10,
+     "pips": 12.2
+    },
+    "first_held": {
+     "t": "2026-12-17T17:20:00+00:00",
+     "min": 15,
+     "pips": 19.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T18:10:00+00:00",
+    "dir": "up",
+    "size_pips": 10.8,
+    "first_episode": {
+     "t": "2026-12-17T18:22:42.076000+00:00",
+     "min": 10,
+     "pips": 6.9
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T18:30:00+00:00",
+    "dir": "down",
+    "size_pips": 6.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T18:40:00+00:00",
+    "dir": "up",
+    "size_pips": 30.7,
+    "first_episode": {
+     "t": "2026-12-17T18:52:27.662000+00:00",
+     "min": 10,
+     "pips": 1.6
+    },
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-17T18:55:00+00:00",
+     "min": 15,
+     "pips": 4.1
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-17T20:15:00+00:00",
+    "dir": "down",
+    "size_pips": 8.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T20:20:00+00:00",
+    "dir": "up",
+    "size_pips": 7.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T20:45:00+00:00",
+    "dir": "down",
+    "size_pips": 40.0,
+    "first_episode": {
+     "t": "2026-12-17T20:56:31.996000+00:00",
+     "min": 10,
+     "pips": 1.8
+    },
+    "first_held": {
+     "t": "2026-12-17T21:00:00+00:00",
+     "min": 15,
+     "pips": 6.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T22:20:00+00:00",
+    "dir": "up",
+    "size_pips": 26.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T22:30:00+00:00",
+    "dir": "down",
+    "size_pips": 18.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T22:45:00+00:00",
+    "dir": "up",
+    "size_pips": 27.0,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T23:45:00+00:00",
+    "dir": "down",
+    "size_pips": 10.2,
+    "first_episode": {
+     "t": "2026-12-18T00:00:58.356000+00:00",
+     "min": 15,
+     "pips": 4.1
+    },
+    "first_held": {
+     "t": "2026-12-18T00:05:00+00:00",
+     "min": 20,
+     "pips": 6.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T00:05:00+00:00",
+    "dir": "up",
+    "size_pips": 5.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T00:10:00+00:00",
+    "dir": "down",
+    "size_pips": 7.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T00:30:00+00:00",
+    "dir": "up",
+    "size_pips": 20.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T01:40:00+00:00",
+    "dir": "down",
+    "size_pips": 10.8,
+    "first_episode": {
+     "t": "2026-12-18T01:40:59.032000+00:00",
+     "min": 0,
+     "pips": 2.9
+    },
+    "first_held": {
+     "t": "2026-12-18T01:45:00+00:00",
+     "min": 5,
+     "pips": 6.4
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T01:55:00+00:00",
+    "dir": "up",
+    "size_pips": 10.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T02:05:00+00:00",
+    "dir": "down",
+    "size_pips": 8.6,
+    "first_episode": {
+     "t": "2026-12-18T02:36:54.374000+00:00",
+     "min": 30,
+     "pips": 4.8
+    },
+    "first_held": {
+     "t": "2026-12-18T02:40:00+00:00",
+     "min": 35,
+     "pips": 7.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T03:00:00+00:00",
+    "dir": "up",
+    "size_pips": 7.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T03:10:00+00:00",
+    "dir": "down",
+    "size_pips": 13.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-18T03:15:00+00:00",
+     "min": 5,
+     "pips": 2.5
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-18T04:45:00+00:00",
+    "dir": "up",
+    "size_pips": 7.4,
+    "first_episode": {
+     "t": "2026-12-18T05:07:22.700000+00:00",
+     "min": 20,
+     "pips": 3.8
+    },
+    "first_held": {
+     "t": "2026-12-18T05:10:00+00:00",
+     "min": 25,
+     "pips": 6.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T05:15:00+00:00",
+    "dir": "down",
+    "size_pips": 3.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T05:30:00+00:00",
+    "dir": "up",
+    "size_pips": 24.0,
+    "first_episode": {
+     "t": "2026-12-18T05:35:56.491000+00:00",
+     "min": 5,
+     "pips": 1.7
+    },
+    "first_held": {
+     "t": "2026-12-18T05:40:00+00:00",
+     "min": 10,
+     "pips": 6.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T06:25:00+00:00",
+    "dir": "down",
+    "size_pips": 7.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T06:35:00+00:00",
+    "dir": "up",
+    "size_pips": 8.2,
+    "first_episode": {
+     "t": "2026-12-18T06:37:23.319000+00:00",
+     "min": 0,
+     "pips": 5.4
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T06:40:00+00:00",
+    "dir": "down",
+    "size_pips": 9.1,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T06:45:00+00:00",
+    "dir": "up",
+    "size_pips": 10.2,
+    "first_episode": {
+     "t": "2026-12-18T06:48:47.261000+00:00",
+     "min": 0,
+     "pips": 3.9
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T06:50:00+00:00",
+    "dir": "down",
+    "size_pips": 12.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T07:05:00+00:00",
+    "dir": "up",
+    "size_pips": 12.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T07:10:00+00:00",
+    "dir": "down",
+    "size_pips": 38.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T08:05:00+00:00",
+    "dir": "up",
+    "size_pips": 14.3,
+    "first_episode": {
+     "t": "2026-12-18T08:28:58.334000+00:00",
+     "min": 20,
+     "pips": 7.5
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T08:30:00+00:00",
+    "dir": "down",
+    "size_pips": 19.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T09:05:00+00:00",
+    "dir": "up",
+    "size_pips": 23.0,
+    "first_episode": {
+     "t": "2026-12-18T09:28:50.179000+00:00",
+     "min": 20,
+     "pips": 10.2
+    },
+    "first_held": {
+     "t": "2026-12-18T09:55:00+00:00",
+     "min": 50,
+     "pips": 18.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T10:05:00+00:00",
+    "dir": "down",
+    "size_pips": 19.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T10:25:00+00:00",
+    "dir": "up",
+    "size_pips": 21.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-18T10:40:00+00:00",
+     "min": 15,
+     "pips": 11.2
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-18T11:05:00+00:00",
+    "dir": "down",
+    "size_pips": 9.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T11:15:00+00:00",
+    "dir": "up",
+    "size_pips": 12.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T11:50:00+00:00",
+    "dir": "down",
+    "size_pips": 11.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T12:20:00+00:00",
+    "dir": "up",
+    "size_pips": 9.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T12:40:00+00:00",
+    "dir": "down",
+    "size_pips": 10.7,
+    "first_episode": {
+     "t": "2026-12-18T12:56:18.296000+00:00",
+     "min": 15,
+     "pips": 8.4
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T13:00:00+00:00",
+    "dir": "up",
+    "size_pips": 16.9,
+    "first_episode": {
+     "t": "2026-12-18T13:15:00.023000+00:00",
+     "min": 15,
+     "pips": 13.5
+    },
+    "first_held": {
+     "t": "2026-12-18T13:20:00+00:00",
+     "min": 20,
+     "pips": 15.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T13:25:00+00:00",
+    "dir": "down",
+    "size_pips": 15.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T13:40:00+00:00",
+    "dir": "up",
+    "size_pips": 18.6,
+    "first_episode": {
+     "t": "2026-12-18T13:43:14.112000+00:00",
+     "min": 0,
+     "pips": 9.0
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T13:50:00+00:00",
+    "dir": "down",
+    "size_pips": 44.1,
+    "first_episode": {
+     "t": "2026-12-18T14:09:44.183000+00:00",
+     "min": 15,
+     "pips": 12.8
+    },
+    "first_held": {
+     "t": "2026-12-18T14:10:00+00:00",
+     "min": 20,
+     "pips": 19.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T14:45:00+00:00",
+    "dir": "up",
+    "size_pips": 15.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T15:25:00+00:00",
+    "dir": "down",
+    "size_pips": 16.7,
+    "first_episode": {
+     "t": "2026-12-18T15:29:40.431000+00:00",
+     "min": 0,
+     "pips": 9.8
+    },
+    "first_held": {
+     "t": "2026-12-18T15:30:00+00:00",
+     "min": 5,
+     "pips": 13.0
+    },
+    "structural": {
+     "t": "2026-12-18T15:40:00+00:00",
+     "min": 15,
+     "pips": 13.5
+    },
+    "held_before_structural": true
+   },
+   {
+    "t0": "2026-12-18T15:40:00+00:00",
+    "dir": "up",
+    "size_pips": 18.6,
+    "first_episode": {
+     "t": "2026-12-18T15:52:02.855000+00:00",
+     "min": 10,
+     "pips": 9.3
+    },
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T16:05:00+00:00",
+    "dir": "down",
+    "size_pips": 16.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T16:10:00+00:00",
+    "dir": "up",
+    "size_pips": 22.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": {
+     "t": "2026-12-18T16:25:00+00:00",
+     "min": 15,
+     "pips": 11.8
+    },
+    "held_before_structural": false
+   },
+   {
+    "t0": "2026-12-18T17:00:00+00:00",
+    "dir": "down",
+    "size_pips": 14.0,
+    "first_episode": {
+     "t": "2026-12-18T17:22:38.399000+00:00",
+     "min": 20,
+     "pips": 7.7
+    },
+    "first_held": {
+     "t": "2026-12-18T17:25:00+00:00",
+     "min": 25,
+     "pips": 10.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T17:35:00+00:00",
+    "dir": "up",
+    "size_pips": 10.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T18:25:00+00:00",
+    "dir": "down",
+    "size_pips": 5.5,
+    "first_episode": {
+     "t": "2026-12-18T18:43:37.618000+00:00",
+     "min": 15,
+     "pips": 1.1
+    },
+    "first_held": {
+     "t": "2026-12-18T18:45:00+00:00",
+     "min": 20,
+     "pips": 3.7
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T18:50:00+00:00",
+    "dir": "up",
+    "size_pips": 6.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T19:10:00+00:00",
+    "dir": "down",
+    "size_pips": 3.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T19:30:00+00:00",
+    "dir": "up",
+    "size_pips": 4.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T19:40:00+00:00",
+    "dir": "down",
+    "size_pips": 9.9,
+    "first_episode": {
+     "t": "2026-12-18T20:21:43.699000+00:00",
+     "min": 40,
+     "pips": 4.3
+    },
+    "first_held": {
+     "t": "2026-12-18T20:35:00+00:00",
+     "min": 55,
+     "pips": 7.1
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T20:45:00+00:00",
+    "dir": "up",
+    "size_pips": 2.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T20:50:00+00:00",
+    "dir": "down",
+    "size_pips": 16.2,
+    "first_episode": {
+     "t": "2026-12-18T20:50:02.563000+00:00",
+     "min": 0,
+     "pips": 2.1
+    },
+    "first_held": {
+     "t": "2026-12-18T20:55:00+00:00",
+     "min": 5,
+     "pips": 8.3
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T21:00:00+00:00",
+    "dir": "up",
+    "size_pips": 12.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   }
+  ],
+  "1h": [
+   {
+    "t0": "2026-12-14T05:30:00+00:00",
+    "dir": "down",
+    "size_pips": 110.9,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T12:10:00+00:00",
+    "dir": "up",
+    "size_pips": 51.3,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T18:15:00+00:00",
+    "dir": "down",
+    "size_pips": 128.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T12:25:00+00:00",
+    "dir": "up",
+    "size_pips": 41.4,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T14:35:00+00:00",
+    "dir": "down",
+    "size_pips": 49.5,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T16:30:00+00:00",
+    "dir": "up",
+    "size_pips": 34.2,
+    "first_episode": {
+     "t": "2026-12-16T19:14:27.519000+00:00",
+     "min": 150,
+     "pips": 22.4
+    },
+    "first_held": {
+     "t": "2026-12-16T20:05:00+00:00",
+     "min": 205,
+     "pips": 23.8
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T20:40:00+00:00",
+    "dir": "down",
+    "size_pips": 20.2,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-16T22:20:00+00:00",
+    "dir": "up",
+    "size_pips": 53.5,
+    "first_episode": {
+     "t": "2026-12-17T00:04:27.416000+00:00",
+     "min": 100,
+     "pips": 17.7
+    },
+    "first_held": {
+     "t": "2026-12-17T01:15:00+00:00",
+     "min": 175,
+     "pips": 20.5
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T10:45:00+00:00",
+    "dir": "down",
+    "size_pips": 82.6,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T12:05:00+00:00",
+    "dir": "up",
+    "size_pips": 89.0,
+    "first_episode": {
+     "t": "2026-12-17T12:49:56.172000+00:00",
+     "min": 40,
+     "pips": 38.4
+    },
+    "first_held": {
+     "t": "2026-12-17T17:05:00+00:00",
+     "min": 300,
+     "pips": 73.2
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T20:15:00+00:00",
+    "dir": "down",
+    "size_pips": 40.8,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T22:20:00+00:00",
+    "dir": "up",
+    "size_pips": 57.9,
+    "first_episode": {
+     "t": "2026-12-18T01:26:30.247000+00:00",
+     "min": 180,
+     "pips": 39.1
+    },
+    "first_held": {
+     "t": "2026-12-18T01:35:00+00:00",
+     "min": 190,
+     "pips": 41.8
+    },
+    "structural": {
+     "t": "2026-12-18T05:55:00+00:00",
+     "min": 450,
+     "pips": 41.9
+    },
+    "held_before_structural": true
+   },
+   {
+    "t0": "2026-12-18T06:50:00+00:00",
+    "dir": "down",
+    "size_pips": 44.2,
+    "first_episode": {
+     "t": "2026-12-18T07:38:05.312000+00:00",
+     "min": 45,
+     "pips": 21.1
+    },
+    "first_held": {
+     "t": "2026-12-18T07:45:00+00:00",
+     "min": 55,
+     "pips": 37.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T09:05:00+00:00",
+    "dir": "up",
+    "size_pips": 35.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-18T13:50:00+00:00",
+    "dir": "down",
+    "size_pips": 45.3,
+    "first_episode": {
+     "t": "2026-12-18T14:39:05.981000+00:00",
+     "min": 45,
+     "pips": 27.9
+    },
+    "first_held": {
+     "t": "2026-12-18T14:40:00+00:00",
+     "min": 50,
+     "pips": 37.9
+    },
+    "structural": null,
+    "held_before_structural": null
+   }
+  ],
+  "4h": [
+   {
+    "t0": "2026-12-15T12:10:00+00:00",
+    "dir": "up",
+    "size_pips": 51.3,
+    "first_episode": {
+     "t": "2026-12-15T17:08:37.961000+00:00",
+     "min": 295,
+     "pips": 33.8
+    },
+    "first_held": {
+     "t": "2026-12-15T17:15:00+00:00",
+     "min": 305,
+     "pips": 38.0
+    },
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-15T18:15:00+00:00",
+    "dir": "down",
+    "size_pips": 151.7,
+    "first_episode": null,
+    "first_held": null,
+    "structural": null,
+    "held_before_structural": null
+   },
+   {
+    "t0": "2026-12-17T12:05:00+00:00",
+    "dir": "up",
+    "size_pips": 106.1,
+    "first_episode": {
+     "t": "2026-12-17T19:58:00.999000+00:00",
+     "min": 470,
+     "pips": 81.1
+    },
+    "first_held": {
+     "t": "2026-12-17T20:05:00+00:00",
+     "min": 480,
+     "pips": 86.6
+    },
+    "structural": null,
+    "held_before_structural": null
+   }
+  ]
+ },
+ "decision": {
+  "5m": {
+   "a_held_more_informative": true,
+   "b_held_first_on_majority": false,
+   "held_first": 2,
+   "recognised": 21,
+   "verdict": "not demonstrated"
+  },
+  "1h": {
+   "a_held_more_informative": false,
+   "b_held_first_on_majority": true,
+   "held_first": 1,
+   "recognised": 1,
+   "verdict": "not demonstrated"
+  },
+  "4h": {
+   "a_held_more_informative": false,
+   "b_held_first_on_majority": false,
+   "held_first": 0,
+   "recognised": 0,
+   "verdict": "not demonstrated"
+  }
+ },
+ "higher": {
+  "1d": {
+   "changes_in_window": [],
+   "reading_at_start": "down",
+   "reading_at_end": "down"
+  },
+  "1w": {
+   "changes_in_window": [],
+   "reading_at_start": "down",
+   "reading_at_end": "down"
+  },
+  "daily_reference_swings_known_in_window": [
+   [
+    "high",
+    "13062.8",
+    "2026-12-09T00:00:00+00:00",
+    "2026-12-14T00:00:00+00:00"
+   ]
+  ]
+ }
+}
