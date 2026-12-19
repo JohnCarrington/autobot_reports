@@ -29,7 +29,7 @@ the earlier reaction there came from tick timing (held 60 s). Bars cannot show t
 still unproven. It will be judged on the pre-registered tick period B (the first five trading days from 20 Dec 22:00).
 
 **What failed:**
-- **Pull-back shares (any F):** a quarter or more of the 5-minute signals of F = 0.236 to 0.618 were false (20–25%),
+- **Pull-back shares (any F):** a fifth to a quarter of the 5-minute signals of F = 0.236 to 0.618 were false (20–24%),
   against 7% for today's watcher. Only F = 0.236 was earlier (10 min). This repeats the in-sample trade-off; it is not
   a free gain.
 - **Williams W2 and latest swing K = 3:** no better than today's watcher.
