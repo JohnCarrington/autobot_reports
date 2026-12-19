@@ -1,0 +1,43 @@
+# AutoBot movement-led recovery — weekly/daily and broker feed increment
+19 December 2026. Isolated, executable research implementation. No production services, strategy restrictions, switches, stake or orders changed.
+
+## What is built
+- Existing planner swing calculation supplies D1 structure directly. The actual source is AutoBot ancestor a81e9ce, planner/structure.py (reviewed against accessible main; accessible main is older than the current server). Williams W1 provides the weekly swing list to that same planner.structure() function. Its existing confirmed-close rule is reused unchanged (3 pips, one close, from archived config). No new numeric thresholds. **Applying that rule to weekly candles is a research candidate**, not a new live gate or an approved weekly rule.
+- The existing protected movement foundation receives a single selected weekly/daily fact source: it retains an established direction through mixed observed structure until the same timeframe breaks its current protection. It advances protection only when the same direction supplies a more protective confirmed swing. After a confirmed break, it records unresolved until a valid new sequence is known; an already-demonstrated opposite sequence can establish at the break. A fresh same-direction sequence is distinguished as re-establishment. C1/C2/C3 continue to supply explanatory research events; no voting or claim of native C1 confirmation by the new provider.
+- H4/H1/M5 retain the previous C1 confirmation and C2 warning path. Native C1 restoration preserved; the weekly/daily provider does not infer C1 restoration from a price reclaim, instead reports subsequent confirmed sequence re-establishment. Unresolved is not consolidation or a strategy veto.
+- BrokerFeed consumes native AutoBot Candle and Tick objects and existing calendar/market-hours calculations, including non-UTC-grid H4, Friday short candles and weekly end. Original OHLC, parts, expected parts and actual receipt time retained. Partial stored candles are identified, not silently declared full or used to add a strategy gate. No fabricated tick ordering. One price path; use closed-price observation only when genuine ticks unavailable.
+- ExpectedMovement and inspect expose original strategy identity, context alignment, price progress, destination distance and actual price beyond invalidation; no authorisation field or added filter. This is the beginning of the common strategy-facing contract, not a migration of STP or any other strategy yet.
+
+## Reproduce / apply
+In the verified existing research checkout, apply movement.patch and recognition_context.patch against the prior tested foundation increment (patch -p1 from the module folder, inspect first if the actual server differs). Add build/protected_context.py, build/broker_feed.py, build/expectation.py. Reuse the existing native planner.structure and candle/calendar modules, not copies of the bot. Supply verified settings and actual completed Candle/Tick callbacks, including the time a stored candle was published. Do not attach to production service until separately approved. Source code in this increment is an isolated reproducible reference; source files are also in movement_delivery_htf_build. Copy the earlier unmodified C1/C2/C3 Python modules and original tests alongside the patched files if reproducing independently. The test-only ancestor planner/structure.py, measure.py, analyser/data_status.py are from a81e9ce, and remaining exact AutoBot dependency source is from the prior contextual diagnostic reproduction. These are dependencies, not a new live fork. For data, use pinned repo bfe8713c131d68acd5e7e89870cd5e324bcb4a6c, host46_july_autobot_handoff_20261001/data/GBPUSD_D1_archive_ext_v2.csv and candles_GBPUSD_live/2026-01-01.csv through 2026-02-27.csv (50 existing files). Preserve exact bytes; manifest in validation/provider_validation.json. The test runner expects those files under input and input/2026. Do not copy the archive into the live trading store. Run:
+- PYTHONPATH=build:autobot_source:PATH_TO/contextual_diagnostic_source python -m unittest discover -s build -q
+- Same PYTHONPATH python build/validate_providers.py
+- python build/compare_reference.py PATH_TO/combined_archive/input/development_reference.csv
+- Same PYTHONPATH python build/validate_broker_feed.py PATH_TO/ORIGINAL_TICK_REPRODUCTION_WORKSPACE
+The server must compare exact current code and settings, then connect existing candle and tick callbacks in the research worktree and run its regression suite. This cannot be done directly on the server from this environment.
+
+## Results
+62 tests pass (46 previous + 13 provider/calendar + 3 scenario-contract). Three complete prefix checks prove no later data affects earlier provider decisions. Raw D1 from pinned repo SHA-256 matches its published manifest: 1b19f00d1b8181b0b0e0dd678a9a0346a1838766b0f4dcd6509056ffedd7be86. Additionally retrieved all 50 raw 2026 Jan–Feb M5 day files directly and checked each Git blob SHA. Source is UTC-calendar mid OHLC, not IG bid/ask. Weekly aggregates available at Saturday 00:00 (last daily row available); actual raw broker feed uses the exact broker calendar instead. No cross-seeding of mid and bid streams. No fabricated missing prices. Week completeness at M5 resolution is not established by D1 file inventory.
+
+| Scale | Observations | Selected candidate direction known | Direct native C1 direction known |
+|---|---:|---:|---:|
+| Weekly 2024–25 | 104 | 74 | 0 |
+| Weekly Jan–Feb 2026 | 9 | 7 | 0 |
+| Daily 2024–25 | 627 | 383 | 462 |
+| Daily Jan–Feb 2026 | 50 | 32 | 50 |
+
+75 daily observations opposed the known weekly reading without changing the weekly source. At end-Feb weekly UP / daily DOWN. This is a demonstration of independent protected context, not a declaration of accurate dominant trend. Both candidates and the direct C1 comparator evaluated against the 13 frozen retrospective H4 movements from previous research (cross-scale diagnostic, not weekly truth or fresh holdout). Clock minutes include closed-market calendar duration; already aligned at start counts zero delay, displacement only when a new matching assessment is known.
+
+| Scale / candidate | Reference moves recognised | Median delay (days) | Median signed move already travelled (pips) | Opposing transitions | Elapsed calendar time aligned |
+|---|---:|---:|---:|---:|---:|
+| Weekly sequence candidate | 8/13 | 30.17 | 538.58 | 2 | 35.9% |
+| Native C1 weekly | 0/13 | — | — | 0 | 0% |
+| Daily sequence candidate | 9/13 | 24.33 | 349.10 | 8 | 37.7% |
+| Native C1 daily | 6/13 | 15.67 | 539.30 | 0 | 51.6% |
+
+The daily candidate recognises more movements but is less stable and aligned less often. Weekly recognition coverage is improved over a wholly unresolved comparator, but it is much too slow if used to determine individual H4 leg directions. Weekly dominant structure should be judged against genuinely weekly trends; it must not be tuned to follow every H4 leg. **Neither is accepted as a demonstrated replacement**; these retrospective labels are not independent weekly/daily ground truth, and the approved criteria are not met. Preserve existing provider choices and do not deploy either candidate yet. The intended use is context, never an admission veto. No profit calculations or trade replay.
+
+Real bid/ask quote feed with existing broker boundaries: 1,338,982 archive rows read, 332,584 usable watcher quotes on 5–9 January 2026. 5,221 M5, 437 H1, 114 H4, 23 D1 and 3 weekly completed observations, including 9 partial H1, 10 partial H4, 8 partial D1 and 3 partial weekly. No higher confirmed direction changed on a quote. 648/1,164 both-known M5 observations had opposing H4/H1 directions. Short bid/ask warm-up cannot establish weekly or daily direction; no mid OHLC warm-up mixed into the quote test. 19 quote discontinuities explicitly marked. These tests establish the actual callback/data contract, not market-recognition accuracy.
+
+## Next delivery step (not a new investigation)
+Use the server's exact current research worktree, market-hours store, available long bid/ask warm-up and completed weekly/daily candles. Plug in selected providers, preserve gap/availability status and original event timing; validate weekly vs independently frozen weekly reference periods and daily vs daily structure before selecting a rule, using agreed measures. Then use the already built scenario contract for the approved STP sequential movement functional tests, with concrete expected paths and actual observed events. No account or production action. Existing queued work, previous STP approvals and EMA Pullback remain unchanged.
