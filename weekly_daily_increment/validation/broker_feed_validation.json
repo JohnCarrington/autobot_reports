@@ -1,0 +1,77 @@
+{
+  "counts": {
+    "read": 1338982,
+    "5m": 5221,
+    "1h": 437,
+    "1d": 23,
+    "4h": 114,
+    "gaps": 19,
+    "1w": 3,
+    "out_of_market": 8657,
+    "quotes_watcher": 332584,
+    "h4_h1_both_known": 1164,
+    "h4_h1_opposed": 648
+  },
+  "bar_quality": {
+    "('1h', 'complete')": 428,
+    "('1d', 'partial')": 8,
+    "('4h', 'partial')": 10,
+    "('4h', 'complete')": 104,
+    "('1d', 'complete')": 15,
+    "('1w', 'partial')": 3,
+    "('1h', 'partial')": 9
+  },
+  "quote_events": {
+    "('5m', 'extension')": 1297,
+    "('1h', 'protection_breach_observed')": 46,
+    "('1h', 'protection_reclaim_observed')": 45,
+    "('1h', 'extension')": 524,
+    "('4h', 'extension')": 94,
+    "('5m', 'protection_breach_observed')": 19,
+    "('5m', 'protection_reclaim_observed')": 17
+  },
+  "examples": [
+    {
+      "time": "2026-01-07T11:00:00.038000+00:00",
+      "h4": "up",
+      "h1": "down"
+    },
+    {
+      "time": "2026-01-07T11:05:00.204000+00:00",
+      "h4": "up",
+      "h1": "down"
+    },
+    {
+      "time": "2026-01-07T11:10:00.455000+00:00",
+      "h4": "up",
+      "h1": "down"
+    },
+    {
+      "time": "2026-01-07T11:15:00.138000+00:00",
+      "h4": "up",
+      "h1": "down"
+    }
+  ],
+  "final": {
+    "1w": {
+      "direction": "unresolved",
+      "source": "Williams-W1/planner-sequence (research)"
+    },
+    "1d": {
+      "direction": "unresolved",
+      "source": "planner/D1"
+    },
+    "4h": {
+      "direction": "up",
+      "source": "C1-confirmed/C2-warning"
+    },
+    "1h": {
+      "direction": "down",
+      "source": "C1-confirmed/C2-warning"
+    },
+    "5m": {
+      "direction": "down",
+      "source": "C1-confirmed/C2-warning"
+    }
+  }
+}
