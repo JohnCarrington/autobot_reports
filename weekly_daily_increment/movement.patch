@@ -1,0 +1,37 @@
+--- a/movement.py
++++ b/movement.py
+@@ -55,6 +55,7 @@
+     invalidates_previous: bool = False
+     swing_high: Reference | None = None
+     swing_low: Reference | None = None
++    confirmed_at: datetime | None = None  # source-confirmed direction, not publication time
+     # Source-confirmed new opposing swing sequence, not a mere price breach.
+     # Can also re-establish a direction following a confirmed invalidation.
+ 
+@@ -62,6 +63,8 @@
+         dt(self.asof)
+         if self.timeframe not in ALL_TF or self.direction not in ("up","down","mixed","unknown","range") or not self.source:
+             raise ValueError("invalid structure")
++        if self.confirmed_at is not None and dt(self.confirmed_at)>self.asof:
++            raise ValueError("future structural confirmation")
+         for r in (self.origin, self.protected, self.upper, self.lower, self.swing_high, self.swing_low):
+             if r is not None and r.known > self.asof:
+                 raise ValueError("future reference")
+@@ -76,7 +79,7 @@
+ 
+     def signature(self):
+         return (self.direction, self.source, self.origin, self.protected,
+-                self.upper, self.lower, self.invalidates_previous, self.swing_high, self.swing_low)
++                self.upper, self.lower, self.invalidates_previous, self.swing_high, self.swing_low, self.confirmed_at)
+ 
+ 
+ @dataclass(frozen=True)
+@@ -142,7 +145,7 @@
+                 # Do not treat an invalidation plus the old direction as a renewal.
+                 fresh_after_invalidation = (
+                     not self.leg or not self.leg.invalidated or
+-                    max(fact.origin.known, fact.protected.known) > self.leg.invalidated_at
++                    max(fact.origin.known, fact.protected.known, fact.confirmed_at or fact.origin.known) > self.leg.invalidated_at
+                 )
+                 # An authoritative same-instant break AND a newly demonstrated
+                 # opposite structure may arrive in one source update.
