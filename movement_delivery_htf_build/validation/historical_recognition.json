@@ -1,0 +1,2006 @@
+{
+  "development": {
+    "input_sha256": "b93c24dfc09ce19bdefc63ba18faa0eadf703e47e62778603108823fe0b0821c",
+    "archive_bars": 3472,
+    "h4_native_state_pivot_f1_f2_parity": true,
+    "c2_warning_parity": true,
+    "prefix_checks": 2,
+    "timeframe_context": {
+      "1w": {
+        "bars": 111,
+        "known": 0,
+        "pivots": {
+          "1": 41,
+          "2": 8,
+          "3": 2
+        },
+        "F1": 5,
+        "F2": 0,
+        "states": [],
+        "warnings": 3,
+        "restorations": 0
+      },
+      "1d": {
+        "bars": 675,
+        "known": 511,
+        "pivots": {
+          "1": 185,
+          "2": 47,
+          "3": 10
+        },
+        "F1": 36,
+        "F2": 13,
+        "states": [
+          {
+            "time": "2024-07-12 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2024-04-23 00:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-11-01 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-27 00:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-02-14 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-14 00:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 16,
+        "restorations": 0
+      },
+      "4h": {
+        "bars": 3472,
+        "known": 3325,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 60,
+        "states": [
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-05-06 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-10 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-10-22 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-12-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-12-20 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-02-05 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-07-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-02-05 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 72,
+        "restorations": 2
+      }
+    },
+    "relation": {
+      "daily_h4_both_known": 2620,
+      "daily_h4_opposed": 935,
+      "opposed_examples": [
+        {
+          "time": "2024-07-29T08:00:00+00:00",
+          "daily": "up",
+          "h4": "down"
+        },
+        {
+          "time": "2024-07-29T12:00:00+00:00",
+          "daily": "up",
+          "h4": "down"
+        },
+        {
+          "time": "2024-07-29T16:00:00+00:00",
+          "daily": "up",
+          "h4": "down"
+        }
+      ],
+      "swing_sequence_counts": {
+        "('4h', 'W1', 'unknown')": 16,
+        "('4h', 'W2', 'unknown')": 109,
+        "('4h', 'W3', 'unknown')": 218,
+        "('1d', 'W1', 'unknown')": 20,
+        "('1d', 'W2', 'unknown')": 69,
+        "('1d', 'W3', 'unknown')": 278,
+        "('4h', 'W1', 'mixed')": 1417,
+        "('4h', 'W1', 'down')": 1017,
+        "('4h', 'W1', 'up')": 1022,
+        "('1w', 'W1', 'unknown')": 10,
+        "('1w', 'W2', 'unknown')": 57,
+        "('1w', 'W3', 'unknown')": 111,
+        "('4h', 'W2', 'mixed')": 1349,
+        "('1d', 'W1', 'mixed')": 224,
+        "('4h', 'W2', 'down')": 983,
+        "('1d', 'W1', 'down')": 191,
+        "('4h', 'W2', 'up')": 1031,
+        "('1d', 'W1', 'up')": 240,
+        "('4h', 'W3', 'down')": 719,
+        "('4h', 'W3', 'mixed')": 1331,
+        "('4h', 'W3', 'up')": 1204,
+        "('1d', 'W2', 'up')": 272,
+        "('1w', 'W1', 'mixed')": 29,
+        "('1d', 'W2', 'mixed')": 231,
+        "('1w', 'W1', 'down')": 19,
+        "('1d', 'W2', 'down')": 103,
+        "('1w', 'W1', 'up')": 53,
+        "('1d', 'W3', 'up')": 239,
+        "('1d', 'W3', 'mixed')": 108,
+        "('1w', 'W2', 'mixed')": 31,
+        "('1w', 'W2', 'up')": 10,
+        "('1w', 'W2', 'down')": 13,
+        "('1d', 'W3', 'down')": 50
+      }
+    },
+    "comparison": {
+      "C1": {
+        "bars": 3472,
+        "known": 3325,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 60,
+        "states": [
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-05-06 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-07-10 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-10-22 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-12-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-12-20 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-02-05 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-07-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-02-05 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 2
+      },
+      "C2": {
+        "bars": 3472,
+        "known": 3377,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 72,
+        "states": [
+          {
+            "time": "2024-01-23 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-17 08:00:00+00:00",
+            "origin_value": "12596.3",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-04-04 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-02 08:00:00+00:00",
+            "origin_value": "12539.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-04-11 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-04-29 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-07-03 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-10-07 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-11-29 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": null
+          },
+          {
+            "time": "2024-12-19 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-12-06 16:00:00+00:00",
+            "origin_value": "12811.0",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-01-24 04:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-02-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-02-26 20:00:00+00:00",
+            "origin_value": "12715.3",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-03-04 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-06-18 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-06-13 04:00:00+00:00",
+            "origin_value": "13632.0",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-06-25 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-07-14 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-08-11 04:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-08-20 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-14 12:00:00+00:00",
+            "origin_value": "13594.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": null
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-02-02 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 5
+      },
+      "C3-S": {
+        "bars": 3472,
+        "known": 3377,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 60,
+        "states": [
+          {
+            "time": "2024-01-23 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-17 08:00:00+00:00",
+            "origin_value": "12596.3",
+            "confirmation_route": "C2_initial"
+          },
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-04-04 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-02 08:00:00+00:00",
+            "origin_value": "12539.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-04-11 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2024-05-06 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-03 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2024-10-16 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-12-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-12-19 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-12-06 16:00:00+00:00",
+            "origin_value": "12811.0",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-02-05 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-07-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-08-11 04:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-09-02 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-14 12:00:00+00:00",
+            "origin_value": "13594.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-02-05 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 72,
+        "restorations": 3
+      },
+      "C3-E": {
+        "bars": 3472,
+        "known": 3377,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 60,
+        "states": [
+          {
+            "time": "2024-01-23 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-17 08:00:00+00:00",
+            "origin_value": "12596.3",
+            "confirmation_route": "C2_initial"
+          },
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-04-04 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-02 08:00:00+00:00",
+            "origin_value": "12539.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-04-11 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2024-04-29 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-03 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2024-10-07 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-11-29 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-12-19 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-12-06 16:00:00+00:00",
+            "origin_value": "12811.0",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-01-24 04:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-07-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-08-11 04:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-08-20 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-14 12:00:00+00:00",
+            "origin_value": "13594.5",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-02-02 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": "protected_C2"
+          }
+        ],
+        "warnings": 72,
+        "restorations": 3
+      },
+      "C3-M": {
+        "bars": 3472,
+        "known": 3377,
+        "pivots": {
+          "1": 980,
+          "2": 269,
+          "3": 68
+        },
+        "F1": 169,
+        "F2": 60,
+        "states": [
+          {
+            "time": "2024-01-23 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2024-01-17 08:00:00+00:00",
+            "origin_value": "12596.3",
+            "confirmation_route": "C2_initial"
+          },
+          {
+            "time": "2024-02-02 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-01-24 16:00:00+00:00",
+            "origin_value": "12774.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-05 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-02-05 16:00:00+00:00",
+            "origin_value": "12518.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-03-21 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-03-08 16:00:00+00:00",
+            "origin_value": "12893.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-04-29 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-04-22 16:00:00+00:00",
+            "origin_value": "12299.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-06-27 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-12 16:00:00+00:00",
+            "origin_value": "12860.4",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-10 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-06-27 04:00:00+00:00",
+            "origin_value": "12612.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-07-29 08:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-07-17 12:00:00+00:00",
+            "origin_value": "13044.3",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-08-16 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-03 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-08-28 00:00:00+00:00",
+            "origin_value": "13265.7",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2024-09-19 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-08-08 12:00:00+00:00",
+            "origin_value": "12664.8",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2024-10-07 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-11-29 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2024-11-22 12:00:00+00:00",
+            "origin_value": "12486.9",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2024-12-20 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2024-09-26 16:00:00+00:00",
+            "origin_value": "13434.1",
+            "confirmation_route": "C1_restoration"
+          },
+          {
+            "time": "2025-01-24 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-01-13 16:00:00+00:00",
+            "origin_value": "12099.2",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2025-07-28 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-07-01 12:00:00+00:00",
+            "origin_value": "13788.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-09-15 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-08-01 16:00:00+00:00",
+            "origin_value": "13141.0",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-09-24 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-09-17 20:00:00+00:00",
+            "origin_value": "13726.1",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2025-12-03 12:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2025-11-05 00:00:00+00:00",
+            "origin_value": "13009.8",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-02-02 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-01-27 16:00:00+00:00",
+            "origin_value": "13869.25",
+            "confirmation_route": "protected_C2"
+          }
+        ],
+        "warnings": 72,
+        "restorations": 2
+      }
+    },
+    "reference_metrics": {
+      "C1": {
+        "labelled": 3380,
+        "direction_agreement_pct": 60.09,
+        "exact_matches": 12,
+        "reference_count": 13,
+        "median_delay_days": 18.33,
+        "other_noninitial_states": 6
+      },
+      "C2": {
+        "labelled": 3380,
+        "direction_agreement_pct": 66.33,
+        "exact_matches": 12,
+        "reference_count": 13,
+        "median_delay_days": 10.67,
+        "other_noninitial_states": 15
+      },
+      "C3-S": {
+        "labelled": 3380,
+        "direction_agreement_pct": 64.02,
+        "exact_matches": 12,
+        "reference_count": 13,
+        "median_delay_days": 13.42,
+        "other_noninitial_states": 11
+      },
+      "C3-E": {
+        "labelled": 3380,
+        "direction_agreement_pct": 65.77,
+        "exact_matches": 12,
+        "reference_count": 13,
+        "median_delay_days": 10.67,
+        "other_noninitial_states": 11
+      },
+      "C3-M": {
+        "labelled": 3380,
+        "direction_agreement_pct": 64.11,
+        "exact_matches": 12,
+        "reference_count": 13,
+        "median_delay_days": 11.33,
+        "other_noninitial_states": 7
+      }
+    },
+    "original_fixture_state_parity": true
+  },
+  "later": {
+    "input_sha256": "d787d94486c4844466948e2a8826fa59fd740b096973ad4a681e3ce53f781b51",
+    "archive_bars": 813,
+    "h4_native_state_pivot_f1_f2_parity": true,
+    "c2_warning_parity": true,
+    "prefix_checks": 2,
+    "timeframe_context": {
+      "1w": {
+        "bars": 26,
+        "known": 0,
+        "pivots": {
+          "1": 10,
+          "2": 2
+        },
+        "F1": 2,
+        "F2": 0,
+        "states": [],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "1d": {
+        "bars": 159,
+        "known": 97,
+        "pivots": {
+          "1": 49,
+          "2": 11,
+          "3": 3
+        },
+        "F1": 9,
+        "F2": 2,
+        "states": [
+          {
+            "time": "2026-06-06 00:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-05-02 00:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-08-20 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-25 00:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 4,
+        "restorations": 0
+      },
+      "4h": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 15,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-07-09 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-09-15 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 17,
+        "restorations": 0
+      }
+    },
+    "relation": {
+      "daily_h4_both_known": 495,
+      "daily_h4_opposed": 236,
+      "opposed_examples": [
+        {
+          "time": "2026-07-09T08:00:00+00:00",
+          "daily": "down",
+          "h4": "up"
+        },
+        {
+          "time": "2026-07-09T12:00:00+00:00",
+          "daily": "down",
+          "h4": "up"
+        },
+        {
+          "time": "2026-07-09T16:00:00+00:00",
+          "daily": "down",
+          "h4": "up"
+        }
+      ],
+      "swing_sequence_counts": {
+        "('4h', 'W1', 'unknown')": 37,
+        "('4h', 'W2', 'unknown')": 77,
+        "('4h', 'W3', 'unknown')": 293,
+        "('1d', 'W1', 'unknown')": 24,
+        "('1d', 'W2', 'unknown')": 56,
+        "('1d', 'W3', 'unknown')": 159,
+        "('4h', 'W1', 'down')": 285,
+        "('4h', 'W1', 'mixed')": 294,
+        "('4h', 'W1', 'up')": 197,
+        "('1w', 'W1', 'unknown')": 13,
+        "('1w', 'W2', 'unknown')": 26,
+        "('1w', 'W3', 'unknown')": 26,
+        "('4h', 'W2', 'mixed')": 297,
+        "('4h', 'W2', 'up')": 231,
+        "('1d', 'W1', 'up')": 37,
+        "('1d', 'W1', 'mixed')": 51,
+        "('1d', 'W1', 'down')": 47,
+        "('4h', 'W2', 'down')": 208,
+        "('1d', 'W2', 'down')": 53,
+        "('4h', 'W3', 'down')": 253,
+        "('1w', 'W1', 'down')": 3,
+        "('1w', 'W1', 'mixed')": 4,
+        "('4h', 'W3', 'mixed')": 7,
+        "('4h', 'W3', 'up')": 260,
+        "('1d', 'W2', 'mixed')": 12,
+        "('1d', 'W2', 'up')": 38,
+        "('1w', 'W1', 'up')": 6
+      }
+    },
+    "comparison": {
+      "C1": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 15,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-07-09 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-09-15 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "C2": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 17,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-05-05 04:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-05-11 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-04 20:00:00+00:00",
+            "origin_value": "13512.85",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "origin invalidation: restore prior trend",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-07-06 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-07-27 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-15 20:00:00+00:00",
+            "origin_value": "13558.35",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-08-01 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-28 12:00:00+00:00",
+            "origin_value": "13273.35",
+            "confirmation_route": null
+          },
+          {
+            "time": "2026-08-28 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 1
+      },
+      "C3-S": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 15,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-07-09 08:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-07-27 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-15 20:00:00+00:00",
+            "origin_value": "13558.35",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2026-08-10 16:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-28 12:00:00+00:00",
+            "origin_value": "13273.35",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-09-01 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": "protected_C2"
+          }
+        ],
+        "warnings": 17,
+        "restorations": 0
+      },
+      "C3-E": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 15,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-07-06 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2026-07-27 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-15 20:00:00+00:00",
+            "origin_value": "13558.35",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2026-08-01 00:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-07-28 12:00:00+00:00",
+            "origin_value": "13273.35",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2026-08-28 16:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": "protected_C2"
+          }
+        ],
+        "warnings": 17,
+        "restorations": 0
+      },
+      "C3-M": {
+        "bars": 813,
+        "known": 719,
+        "pivots": {
+          "1": 212,
+          "2": 59,
+          "3": 11
+        },
+        "F1": 36,
+        "F2": 15,
+        "states": [
+          {
+            "time": "2026-04-13 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "initial observation",
+            "campaign_origin": "2026-03-31 04:00:00+00:00",
+            "origin_value": "13158.5",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-05-13 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-05-01 16:00:00+00:00",
+            "origin_value": "13657.65",
+            "confirmation_route": "C1_strong"
+          },
+          {
+            "time": "2026-07-06 20:00:00+00:00",
+            "new_direction": "UP",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-06-24 16:00:00+00:00",
+            "origin_value": "13140.35",
+            "confirmation_route": "protected_C2"
+          },
+          {
+            "time": "2026-09-15 20:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "opposite structure",
+            "campaign_origin": "2026-08-21 12:00:00+00:00",
+            "origin_value": "13675.95",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 17,
+        "restorations": 0
+      }
+    },
+    "reference_metrics": {
+      "C1": {
+        "labelled": 768,
+        "direction_agreement_pct": 68.1,
+        "exact_matches": 3,
+        "reference_count": 4,
+        "median_delay_days": 14.67,
+        "other_noninitial_states": 1
+      },
+      "C2": {
+        "labelled": 768,
+        "direction_agreement_pct": 73.05,
+        "exact_matches": 4,
+        "reference_count": 4,
+        "median_delay_days": 9.67,
+        "other_noninitial_states": 4
+      },
+      "C3-S": {
+        "labelled": 768,
+        "direction_agreement_pct": 68.23,
+        "exact_matches": 3,
+        "reference_count": 4,
+        "median_delay_days": 13.67,
+        "other_noninitial_states": 3
+      },
+      "C3-E": {
+        "labelled": 768,
+        "direction_agreement_pct": 76.69,
+        "exact_matches": 3,
+        "reference_count": 4,
+        "median_delay_days": 12.17,
+        "other_noninitial_states": 3
+      },
+      "C3-M": {
+        "labelled": 768,
+        "direction_agreement_pct": 70.05,
+        "exact_matches": 3,
+        "reference_count": 4,
+        "median_delay_days": 13.67,
+        "other_noninitial_states": 1
+      }
+    },
+    "original_fixture_state_parity": true
+  },
+  "november_mid": {
+    "input_sha256": "f15f0112acf1d69b774dbf134f822a0c95d5002beb89af0343a7a20f20e58f7d",
+    "archive_bars": 114,
+    "h4_native_state_pivot_f1_f2_parity": true,
+    "c2_warning_parity": true,
+    "prefix_checks": 2,
+    "timeframe_context": {
+      "1w": {
+        "bars": 2,
+        "known": 0,
+        "pivots": {},
+        "F1": 0,
+        "F2": 0,
+        "states": [],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "1d": {
+        "bars": 20,
+        "known": 0,
+        "pivots": {
+          "1": 3
+        },
+        "F1": 0,
+        "F2": 0,
+        "states": [],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "4h": {
+        "bars": 114,
+        "known": 7,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-18 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": "C1_strong"
+          }
+        ],
+        "warnings": 1,
+        "restorations": 0
+      }
+    },
+    "relation": {
+      "daily_h4_both_known": 0,
+      "daily_h4_opposed": 0,
+      "opposed_examples": [],
+      "swing_sequence_counts": {
+        "('4h', 'W1', 'unknown')": 10,
+        "('4h', 'W2', 'unknown')": 111,
+        "('4h', 'W3', 'unknown')": 114,
+        "('4h', 'W1', 'down')": 71,
+        "('1d', 'W1', 'unknown')": 20,
+        "('1d', 'W2', 'unknown')": 20,
+        "('1d', 'W3', 'unknown')": 20,
+        "('4h', 'W1', 'mixed')": 9,
+        "('4h', 'W1', 'up')": 24,
+        "('1w', 'W1', 'unknown')": 2,
+        "('1w', 'W2', 'unknown')": 2,
+        "('1w', 'W3', 'unknown')": 2,
+        "('4h', 'W2', 'down')": 3
+      }
+    },
+    "comparison": {
+      "C1": {
+        "bars": 114,
+        "known": 7,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-18 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "C2": {
+        "bars": 114,
+        "known": 38,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-11 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": null
+          }
+        ],
+        "warnings": 0,
+        "restorations": 0
+      },
+      "C3-S": {
+        "bars": 114,
+        "known": 38,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-11 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": "C2_initial"
+          }
+        ],
+        "warnings": 1,
+        "restorations": 0
+      },
+      "C3-E": {
+        "bars": 114,
+        "known": 38,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-11 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": "C2_initial"
+          }
+        ],
+        "warnings": 1,
+        "restorations": 0
+      },
+      "C3-M": {
+        "bars": 114,
+        "known": 38,
+        "pivots": {
+          "1": 29,
+          "2": 4
+        },
+        "F1": 3,
+        "F2": 1,
+        "states": [
+          {
+            "time": "2026-11-11 12:00:00+00:00",
+            "new_direction": "DOWN",
+            "reason": "initial observation",
+            "campaign_origin": "2026-11-04 16:00:00+00:00",
+            "origin_value": "13504.35",
+            "confirmation_route": "C2_initial"
+          }
+        ],
+        "warnings": 1,
+        "restorations": 0
+      }
+    }
+  }
+}
