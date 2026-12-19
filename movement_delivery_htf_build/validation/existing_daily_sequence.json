@@ -1,0 +1,32 @@
+{
+  "development": {
+    "bars": 675,
+    "swing_count": 115,
+    "sequence_counts": {
+      "unknown": 23,
+      "mixed": 274,
+      "down": 185,
+      "up": 193
+    },
+    "prefix_checks": 2
+  },
+  "later": {
+    "bars": 159,
+    "swing_count": 23,
+    "sequence_counts": {
+      "unknown": 38,
+      "up": 45,
+      "mixed": 49,
+      "down": 27
+    },
+    "prefix_checks": 2
+  },
+  "november_mid": {
+    "bars": 20,
+    "swing_count": 1,
+    "sequence_counts": {
+      "unknown": 20
+    },
+    "prefix_checks": 2
+  }
+}
