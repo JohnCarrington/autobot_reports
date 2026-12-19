@@ -54,7 +54,7 @@ The new standard-library `SwingLedger` is a direct extraction of C1's strict mot
 Local verification:
 - Six tests pass. All 1,599 H4 rank promotions (formation, side, price, rank, confirmation and neighbours) exactly match the original deterministic C1 fixtures.
 - Live incremental observer matches independent batch hierarchy on all eight test series (two H4, two UTC daily, two UTC weekly, H1 and M5).
-- 32 prefix comparisons passed, covering the eight Williams series and existing baseline where defined. The existing known-time comparator also agrees across each applicable tested prefix.
+- 31 Williams prefix checks and 20 existing-rule prefix checks passed. One quarter-prefix of the short later weekly series had fewer than ten bars and was skipped. The existing known-time comparator agrees across each applicable tested prefix.
 - Prior C1's full 17 unit tests and 4,285-candle parity/65 restart checks passed separately.
 - No orders, strategy replays, P&L or production settings changes.
 
