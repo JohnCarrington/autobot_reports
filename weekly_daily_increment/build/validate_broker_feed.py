@@ -8,6 +8,7 @@ from decimal import Decimal as D
 from collections import Counter
 from broker_feed import BrokerFeed
 from protected_context import ProviderContext
+from hourly_range import HourlyRangeProvider
 from prices.model import Candle,Tick,build_from
 from prices.calendar import Boundaries,MarketHours
 from planner import structure
@@ -16,7 +17,7 @@ ROOT=Path(sys.argv[1]); OUT=Path(__file__).resolve().parents[1]/"validation"
 TF=("1w","1d","4h","1h","5m");WARM_END="2026-01-05";UTC=timezone.utc
 def main():
     settings,_=cfg();hours=MarketHours(settings.market_hours);bounds=Boundaries(settings.candles,hours)
-    c=ProviderContext(settings.market.points_per_pip,settings,structure);f=BrokerFeed(c,bounds)
+    c=ProviderContext(settings.market.points_per_pip,settings,structure);f=BrokerFeed(c,bounds);range_provider=HourlyRangeProvider(c,settings)
     groups={};current=None;counts=Counter();events=Counter();coverage=Counter();examples=[]
     cached={};last=None;old_m5=None
     def close_m5(t):
@@ -29,6 +30,7 @@ def main():
                 (a,b),parts=groups.pop(tf)
                 cb=build_from(tf,a,b,parts,bounds.expected_parts(a,b))
                 f.completed_candle(cb,t);counts[tf]+=1
+                if tf=="1h":range_provider.received_hourly(cb)
                 coverage[(tf,"complete" if cb.parts==cb.expected_parts else "partial")]+=1
             if tf not in groups:groups[tf]=(key,[])
             groups[tf][1].append(m)
@@ -40,7 +42,9 @@ def main():
                 (a,b),parts=groups.pop(tf)
                 cb=build_from(tf,a,b,parts,bounds.expected_parts(a,b))
                 f.completed_candle(cb,t);counts[tf]+=1
+                if tf=="1h":range_provider.received_hourly(cb)
                 coverage[(tf,"complete" if cb.parts==cb.expected_parts else "partial")]+=1
+        if range_provider.received_m5(m,t):counts["existing_h1_range_observations"]+=1
         if t.date().isoformat()<WARM_END:
             f.closed_price_observation(m,t)
         else:
