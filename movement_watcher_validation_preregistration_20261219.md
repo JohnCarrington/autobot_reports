@@ -64,3 +64,28 @@ live service records broker ticks as it always does; nothing is added to it).
 - Run after the fifth day closes, outside market hours, detached at lowest priority.
 
 Nothing here reaches the live bot.
+
+## Addendum C (frozen 19 Dec 2026, before any run on these weeks): vendor-price holdout
+
+The vendor candle store (`/opt/autobot/data/research/replay_stores/main`) holds 5-minute prices close to the broker's
+for Jan 2024 – 10 Nov 2026. It allows a larger unseen holdout than period A.
+- **Weeks, fixed by calendar rule:** the first complete Monday–Friday week of every month, Jan 2025 – Oct 2026 (22
+  weeks). Each runs Monday 00:00 – Friday 22:00 UTC.
+- 2026-03-02 has no stored data. It is reported as missing, **not replaced**, which leaves 21 weeks.
+- **Not used before for watcher recognition.** These weeks were not used by any movement-recognition study. Earlier
+  work on this store:
+  - the Williams comparison counted H4 swings over Jan 2024 – Feb 2026, but did not score the watcher;
+  - strategy replays used vendor weeks for trading results.
+- **Code:**
+  - the frozen `earlier_watch.py` (8b7f9292…) is unchanged;
+  - `run_vendor.py` (sha256 69c406f62be5f5ea…) only points the five-scale reader at the vendor store and passes
+    `--warm-days 7 --bars`.
+- **Bars only:** hold-time variants are not judged, as in A.
+- **Pass test:** the same three conditions as A, applied:
+  1. **pooled over the 21 weeks:**
+     - turns caught: the sum ≥ today's sum;
+     - share after a real turn: pooled share ≥ today's;
+     - delay: the median of the weekly median delays ≤ today's, in minutes and in pips;
+  2. **per week:** the number of weeks in which the candidate holds up, and the number in which it is worse on every
+     measure, both reported.
+- Every candidate is reported. Nothing is selected.
