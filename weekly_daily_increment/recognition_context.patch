@@ -1,0 +1,53 @@
+--- a/recognition_context.py
++++ b/recognition_context.py
+@@ -67,6 +67,7 @@
+         self.epoch = 0
+         self.trace = []  # structural events, not a second trading journal
+         self.last_observation = None
++        self.broker_calendar = False
+ 
+     def _clock(self, at):
+         at = utc(at)
+@@ -96,7 +97,7 @@
+         end, known_at = utc(end), utc(known_at)
+         if end > known_at:
+             raise ValueError("bar not yet closed")
+-        bar_type = c1.Bar if tf == "4h" else ScaleBar
++        bar_type = c1.Bar if tf == "4h" and not self.broker_calendar else ScaleBar
+         bar = bar_type(end, open, high, low, close, observed_count, True)
+         e = self.engines[tf]
+         if end in e.bar_index:
+@@ -110,6 +111,12 @@
+         rows = tuple({"timeframe": tf, "available_at": known_at.isoformat(),
+                       "epoch": self.epoch, **r} for r in events)
+         self.trace.extend(rows)
++        f = self._structural_fact(tf, known_at, e, bar, before)
++        self.movement.structure(f)
++        self._seed_extreme(tf, bar, before)
++        return rows
++
++    def _structural_fact(self, tf, known_at, e, bar, before):
+         campaign = e.campaign
+         if campaign is None:
+             f = Structure(tf, known_at, "unknown", "C1-confirmed/C2-warning")
+@@ -123,7 +130,11 @@
+                                       if e.ladders["high"][1] else None),
+                           swing_low=(self._reference(tf, e.ladders["low"][1][-1])
+                                      if e.ladders["low"][1] else None))
+-        self.movement.structure(f)
++        return f
++
++    def _seed_extreme(self, tf, bar, before):
++        e=self.engines[tf]
++        campaign=e.campaign
+         # Seed the existing watcher from the confirmed campaign's already
+         # observed extreme. Restoration recomputes that extreme in native C1.
+         # On same campaign, never overwrite a more extreme already seen tick.
+@@ -137,7 +148,6 @@
+                 leg.extreme = extreme
+                 leg.extreme_known = self.availability[tf][e.running]
+                 leg.retrace_to = bar.close
+-        return rows
+ 
+     def range_fact(self, tf, *, lower, upper, source, known_at):
+         """Accept an already established range from AutoBot's existing provider.
