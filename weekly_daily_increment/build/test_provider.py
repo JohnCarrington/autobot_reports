@@ -90,4 +90,24 @@ class TestBrokerFeed(unittest.TestCase):
         c=self.make("1d",T)
         with self.assertRaises(ValueError):self.f.completed_candle(c,c.end-timedelta(microseconds=1))
 
+
+class TestHourlyRange(unittest.TestCase):
+    def test_range_publication_and_clear(self):
+        from hourly_range import HourlyRangeProvider
+        from structure_watch.classify import RANGING,EST_UP
+        from types import SimpleNamespace
+        s,_=cfg();c=ProviderContext(1,s,structure);provider=HourlyRangeProvider(c,s)
+        # Reuse unchanged HourlyClassifier step interface; deterministic
+        # contract fixture for publication, then actual archive replay checks
+        # the real provider's behaviour.
+        rows=iter([SimpleNamespace(state=RANGING,lower=D(90),upper=D(110)),
+                   SimpleNamespace(state=EST_UP,lower=D(90),upper=D(110))])
+        provider.classifier.step_hourly=lambda *a:next(rows)
+        for i,want in enumerate((True,False)):
+            t=T+timedelta(minutes=5*i)
+            bar=Candle("5m",t,t+timedelta(minutes=5),*[D(100)]*8)
+            self.assertEqual(provider.received_m5(bar,bar.end),want)
+            self.assertEqual("1h" in c.ranges,want)
+            self.assertEqual(c.engines["1h"].direction,"UNKNOWN")
+
 if __name__=="__main__":unittest.main()
