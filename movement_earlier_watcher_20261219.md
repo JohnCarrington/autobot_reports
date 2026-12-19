@@ -21,7 +21,7 @@ has been chosen.
   - Counting the moment price touches the latest swing: 10 min / 4.9 pips, with 16 false signals (91% after a real
     turn).
   - A 23.6% pull-back from the leg's extreme, counted on touch: 5 min / 4.0 pips, but 42% of its signals were false.
-  - That trade-off is your choice; the ranges are in §4.
+  - That trade-off is your choice; the ranges are in §3.
 - **1-hour frame:** the latest-swing variants are *later*, not earlier (100–200 min), because hourly swing points
   need further hourly bars to confirm.
   - Counting a break of today's reference on touch or after 60 s, instead of at the 5-minute close, takes the median
