@@ -135,3 +135,63 @@ Functional correctness first, economic performance second. Agree objective (cost
 Pull this roadmap and first increment. Continue in the existing isolated movement worktree as soon as safe relative to the approved queue; make the first source changes and run targeted tests now. Do not wait for another conceptual audit, or seek permission again for the agreed development work. Resolve exact rule ambiguities only when a material new decision is actually needed. Do not run heavy jobs in the live market or interrupt existing verification. Keep existing STP sequencing and A–C deployment commitments.
 
 Report the actual commit/worktree, source changes, tests (passing and failing), real-record examples and elapsed results. Identify what is working and what is not; disclose missing source or data. No claims of improved performance from mechanical tests. Report the first integrated result before expanding the roadmap. No production edits or restart, no P&L replay and no new rule activation under this instruction.
+
+## 6. Owner correction of direction, 20 December 2026, and programme status
+
+### 6.1 The instruction
+
+> "We are not replacing Market Analyser's restrictions with Market Intelligence's restrictions."
+
+The agreed architecture (owner, 20 Dec):
+1. **Higher-timeframe Market Intelligence** establishes the weekly and daily dominant trends, H4 and H1 structure, significant swings, protected trends, corrections, exhaustion, reversals and potential destinations.
+2. **The Price Movement Analyser (PMA)** replaces NMS. It continuously watches actual price behaviour using ticks and M5 structure, and determines whether price is behaving as expected for the proposed trade.
+3. **Each strategy** retains its original purpose, setup, entry and management methodology. The structural context and the PMA support the strategy's particular opportunity.
+4. **Market Analyser** is ultimately removed as a trading authority.
+
+Price movement at different timeframes must be distinguished:
+- An H1 correction within a daily uptrend is a potentially tradeable movement.
+- An orderly directional movement within an hourly range can also be tradeable.
+
+There is no universal higher-timeframe directional restriction. There are no additional gates, filters, thresholds, restrictions or management changes without approval. Existing approved safety controls and admission corrections A–C stay until their specific replacement is demonstrated and authorised.
+
+Each strategy is demonstrated end to end: original opportunity → structural context → actual price behaviour → strategy trigger → execution → management. Functionality that has passed independent validation is reported separately from functionality that has not.
+
+### 6.2 Priority order (this session owns the integrated recovery programme)
+
+1. **Complete the higher-timeframe assessment.**
+   - Integrate the 19 Dec higher-timeframe packages into the research worktree as one module set, not a competing copy:
+     - `movement_delivery_htf_build`: C1/C2/C3 and recognition_context;
+     - `weekly_daily_increment`: protected_context, broker_feed, hourly_range and expectation.
+   - Reconcile them with Build 1's five-scale observer (`htf_context.py`).
+   - Wire them to the server's real candle and tick stores.
+   - Validate weekly against weekly and daily against daily, on the agreed measures, using independent periods.
+2. **Build the PMA.**
+   - The scenario evidence contract: for a proposed trade, the expected path and the observed events (progress, deterioration, failed extension, reclaim, resumption, consolidation, emerging opposite move), from ticks and M5 structure, as supporting, contradicting or unresolved.
+   - It builds on `expectation.py` and the frozen price watcher (`earlier_watch.py`).
+   - It continues while tick validation B is pending (about 26 Dec). Until then the tick part is labelled "not independently validated".
+3. **Integrate with the strategies.**
+   - One strategy at a time, as a research trace first.
+   - Any use of the context or PMA to authorise a trade is a specific rule, brought to the owner for that strategy.
+
+### 6.3 The existing builds are intermediate increments, reviewed against this architecture
+
+| Strategy | Build (branch, commit) | Status against the architecture | Next step |
+|---|---|---|---|
+| STP | sequential Build 2, `stp-sequential-movement-20261219` 73d126d (verified f0e6f15) | Keep. It is the approved sequential movement design | Demonstrate how the PMA supports its decisions (roadmap Build 2 variant C) on its own projected path |
+| Breakout | `breakout-hourly-range-20261220` dade8a8, persistence 2 (owner approved) | Keep. It recognises expansion beyond the structural hourly boundary | Add PMA evidence of actual expansion versus a failed breakout |
+| Slow Grind | `slow-grind-hourly-structure-20261220` c74204f | **Superseded as a design.** It substitutes an hourly trend gate for the Market Analyser, which the owner has ruled out. It stays on its branch, off, and will not be proposed for activation | Recover the approved 8 Nov implementation (dc84a68). Its detector and settings are unchanged at e6e8fad. Express its "trend" premise (sustained orderly progress at its own scale) as PMA M5 evidence, with higher-timeframe context only |
+| Level Reversal | `level-reversal-recovery-20261220` 218322c, four switches, off | Keep. L1 removes the Market Analyser table, and the side check and own levels in a range are owner-approved. L2 (rule 3 reads the hourly direction) is owner-approved for this strategy only. RT-3 parity awaits the owner | Add PMA evidence of genuine rejection and movement away from the level |
+| Range Trade | design 8fcac09 | **Revised.** Option R1(a), "only in hourly RANGING", would be a higher-timeframe gate and is withdrawn | Recognise actual range rotation and rejection at the relevant boundary, at the range's own scale, with PMA evidence. R2/R3 and the other questions still stand |
+| Momentum, LSR | live tick methods | Keep their original tick methods | Add the relevant structural context only |
+| EMA Pullback | rebuilt methodology | Preserve | – |
+
+**Release candidate `rc/movement-led-20261220`.** It integrates STP, Breakout, Slow Grind c74204f and Level Reversal, every switch off. Its full regression suite started at 12:51 UTC on 20 Dec. Slow Grind c74204f stays in it, off, as a superseded increment, and will be reverted at the next material change. No deployment is proposed.
+
+Already validated:
+- the price watcher on 21 vendor weeks (validation C, cf5b345), at M5 and 1h, without being earlier at the close;
+- STP Build 2 on 7–18 Dec (f0e6f15).
+
+Not yet independently validated:
+- weekly and daily dominant direction (unresolved weekly since Nov);
+- the tick part of the watcher (validation B, about 26 Dec);
+- the PMA contract (not built yet).
