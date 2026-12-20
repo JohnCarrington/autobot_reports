@@ -1,5 +1,11 @@
 # Slow Grind recovery: build and demonstration (20 Dec 2026)
 
+> **Superseded as a design (owner, 20 Dec):** "Slow Grind: recover the approved 8 November implementation (dc84a68). Do not introduce a blanket correction refusal or simply substitute an hourly trend gate for Market Analyser." (Roadmap section 6.)
+>
+> The build below (c74204f) is exactly such a hourly trend gate. It stays on its branch, off, as an intermediate increment, and it will not be proposed for activation. The owner decisions in section 4 are withdrawn.
+>
+> The next step is to recover dc84a68. Its detector, stop and TP, lock, hours and one-at-a-time rule are all unchanged at e6e8fad. Its "trend" premise (sustained orderly progress) will be expressed as PMA evidence at its own scale, with higher-timeframe context only. The live state table and A stay until that replacement is demonstrated and authorised.
+
 Development only. Nothing was changed on the live bot, in `/opt/autobot` or in `.env`. There are no P&L figures; the only exit evidence is which of the trade's own stop (15) or TP (20) was touched first.
 
 ## 1. What was built

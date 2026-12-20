@@ -1,5 +1,13 @@
 # Range Trade recovery: trace and design for owner decision (20 Dec 2026)
 
+> **Revised (owner, 20 Dec):** "Range Trade: recognise actual range rotation and rejection at relevant boundaries." Also: "Do not impose a universal higher-timeframe directional restriction." (Roadmap section 6.)
+>
+> Option R1(a) below, "admitted only in hourly RANGING", would be a higher-timeframe gate. It is withdrawn. It would also refuse a local 5-minute rotation inside an hourly trend.
+>
+> The replacement keeps the range trade's own Bollinger setup and adds PMA evidence of rotation at the range's own scale, with the Market Intelligence range box and edges as context. A-2 and RT-2 stay until they are replaced.
+>
+> Questions R2, R3 and section 4 still stand. R3 (the emerging ladder's analyser key) and R2 (the level-rejection close) are part of the Market Analyser consumer register now being built.
+
 Research only. Nothing was changed on the live bot, in `/opt/autobot` or in `.env`. There are no P&L figures; the only exit evidence is which of a trade's own stop or TP was touched first.
 
 The evidence comes from three places:
