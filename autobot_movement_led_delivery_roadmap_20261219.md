@@ -206,4 +206,90 @@ What follows from it:
   - the two hourly-direction mappings in the release candidate's `strategies/common.py`;
   - Build 1's `htf_context.py`.
 - **The PMA verdict validates every strategy's opportunity**, EMA Pullback included. The verdict is supported, contradicted or unresolved, judged against that strategy's own premise. Each strategy's use of the verdict is proposed to the owner as that strategy's validation step. It replaces the Market Analyser state table only once demonstrated and authorised. Gates are never simply removed.
-- **The Market Analyser consumer register** covers admission, order-stage rules and trade management. For each dependency it records the replacement or removal (shared HTF context, PMA verdict, the strategy's own method, removal, or deliberately kept). The register is being built in `~/research/ma_consumer_map_20261220/`.
+- **The Market Analyser consumer register** covers admission, order-stage rules and trade management. For each dependency it records the replacement or removal (shared HTF context, PMA verdict, the strategy's own method, removal, or deliberately kept). The register is published as `market_analyser_consumer_register_20261220.md` (755657c, amended cd75ffc).
+
+## 7. Trading methodology: anticipate the movement first (owner, 20 Dec 2026)
+
+### 7.1 The owner's instruction
+
+> "AutoBot must identify prospective price movements rather than simply react to strategy patterns."
+
+The decision sequence, in the owner's words:
+1. "Establish weekly, daily, H4 and H1 market structure."
+2. "Anticipate the likely price movement, direction, destination and potential turning locations."
+3. "Incorporate relevant economic announcements and anticipated news direction into the assessment."
+4. "Identify a sensible prospective entry, structural invalidation, destination and available risk/reward."
+5. "Continuously assess actual price behaviour through PMA to establish whether the anticipated movement is materialising, continuing, failing or reversing."
+6. "Execute through the appropriate strategy using its original entry methodology."
+
+The roles:
+- Market Intelligence provides structural context.
+- The predictive machinery anticipates potential movements.
+- News intelligence contributes relevant fundamental context.
+- The PMA validates the expected price behaviour.
+- The strategies provide execution techniques.
+
+Further instructions from the owner:
+- "The objective is not to generate strategy signals and subsequently subject them to numerous admission checks. An isolated Bollinger bounce, EMA pattern or candle formation is not sufficient to establish a worthwhile trading opportunity."
+- Reuse existing AutoBot machinery. Create no additional planning or directional authority.
+- Keep the anticipated news direction separate from the actual price reaction. A forecast is not a guaranteed outcome.
+- Invent no risk/reward thresholds, filters or management changes without authorisation. Preserve original strategy methods and approved protections.
+- Demonstrate the whole sequence through STP first, then integrate the other active strategies.
+
+This section governs sections 1–6 wherever they conflict.
+
+### 7.2 Existing machinery for each step: implemented, disconnected, required
+
+| Step | Existing machinery to reuse (no new authority) | Implemented | Disconnected or missing | Required to complete |
+|---|---|---|---|---|
+| 1. Structure (W, D, H4, H1) | Higher-timeframe packages of 19 Dec (C1/C2/C3, Williams W1–W3 hierarchy, protected trends, weekly/daily providers, hourly range); `planner/structure.py` daily swings; Market Context hourly layer, journey, 4-hour journey; Build 1 five-scale observer | Live: STP planner structure; Market Context. Research: packages and Build 1 | Not one shared module. Weekly unresolved; weekly and daily not independently validated. Duplicates: Breakout's own hourly engine and two hourly mappings | One shared module (being integrated, `research/htf-integration-20261220`). Validation pre-registered. Duplicates retired onto it |
+| 2. Anticipated movement (direction, destination, turning locations) | The Structural Trade Planner: recommendations, zones, destinations, sequential movement (Build 2). STP projection R1–R6 (`planner/projection`: DeMark td, TDST, Fibonacci/AB=CD, reversal extent, credibility), live 17 Dec | Live: STP only | Available only to STP, because P6-D3 confines predictive use to C3. The other strategies do not see the anticipated movement | The planner's anticipated movement becomes the one shared prospective-movement record that every strategy reads (7.3). P6-D3 amended (7.4) |
+| 3. News | `news/calendar.py`: big/medium/small releases, no-trade windows, each big release's expected direction (forecast vs previous) and per-time direction. `day_news_direction` (used by rule 9 and the trend-day take profit) | Live: windows and expected direction | The planner records only the names of the day's big releases (`planner/assess.py`). The expected direction is not part of the anticipated movement. Nothing compares the forecast direction with the actual reaction | Attach the existing expected direction to the prospective-movement record, labelled as a forecast. The PMA observes the actual reaction separately (supporting or contradicting). No new news rule |
+| 4. Entry, invalidation, destination, risk/reward | STP plans: entry zone, structural invalidation (R2-b TDST stop with C1–C3), destination (R6), constant monetary risk (C4-b). Each strategy's own stop and target | Live: STP | Other strategies use their own fixed stop and target, with no link to an anticipated destination. Risk/reward is not recorded across strategies | Record entry, invalidation, destination and risk/reward on every opportunity from the existing calculations. No threshold unless the owner sets one |
+| 5. PMA | Frozen price watcher (validation C passed, M5); expectation contract; M5 foundation | Research | Being built (`research/pma-20261220`). The tick part is not independently validated until validation B (about 26 Dec) | The scenario verdict (materialising, continuing, failing, reversing) for each prospective movement, then per strategy |
+| 6. Execution through a strategy | The strategies' original entry methods. Precedent: `STP_AUTHORISES_ENTRIES` (Stage B, off since 8 Dec PD-03; it refused all level reversals in the R2 replay) | Live: the strategies act on their own patterns | A strategy's signal is not tied to an anticipated movement | Each strategy executes only as the technique for a prospective movement it belongs to, with the PMA verdict. A specific per-strategy rule for the owner, demonstrated end to end |
+
+### 7.3 One prospective-movement record, from the existing planner
+
+There is no new planner. The Structural Trade Planner already anticipates movements. Its output is extended into a shared read-only record:
+- direction;
+- origin;
+- entry zone;
+- structural invalidation;
+- destination and turning locations, with their provenance (structure, or which projection technique);
+- credibility;
+- the forecast news direction for the relevant releases;
+- risk/reward from the existing calculations.
+
+The PMA attaches its verdict to that record. A strategy's original trigger then executes it. STP is the first consumer, and the full sequence is demonstrated on 14–18 Dec. The other strategies follow one at a time.
+
+The record anticipates; it does not authorise. Any use of it in a strategy's decision is a per-strategy rule with its own switch, off if left out. The lesson from Stage B is recorded: a blanket "only inside an STP opportunity" rule refused nearly everything.
+
+### 7.4 P6-D3: the specific amendment proposed (for owner approval; live authorisation unchanged)
+
+Today the wording of 16 Dec stands: "no component other than C3 consumes these projections, and the architecture tests enforce this."
+
+Proposed amendment, to be added after the C3 exception:
+
+> **P6-D3 (amended, owner, [date]): prospective-movement record.** The Structural Trade Planner (C3) may publish its anticipated movements as a read-only prospective-movement record. This includes the turning locations, destinations, invalidations and credibility derived from the five named techniques (DeMark setup/countdown and risk levels, TDST, Fibonacci extension, AB=CD/equal leg, reversal extent).
+>
+> The active strategies other than STP may read that record only to attach their own opportunity to an anticipated movement, and to record its entry, invalidation, destination and risk/reward.
+>
+> Each strategy's use has its own switch, off if left out, and behaviour is identical with the switch off. It is recorded on every idea and trade it affects. It is approved per strategy on demonstrated evidence and judged on live DEMO.
+>
+> The analyser's market states, the Market Context, regime admission and regime management (C1/C2) remain excluded from predictive use. No new threshold, filter, stop, target or exit behaviour comes from this amendment.
+>
+> The architecture tests are amended to allow exactly this read-only record interface, and no other consumption of the projections.
+
+Until the owner approves this wording, non-STP strategies may read the record in research traces only.
+
+### 7.5 Order of delivery under 7.1
+
+1. Shared structure module (6.2 item 1).
+2. The prospective-movement record from the planner, with the news forecast attached.
+3. The PMA verdict on it.
+4. The STP end-to-end demonstration on 14–18 Dec.
+5. The other strategies, one at a time, each end to end, with its own rule for the owner. Breakout keeps persistence 2.
+6. The integrated release candidate and its full regression suite.
+
+No separate research programme. No deployment without separate approval.

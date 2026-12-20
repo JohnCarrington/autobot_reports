@@ -2,6 +2,20 @@
 
 19 December 2026 | Owner-agreed architecture | Research implementation direction, not a release authorisation
 
+> **Amended 20 Dec 2026 (owner): anticipate the movement first.** The functional sequence is:
+> 1. Weekly, daily, H4 and H1 structure.
+> 2. The anticipated movement: direction, destination and turning locations, from the existing planner and its projection techniques.
+> 3. Relevant news and its forecast direction. This is kept separate from the actual price reaction.
+> 4. Entry, structural invalidation, destination and risk/reward, from the existing calculations.
+> 5. The PMA's continuous verdict on whether the anticipated movement is materialising, continuing, failing or reversing.
+> 6. Execution by the appropriate strategy's original entry method.
+>
+> Market Intelligence gives the structure, the predictive machinery anticipates, news gives the fundamental context, the PMA validates and the strategies execute.
+>
+> Strategy signals are not generated first and then filtered: "An isolated Bollinger bounce, EMA pattern or candle formation is not sufficient to establish a worthwhile trading opportunity."
+>
+> The full specification is in the delivery roadmap, section 7: `autobot_movement_led_delivery_roadmap_20261219.md`. That section covers the implemented/disconnected inventory, the shared prospective-movement record and the proposed P6-D3 amendment. Where this brief is inconsistent with it, section 7 governs.
+
 ## 1. Objective
 
 AutoBot trades actual price movements, not independent strategies competing to interpret a global Market Analyser label. The owner agreed the following architecture: establish weekly/daily dominant direction and 4H/1H structural context; continuously observe price behaviour with an NMS replacement; validate the relevant trading opportunity against that context; select the appropriate entry technique; manage a position against the validity of its movement. A local leg may oppose a higher-timeframe trend without being a higher-timeframe reversal.
