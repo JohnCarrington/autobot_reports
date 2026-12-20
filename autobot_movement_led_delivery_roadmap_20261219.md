@@ -353,3 +353,22 @@ ROOM_TO_LEVEL (1f4038d) was never merged. The prospective risk/reward is compute
 | F-15 | P-STP-IND (8 Dec), INDEPENDENT_OF_MARKET_INTELLIGENCE: STP keeps its own structure and direction model | "STP's planner is the shared anticipation source. STP's execution rules (ID-1..5, exits) are unchanged. The planner's own structure inputs (`planner/structure.py`) are unchanged by this amendment. Any move of the planner onto the shared structure module is a separate STP change with its own demonstration" |
 | F-16 | Roadmap section 1 table and section 2 controls: news and approved stop/target belong to execution and risk only ("no … news … changes") | News and risk/reward enter the decision sequence as context. The existing news windows and approved stops and targets stay as safety and execution rules until replaced |
 | F-17 | P-TREND-IND / TREND_STRATEGIES_INDEPENDENT: Slow Grind, EMA Pullback and Breakout exempt from Market Intelligence, so their trade_premise is None | Keep the exemption from refusals, and give them the anticipated movement as context |
+
+
+### 7.7 News intelligence: complete in the current integrated programme (20 Dec)
+
+The owner's clarification is that economic announcements inform the **anticipation of a movement**, not merely a blackout or trade-management event. Include news intelligence in the current integrated development programme alongside the higher-timeframe assessment and PMA, rather than deferring it. This extends 7.2–7.6; it does not amend live permissions.
+
+Recover, complete and connect the existing calendar, release significance, forecast, previous-result and expected-direction machinery. Inspect the existing source and records for actual published results and their receipt times; complete missing input using existing suitable sources where available. For relevant GBP/USD announcements, the shared prospective-movement record and its associated, separate point-in-time evidence trace must distinguish:
+
+- Scheduled release time, importance under the existing approved classification, affected currency and release identity.
+- Previous reading, forecast available at the decision time, expected implications for GBP/USD, and existing approved headline-release precedence.
+- Price location and anticipated structural path before the release, with entry, invalidation, destination and prospective risk/reward.
+- Actual published result and availability time where available, and the surprise relative to the known forecast. Distinguish forecasts, actuals, revisions and absent data; never infer a missing actual from price or use results before they were available.
+- PMA's observed price response, separately from the economic expectation: progression, failed extension, reclaim, reversal, consolidation or resumption, relative to the relevant structural references. Neither the forecast nor surprise proves the anticipated direction.
+
+Use the one shared immutable prospective-movement record and separate PMA evidence trace defined in 7.3–7.4. Do not create an independent news planner, order path or feedback into STP's approved recommendation logic. Unknown information is recorded as unresolved; it is not an invented bias, a mandatory news signal for every opportunity or an automatic refusal.
+
+**Delivery and acceptance:** work in parallel with the existing HTF/PMA development, without delaying their implementation. Demonstrate the complete point-in-time sequence first through STP, including a news-aligned move and a response that contradicts or fails to sustain the expectation, then show relevant news context for the other active strategies. Use historical releases only where point-in-time availability is supported; otherwise disclose the data limitation. Include the news-context integration in the first integrated release candidate subject to validation, with missing capabilities clearly identified. No profitability claims from functional checks.
+
+Existing news classifications, windows, big-news take-profit policy, approved stops/targets, stake, management and safety rules remain unchanged. No new thresholds, news trading windows, paid data subscriptions, automatic overrides or unauthorised live predictive use. The P6-D3 level 1/level 2 boundary and other explicit approval requirements in 7.4 and 7.6 remain unchanged. Scoped development tests and the full integrated release regression apply; deployment remains a separate owner decision.
