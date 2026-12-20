@@ -120,3 +120,28 @@ Range Trade recovery continues in the meantime. Its functional trace is running.
 - A synthetic case: a 5-minute consolidation in AT BARRIER, with the journey, is refused by B.
 - Both admission-correction test files, with the switch on and off.
 - On the release candidate: the Breakout, Slow Grind and Level Reversal switches all on together. Each change touches only its own strategy, and RT-1 keeps its place for the level reversal in RANGING.
+
+## 9. Owner decisions (20 Dec 2026)
+
+The owner's decisions, from two messages:
+- **L1:** "Approve option (a). Remove the Market Analyser state-table restriction entirely for Level Reversal."
+- **L2:** "Approve option (a). Use hourly structural direction for the counter-trend assessment. During a correction, reference the established trend being corrected."
+- **Inside a range:** "Level Reversal must recognise valid rejections at its own significant levels inside an hourly range, rather than being restricted to the range boundary. Work with the unified-architecture session to preserve correction C and demonstrate the revised admission behaviour before activation." Also: "Do not introduce additional arbitrary admission restrictions."
+- **Side check:** "Restore the previously approved approach-direction check from commit 51e1960."
+- **Trigger timing:** "Do not introduce a new expiry or distance threshold."
+- **Level set:** "Retain S2, R2 and round numbers ending in 00. Confirm the deliberately withdrawn pivot changes remain withdrawn."
+
+The pivot changes remain withdrawn: b5ca37a reverted them on 15 Nov, and the level set at e6e8fad is S2, R2 and 00.
+
+What will be built, each behind its own switch, off if left out:
+- **LEVEL_REVERSAL_HOURLY_STRUCTURE:** L1(a) and L2(a).
+- **LEVEL_REVERSAL_SIDE_CHECK:** the 51e1960 check, restored as it was. A level counts for a sell only if the piercing candle opened at or below it, and for a buy only if it opened at or above it. A candle opening exactly on the level counts both ways.
+- **LEVEL_REVERSAL_OWN_LEVEL_IN_RANGE:** inside an hourly range, a confirmed rejection of the strategy's own level can be admitted, with a chase band whose refusals carry a limit that C keeps. It is being designed with the unified-architecture session, and the design will be added here.
+
+Unchanged:
+- the level set;
+- no expiry or distance limit;
+- B, C, A-3, X-1 and RT-3;
+- rules 9 and 12;
+- one at a time;
+- management.
