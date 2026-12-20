@@ -105,3 +105,18 @@ Once you have answered L1, L2 and the questions in sections 4–5, I'll build th
 - then into the release candidate.
 
 Range Trade recovery continues in the meantime. Its functional trace is running.
+
+## 8. Check by the unified-architecture session (20 Dec): no objection, with conditions
+
+**L1, said plainly.** For the level reversal, the state table refuses only a 5-minute consolidation; every other state is "any". So option (a) means the 5-minute state table no longer constrains the level reversal at all. The build would add a self-contained branch in the same chain as the Breakout and Slow Grind ones. Regime admission (A-2, A-3, B, X-1, RT-3) would still run after it, and so would C.
+
+**L2.** In a temporary correction, "against the trend" uses the hourly layer's `trend` field, the trend being corrected, as for Slow Grind. B and C do not read rule 3.
+
+**The A-2 question.** C keeps the limits that A-2's band and RT-3 set. A change to what counts inside an hourly range would move C's kept limits with it, so any such change will be specified with that session before it is built.
+
+**Tests the build will carry, with the switch on:**
+- 18 Dec 06:10 BUY is still refused by B.
+- 18 Dec 08:00 SELL is still refused by C at 12800.6, on both the live and the finished-candle path.
+- A synthetic case: a 5-minute consolidation in AT BARRIER, with the journey, is refused by B.
+- Both admission-correction test files, with the switch on and off.
+- On the release candidate: the Breakout, Slow Grind and Level Reversal switches all on together. Each change touches only its own strategy, and RT-1 keeps its place for the level reversal in RANGING.
