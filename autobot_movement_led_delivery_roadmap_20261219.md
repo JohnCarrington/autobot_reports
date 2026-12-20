@@ -273,7 +273,7 @@ Proposed amendment, to be added after the C3 exception:
 
 > **P6-D3 (amended, owner, [date]): prospective-movement record.** The Structural Trade Planner (C3) may publish its anticipated movements as a read-only prospective-movement record. This includes the turning locations, destinations, invalidations and credibility derived from the five named techniques (DeMark setup/countdown and risk levels, TDST, Fibonacci extension, AB=CD/equal leg, reversal extent).
 >
-> The active strategies other than STP may read that record only to attach their own opportunity to an anticipated movement, and to record its entry, invalidation, destination and risk/reward.
+> The shared structure module and the PMA may use that record as context: the anticipated movement, destination and invalidation for every strategy, and the prospective risk/reward. The active strategies other than STP may read it to attach their own opportunity to an anticipated movement, and to record its entry, invalidation, destination and risk/reward. Using a projection to refuse a trade, or to set an order's stop or target, needs approval for each strategy separately.
 >
 > Each strategy's use has its own switch, off if left out, and behaviour is identical with the switch off. It is recorded on every idea and trade it affects. It is approved per strategy on demonstrated evidence and judged on live DEMO.
 >
@@ -293,3 +293,39 @@ Until the owner approves this wording, non-STP strategies may read the record in
 6. The integrated release candidate and its full regression suite.
 
 No separate research programme. No deployment without separate approval.
+
+### 7.6 Consolidation and boundaries (assurance check by the unified-architecture session, 20 Dec)
+
+**Five sources of anticipation must become one.** This is the same rule as "no independent copies".
+
+| Source | Where | Role in the one record |
+|---|---|---|
+| STP planner: zones, destinations, recommendations | `planner/assess.py`, `planner/structure.py`, `planner/technical.py` | The core: the anticipated movement and its destinations |
+| STP projection R1–R6 | `planner/projection/` | Turning locations, destinations and credibility in the same record (through P6-D3, 7.4) |
+| STP sequential movement | `stp/movement.py` (73d126d) | Sequencing of the record's movements (Build 2) |
+| Market Intelligence journey destination | `analyser/journey.py` (used by A-3, B, X-1 and the premise) | Brought onto the record. A-3, B and X-1 keep reading it until each is replaced |
+| Expectation contract | 19 Dec package, `expectation.py` | The PMA's interface to the record, not a second source |
+
+**Risk/reward machinery that already exists** (STP only):
+- `planner/technical.py` reward_to_risk;
+- `planner/assess.py` reward_to_invalidation;
+- tdst_min_reward_to_risk;
+- C4-b constant monetary risk.
+
+ROOM_TO_LEVEL (1f4038d) was never merged. The prospective risk/reward is computed and recorded for every opportunity against the record's destination and invalidation. Using it to refuse a trade, to size it, or to set its stop or target is a decision for each strategy separately. The stake is unchanged.
+
+**News as context.**
+- The existing no-trade windows and the big-news-day take profit stay as safety and execution rules.
+- What is added is context: the timing of the scheduled release and its existing expected direction, set against the anticipated movement, recorded as a forecast.
+- The PMA observes the actual reaction. Its research classification (`news_classification_uk_retail_sales_20261218.md`) is not a rule.
+
+**No new blanket gate.** A strategy signal outside any anticipated movement is recorded as "no anticipated movement". Whether it trades is decided one strategy at a time.
+
+**Boundaries that block integration.** Each needs an explicit owner amendment; none has lapsed. They are register F-14 to F-17:
+
+| ID | Boundary | Proposed amendment |
+|---|---|---|
+| F-14 | P6-D3 (16 Dec): predictive projection in C3 only | The wording in 7.4 |
+| F-15 | P-STP-IND (8 Dec), INDEPENDENT_OF_MARKET_INTELLIGENCE: STP keeps its own structure and direction model | "STP's planner is the shared anticipation source. STP's execution rules (ID-1..5, exits) are unchanged" |
+| F-16 | Roadmap section 1 table and section 2 controls: news and approved stop/target belong to execution and risk only ("no … news … changes") | News and risk/reward enter the decision sequence as context. The existing news windows and approved stops and targets stay as safety and execution rules until replaced |
+| F-17 | P-TREND-IND / TREND_STRATEGIES_INDEPENDENT: Slow Grind, EMA Pullback and Breakout exempt from Market Intelligence, so their trade_premise is None | Keep the exemption from refusals, and give them the anticipated movement as context |
