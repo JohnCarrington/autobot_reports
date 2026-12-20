@@ -345,7 +345,7 @@ ROOM_TO_LEVEL (1f4038d) was never merged. The prospective risk/reward is compute
 
 **No new blanket gate.** A strategy signal outside any anticipated movement is recorded as "no anticipated movement". Whether it trades is decided one strategy at a time.
 
-**Boundaries that block integration.** Each needs an explicit owner amendment; none has lapsed. They are register F-14 to F-17:
+**Boundaries that blocked integration: F-14 to F-17, APPROVED by the owner on 20 Dec 2026 as amended** ("Approve F-14 to F-17 as amended following architectural assurance … The initial shared-record approval is for context and recording. Changes to individual trading decisions and production deployment remain separately authorised."). Recorded in the decision register:
 
 | ID | Boundary | Proposed amendment |
 |---|---|---|
