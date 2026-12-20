@@ -160,3 +160,15 @@ The built rule takes none of them.
 
 **Next step:** commit the build (scoped tests). It goes into the integrated release candidate with STP Build 2 and the
 other recovery builds; the full regression suite runs there before any deployment request.
+
+## 7. Owner decision (20 Dec 2026)
+
+> "Approve Breakout with persistence 2, and carry on"
+
+- Decisions 1 and 2 are approved as built:
+  - the setup comes from the hourly range breakout;
+  - the analyser state table, and its trend-direction check, is not applied to Breakout.
+- Decision 3: persistence 2.
+- Decision 4 was not taken up. A range that ends by the hourly sequence turning gives no Breakout setup, as built.
+- Deployment follows the release process: the integrated release candidate passes the full regression suite, then the
+  owner approves the deployment and restarts the service.
