@@ -195,3 +195,15 @@ Not yet independently validated:
 - weekly and daily dominant direction (unresolved weekly since Nov);
 - the tick part of the watcher (validation B, about 26 Dec);
 - the PMA contract (not built yet).
+
+### 6.4 Owner, 20 Dec (later): the assurance findings are accepted
+
+> "Accept the architectural assurance findings. The priority is now to complete the shared higher-timeframe structural assessment and PMA, then integrate the recovered strategies with that machinery. Do not simply remove admission gates and allow every raw strategy signal. PMA must validate that actual price behaviour supports the particular trading opportunity. The requirement applies across all active strategies, including EMA Pullback, whilst preserving each strategy's original methodology. Do not create additional independent copies of market structure or directional assessment. Identify all remaining Market Analyser dependencies, including trade management, and provide their appropriate replacement or removal within the integrated architecture. Retain the approved Breakout persistence of two closes. Preserve existing approved trading and safety rules until their replacement is demonstrated and authorised. Do not let further investigations into individual legacy controls delay completion of the core architecture. Continue the authorised development programme through to an integrated release candidate. Report demonstrable functionality rather than further speculative improvements."
+
+What follows from it:
+- **One shared assessment.** The integrated higher-timeframe module becomes the single structural and directional assessment. The current duplicates move onto it:
+  - Breakout's own hourly engine (`strategies/breakout/hourly_range.py`), keeping persistence 2;
+  - the two hourly-direction mappings in the release candidate's `strategies/common.py`;
+  - Build 1's `htf_context.py`.
+- **The PMA verdict validates every strategy's opportunity**, EMA Pullback included. The verdict is supported, contradicted or unresolved, judged against that strategy's own premise. Each strategy's use of the verdict is proposed to the owner as that strategy's validation step. It replaces the Market Analyser state table only once demonstrated and authorised. Gates are never simply removed.
+- **The Market Analyser consumer register** covers admission, order-stage rules and trade management. For each dependency it records the replacement or removal (shared HTF context, PMA verdict, the strategy's own method, removal, or deliberately kept). The register is being built in `~/research/ma_consumer_map_20261220/`.
