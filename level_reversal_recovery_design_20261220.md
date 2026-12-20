@@ -145,3 +145,15 @@ Unchanged:
 - rules 9 and 12;
 - one at a time;
 - management.
+
+## 10. RT-3 parity: on its own switch, not approved (owner, 20 Dec)
+
+> "Not approving RT-3 parity yet. Put it on its own switch, separate from LEVEL_REVERSAL_OWN_LEVEL_IN_RANGE, off unless set. In tonight's demonstration, show me each case it changes: date, time, level, the entry it lets through, and what price did next. I'll decide after that."
+
+RT-3 parity is now a separate switch, **LEVEL_REVERSAL_OWN_LEVEL_REACH**, off if left out. It works only when LEVEL_REVERSAL_OWN_LEVEL_IN_RANGE is also on.
+
+The demonstration will list every case it changes with:
+- the date, time and level;
+- the entry it lets through, and the limit it would otherwise have been refused at;
+- what happened next at the order stage;
+- which of the stop or TP was touched first, and the price excursion.
