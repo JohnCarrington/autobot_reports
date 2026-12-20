@@ -5,7 +5,7 @@
 > **Amended 20 Dec 2026 (owner): anticipate the movement first.** The functional sequence is:
 > 1. Weekly, daily, H4 and H1 structure.
 > 2. The anticipated movement: direction, destination and turning locations, from the existing planner and its projection techniques.
-> 3. Relevant news and its forecast direction. This is kept separate from the actual price reaction.
+> 3. Relevant upcoming economic announcements, previous and forecast readings, anticipated implications for GBP/USD, and actual published results versus the forecast when available. Economic expectations and surprises are kept separate from the PMA's observed price reaction.
 > 4. Entry, structural invalidation, destination and risk/reward, from the existing calculations.
 > 5. The PMA's continuous verdict on whether the anticipated movement is materialising, continuing, failing or reversing.
 > 6. Execution by the appropriate strategy's original entry method.
@@ -99,3 +99,11 @@ Compare against existing logged observations and original/current strategy entry
 Start work now on the isolated research slice and report results, not another general roadmap. The existing failed holdout is no longer an outstanding dependency. Core development must not wait on an attempt to make one new market-wide classifier beat every other classifier. No production trading rule is changed by this brief.
 
 Sources: owner-agreed architecture (19 Dec conversation); original active strategy recovery roadmap (18 Dec); published movement recovery study and tables (18443a2c); approved STP sequential movement implementation design (fa2786e).
+
+## 7. News intelligence within the current programme (20 Dec amendment)
+
+The owner's news clarification is part of the current integrated build, not a later enhancement. Recover and connect existing economic calendar, forecast, previous reading, significance and anticipated-direction machinery. Include actual release results and surprises relative to forecasts when available, without lookahead, and distinguish the economic expectation from the observed price response.
+
+For the specific functional requirements, data availability, delivery and acceptance, see [delivery roadmap section 7.7](autobot_movement_led_delivery_roadmap_20261219.md#77-news-intelligence-complete-in-the-current-integrated-programme-20-dec). Develop this in parallel with the shared HTF and PMA work, demonstrate the integrated evidence first through STP, then through the active strategies, and include it in the integrated release candidate subject to validation. Do not create another directional authority or news order path. Unavailable information is unresolved, not a fabricated bias or a mandatory trade gate.
+
+Existing approved news classifications and windows, risk controls, stops/targets, management and stake stay unchanged. No new thresholds or live decision permissions are granted; the roadmap's P6-D3 level 1/level 2 approval boundary remains intact.
