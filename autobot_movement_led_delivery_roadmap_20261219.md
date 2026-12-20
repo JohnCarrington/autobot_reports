@@ -372,3 +372,23 @@ Use the one shared immutable prospective-movement record and separate PMA eviden
 **Delivery and acceptance:** work in parallel with the existing HTF/PMA development, without delaying their implementation. Demonstrate the complete point-in-time sequence first through STP, including a news-aligned move and a response that contradicts or fails to sustain the expectation, then show relevant news context for the other active strategies. Use historical releases only where point-in-time availability is supported; otherwise disclose the data limitation. Include the news-context integration in the first integrated release candidate subject to validation, with missing capabilities clearly identified. No profitability claims from functional checks.
 
 Existing news classifications, windows, big-news take-profit policy, approved stops/targets, stake, management and safety rules remain unchanged. No new thresholds, news trading windows, paid data subscriptions, automatic overrides or unauthorised live predictive use. The P6-D3 level 1/level 2 boundary and other explicit approval requirements in 7.4 and 7.6 remain unchanged. Scoped development tests and the full integrated release regression apply; deployment remains a separate owner decision.
+
+### 7.8 Review corrections and next integration (owner, 20 Dec)
+
+An independent review found three implementation issues. The owner: "These are corrections to the approved methodology, not new functionality. Do not introduce additional thresholds, indicators, filters or admission gates."
+
+1. **Membership, not direction.** In `planner/prospective.py`, an opportunity belongs to an anticipated movement only by the ordering of the movement's own point-in-time levels:
+   - the movement is known and active (not invalidated, destination not yet reached);
+   - the opportunity is in the same direction;
+   - its entry lies on the path from origin or entry zone to destination;
+   - its entry is not beyond the invalidation.
+
+   Otherwise the record names the reason: direction only, entry beyond destination, beyond invalidation, movement invalidated, destination already reached, not yet active, or no anticipated movement.
+2. **The PMA judges price, not the hourly label.** In `pma/evidence.py`, the hourly ranging classification is context only. It never sets or overrides the movement status. The status comes only from tick and M5 price behaviour against that movement's own origin, invalidation and destination.
+3. **Risk/reward.** The planned R:R (from the existing formula) is kept separate from the forward R:R still available at decision time. When the destination has already been reached or passed, the record says "destination reached" and gives no forward reward. When the movement is invalidated, it says "invalidated" and gives no R:R.
+
+**Verification.** On the integrated engine path, decisions with recording on are identical to recording off, compared field by field on a replay week.
+
+**Demonstration.** The full anticipate-first sequence runs through the integrated engine: STP first, then each active strategy.
+
+**Slow Grind.** The superseded Slow Grind hourly admission gate (SLOW_GRIND_HOURLY_STRUCTURE, c74204f, merged in the release candidate at e3c62aa) is removed at the next material integration into the release candidate. Slow Grind recovery continues from the approved 8 November implementation (dc84a68).
