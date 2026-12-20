@@ -251,7 +251,7 @@ This section governs sections 1–6 wherever they conflict.
 
 ### 7.3 One prospective-movement record, from the existing planner
 
-There is no new planner. The Structural Trade Planner already anticipates movements. Its output is extended into a shared read-only record:
+There is no new planner. The Structural Trade Planner already anticipates movements. Its output is extended into a shared read-only record. The record is published by one named module (for example `planner/prospective.py`) and is immutable. It carries:
 - direction;
 - origin;
 - entry zone;
@@ -261,9 +261,20 @@ There is no new planner. The Structural Trade Planner already anticipates moveme
 - the forecast news direction for the relevant releases;
 - risk/reward from the existing calculations.
 
-The PMA attaches its verdict to that record. A strategy's original trigger then executes it. STP is the first consumer, and the full sequence is demonstrated on 14–18 Dec. The other strategies follow one at a time.
+**Producer and consumers.**
+- The planner is the only producer.
+- Read-only consumers: the PMA, which attaches its verdict to the record; the strategies, through their original triggers; the dashboard, for display.
+- The PMA's verdict never feeds back into the planner's own recommendations.
+- The existing Stage B path in `trading/engine.py` (register B-14), which already reads STP opportunities, is reused or retired; a second path is not added.
+- STP is the first consumer, and the full sequence is demonstrated on 14–18 Dec. The other strategies follow one at a time.
 
-The record anticipates; it does not authorise. Any use of it in a strategy's decision is a per-strategy rule with its own switch, off if left out. The lesson from Stage B is recorded: a blanket "only inside an STP opportunity" rule refused nearly everything.
+**STP stays the same.**
+- The planner keeps its own structure: `planner/structure.py` is the core that the shared module reuses (register C-11), so STP's inputs do not change under P-STP-IND.
+- The news forecast is recorded on the record but never read by STP's existing decisions, unless the owner separately approves that. A test proves that STP's recommendations, plans and orders are identical with the news field present or absent.
+
+**Two destinations, recorded, not resolved.** The record's destination does not feed A-3, B or C. Those stay on the Market Intelligence journey destination (C2), and the journey destination never becomes predictive. An idea can therefore carry two destinations. Any disagreement between them is recorded, not resolved, until a replacement for A and B is demonstrated and authorised.
+
+The record anticipates; it does not authorise. The lesson from Stage B is recorded: a blanket "only inside an STP opportunity" rule refused nearly everything.
 
 ### 7.4 P6-D3: the specific amendment proposed (for owner approval; live authorisation unchanged)
 
@@ -271,15 +282,28 @@ Today the wording of 16 Dec stands: "no component other than C3 consumes these p
 
 Proposed amendment, to be added after the C3 exception:
 
-> **P6-D3 (amended, owner, [date]): prospective-movement record.** The Structural Trade Planner (C3) may publish its anticipated movements as a read-only prospective-movement record. This includes the turning locations, destinations, invalidations and credibility derived from the five named techniques (DeMark setup/countdown and risk levels, TDST, Fibonacci extension, AB=CD/equal leg, reversal extent).
+> **P6-D3 (amended, owner, [date]): prospective-movement record, level 1 (record only).** The Structural Trade Planner (C3) may publish its anticipated movements as one immutable read-only prospective-movement record. This includes the turning locations, destinations, invalidations and credibility derived from the five named techniques (DeMark setup/countdown and risk levels, TDST, Fibonacci extension, AB=CD/equal leg, reversal extent). The planner is its only producer.
 >
-> The shared structure module and the PMA may use that record as context: the anticipated movement, destination and invalidation for every strategy, and the prospective risk/reward. The active strategies other than STP may read it to attach their own opportunity to an anticipated movement, and to record its entry, invalidation, destination and risk/reward. Using a projection to refuse a trade, or to set an order's stop or target, needs approval for each strategy separately.
+> Read-only consumers:
+> - the PMA, which judges whether the anticipated movement is materialising, continuing, failing or reversing, and whose verdict never feeds back into the planner;
+> - the dashboard, as a display;
+> - the active strategies other than STP, which attach their own opportunity to an anticipated movement and record its entry, invalidation, destination and risk/reward.
 >
-> Each strategy's use has its own switch, off if left out, and behaviour is identical with the switch off. It is recorded on every idea and trade it affects. It is approved per strategy on demonstrated evidence and judged on live DEMO.
+> The shared structure module is a producer only (structure in, nothing projected back). It does not read the record. No admission, regime or management rule (C1/C2, A–C, X-1, premise) reads projection-derived fields.
 >
-> The analyser's market states, the Market Context, regime admission and regime management (C1/C2) remain excluded from predictive use. No new threshold, filter, stop, target or exit behaviour comes from this amendment.
+> At this level nothing a strategy does changes: whether it is allowed or blocked, its stop, its target, its size and its exits are identical, and only the recorded fields differ.
 >
-> The architecture tests are amended to allow exactly this read-only record interface, and no other consumption of the projections.
+> **Level 2, decision use, is not covered by this amendment.** Any effect of the record on a strategy's admission, stop, target, size or exit is a separate, specific rule for that strategy. Each has its own switch, off if left out, is brought to the owner as its own P6-D3 use, and is judged on live DEMO.
+>
+> The analyser's market states, the Market Context (including the journey destination), regime admission and regime management (C1/C2) remain excluded from predictive use. No new threshold, filter, stop, target or exit behaviour comes from this amendment.
+>
+> **Architecture tests enforcing level 1:**
+> - (a) the named record module is the only planner import allowed outside C3, besides the imports that already exist;
+> - (b) the record object is immutable;
+> - (c) for each strategy with its switch off, ideas and trades are byte-identical with and without a record present;
+> - (d) with the switch on at level 1, the allowed/blocked outcome, stop and TP are identical, and only the recorded fields differ.
+>
+> The existing test (`test_only_the_planner_and_stp_structural_import_the_projection_package`) only forbids importing `planner.projection` outside `planner/` and `strategies/stp_structural/`. That does not enforce this boundary by itself.
 
 Until the owner approves this wording, non-STP strategies may read the record in research traces only.
 
@@ -303,7 +327,7 @@ No separate research programme. No deployment without separate approval.
 | STP planner: zones, destinations, recommendations | `planner/assess.py`, `planner/structure.py`, `planner/technical.py` | The core: the anticipated movement and its destinations |
 | STP projection R1–R6 | `planner/projection/` | Turning locations, destinations and credibility in the same record (through P6-D3, 7.4) |
 | STP sequential movement | `stp/movement.py` (73d126d) | Sequencing of the record's movements (Build 2) |
-| Market Intelligence journey destination | `analyser/journey.py` (used by A-3, B, X-1 and the premise) | Brought onto the record. A-3, B and X-1 keep reading it until each is replaced |
+| Market Intelligence journey destination | `analyser/journey.py` (used by A-3, B, X-1 and the premise) | Shown on the record beside the planner's destination, for comparison only. A-3, B and X-1 keep reading `analyser/journey.py`'s own unchanged computation, not the record. Disagreements are recorded, not resolved, until A, B and X-1 are replaced |
 | Expectation contract | 19 Dec package, `expectation.py` | The PMA's interface to the record, not a second source |
 
 **Risk/reward machinery that already exists** (STP only):
@@ -326,6 +350,6 @@ ROOM_TO_LEVEL (1f4038d) was never merged. The prospective risk/reward is compute
 | ID | Boundary | Proposed amendment |
 |---|---|---|
 | F-14 | P6-D3 (16 Dec): predictive projection in C3 only | The wording in 7.4 |
-| F-15 | P-STP-IND (8 Dec), INDEPENDENT_OF_MARKET_INTELLIGENCE: STP keeps its own structure and direction model | "STP's planner is the shared anticipation source. STP's execution rules (ID-1..5, exits) are unchanged" |
+| F-15 | P-STP-IND (8 Dec), INDEPENDENT_OF_MARKET_INTELLIGENCE: STP keeps its own structure and direction model | "STP's planner is the shared anticipation source. STP's execution rules (ID-1..5, exits) are unchanged. The planner's own structure inputs (`planner/structure.py`) are unchanged by this amendment. Any move of the planner onto the shared structure module is a separate STP change with its own demonstration" |
 | F-16 | Roadmap section 1 table and section 2 controls: news and approved stop/target belong to execution and risk only ("no … news … changes") | News and risk/reward enter the decision sequence as context. The existing news windows and approved stops and targets stay as safety and execution rules until replaced |
 | F-17 | P-TREND-IND / TREND_STRATEGIES_INDEPENDENT: Slow Grind, EMA Pullback and Breakout exempt from Market Intelligence, so their trade_premise is None | Keep the exemption from refusals, and give them the anticipated movement as context |
