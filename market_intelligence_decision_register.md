@@ -380,3 +380,4 @@ Source: owner, 21 Dec 2026, answering `owner_decisions_integrated_rc_20261221.md
 | RC-16 | LSR: recording only | unchanged |
 | RC-17 | Remaining hourly readers unchanged for this release | unchanged |
 | RC-18 | Weekly and daily stay context only (already approved) | unchanged |
+| RC-19 | All six STP switches on at deployment (owner, 21 Dec: "Preserve all existing approved STP settings and safety controls") | `STP_SEQUENTIAL_MOVEMENT`, `STP_SEQUENTIAL_FAILED_PASSAGE`, `STP_INTRA_HOUR_PLANNING`, `STP_NO_REISSUE_AFTER_DESTINATION`, `STP_ONE_ENTRY_PER_PHYSICAL_VISIT`, `STP_ROLLOVER_AFTER_DAILY_CANDLE` on |
