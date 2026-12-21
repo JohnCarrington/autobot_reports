@@ -15,6 +15,12 @@ Release candidate: branch `rc/movement-led-20261220`. With every new switch off,
    - Breakout and Level Reversal: it adds a check inside their new hourly branches.
 
    It judges the STP movement when one matches the opportunity, and otherwise the strategy's own intended movement. A missing STP recommendation never refuses. Contradicted is refused. Options, per strategy: on / off. The 14–18 Dec validation table is still being produced.
+   **Cost of 3 or 4.** Either one runs the shared structure observer and the PMA in the bot. This was measured on the shared server under load:
+   - about 10 s of start-up, before trading starts;
+   - then about 80 ms after each 5-minute candle's orders;
+   - up to about 0.5 s at a 4-hour close.
+
+   On the next ticks after a candle close, a tick strategy's order can wait that long. Most of the cost is the existing hourly feature computation, which the published Market Context and Breakout's hourly layer already do. Reducing it means changing that shared analyser code. Options: accept / reduce first (a further build, not today).
 5. **When the PMA verdict is "unresolved"** (`pma_validation.unresolved`). Options: refuse / admit. The table in 4 will show both.
 6. **Breakout hourly-range setup** `BREAKOUT_HOURLY_RANGE_SETUP`, persistence 2 as approved. It replaces the Market Analyser transition. Options: on / off.
 7. **Level Reversal recovery**, four switches:
