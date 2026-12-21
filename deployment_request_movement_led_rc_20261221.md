@@ -1,6 +1,9 @@
 # Deployment request: integrated movement-led release candidate, IG DEMO, 21 December 2026
 
-**Status: ready. Awaiting the owner's final approval and restart. Not deployed.**
+**Status: ready.**
+- The full suite on `120e3cd` is clean: 4,586 passed, 0 failed.
+- The assurance check is passed.
+- It awaits the owner's final approval and restart. Not deployed.
 
 ## 1. What is deployed
 
@@ -94,6 +97,12 @@ The complete validated switch set is `deploy_switches_20261221.env` in this repo
   - 1 guard that was too broad.
 - Fixed in `120e3cd` (tests only). The 8 affected files: **151 passed**.
 
+**Full regression suite on `120e3cd`, the commit to deploy:** **4,586 passed, 7 skipped, 0 failed.**
+- Run 10:53–12:08 UTC, at the reviewing session's request.
+- It ran as 4 shards over clean archives of `120e3cd`, at nice 19 / ionice idle. Every shard gave rc=0.
+
+**Assurance check:** the reviewing session ("AutoBot unified architecture roadmap") checked `120e3cd` and found no deployment-blocking defect and no unauthorised change. Its one condition was the clean full suite on `120e3cd`, which is now met.
+
 **Final-configuration replay**, 14–18 Dec, real engine, candle-only, with the switch file above (`final_config_validation_20261221.md`):
 - **Recording changes no decision.** Recording on versus off: 1,989 rows and 21,874 fields compared, 0 differ.
 - **No errors or warnings.** 51 trades opened in both runs.
@@ -132,6 +141,8 @@ The first live hours are the check for these paths (section 6).
 ## 7. Known costs and limits
 
 - **The structure step takes time on each finished 5-minute candle:** about 83 ms on average, and up to about 0.45 s at a 4-hour close. It runs after that candle's orders. The rest of the cost is in shared analyser code, which is not changed.
+  - The reviewer's note: the recording runs inside the engine lock, so the next price event waits that long: about 83 ms on average, 99 ms at the 95th percentile, 455 ms at worst.
+  - That is well under the 3 s intrabar quote-age limit, and it never affects the event's own orders.
 - **Trades opened before the restart have no prospective field on their close.** The recorder starts at the restart.
 - **The existing news time-direction code can log a release it cannot match.** This is a log note only.
 - **The own-movement check filters little.** For ideas outside an STP movement, the Slow Grind or Range Trade check judges the strategy's own movement on finished 5-minute candles only. In the 14–18 Dec table it gave no "contradicted" verdicts on that basis.
