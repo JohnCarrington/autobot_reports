@@ -355,3 +355,28 @@ Owner, 20 Dec 2026: "Approve F-14 to F-17 as amended following architectural ass
 | F-15 | **P-STP-IND amended, approved:** STP's planner is the shared anticipation source. STP's execution rules (ID-1..5, exits) and the planner's own structure inputs (`planner/structure.py`) are unchanged. Any move onto the shared structure module is a separate STP change | Same | Same |
 | F-16 | **Roadmap §1/§2 amended, approved:** news and risk/reward enter the decision sequence as context. The existing news windows and approved stops and targets stay as safety and execution rules until replaced | Same (news: roadmap §7.7) | Same |
 | F-17 | **P-TREND-IND amended, approved:** Slow Grind, EMA Pullback and Breakout keep their exemption from refusals and receive the anticipated movement as context | Same | Same |
+
+## Integrated release candidate: owner decisions, 21 December 2026
+
+Source: owner, 21 Dec 2026, answering `owner_decisions_integrated_rc_20261221.md` (items 1–18): "Proceed towards IG DEMO deployment today, subject to final validation and assurance."
+
+| # | Decision | Switch or setting |
+|---|---|---|
+| RC-1 | Deploy to IG DEMO as soon as ready, after final validation and assurance; the owner restarts | – |
+| RC-2 | Include the Fed interest-rate news protection | news table row `usd_interest_rate` |
+| RC-3 | Recording on for all eight active strategies | `PROSPECTIVE_RECORD_*` (8) on |
+| RC-4 | PMA validation prepared for Slow Grind, Range Trade, Breakout and Level Reversal; the pending validation table is shown before activation | `PMA_VALIDATION_*` (4) off at deployment |
+| RC-5 | Unresolved admits; contradicted refuses | `pma_validation.unresolved = "admit"` |
+| RC-6 | Breakout hourly-range setup on, persistence 2 | `BREAKOUT_HOURLY_RANGE_SETUP` on |
+| RC-7 | Level Reversal recovery on, without RT-3 parity | `LEVEL_REVERSAL_HOURLY_STRUCTURE`, `LEVEL_REVERSAL_SIDE_CHECK`, `LEVEL_REVERSAL_OWN_LEVEL_IN_RANGE` on |
+| RC-8 | RT-3 parity stays off | `LEVEL_REVERSAL_OWN_LEVEL_REACH` off |
+| RC-9 | Range Trade R2 on | `RANGE_TRADE_NO_ANALYSER_LEVEL_CLOSE` on |
+| RC-10 | Range Trade R3 on | `RANGE_TRADE_NO_EMERGING_LADDER` on |
+| RC-11 | Dashboard publishing on when ready, without delaying deployment | `MARKET_ASSESSMENT_PUBLISH` |
+| RC-12 | Range Trade keeps the 100% close at the opposite band | unchanged |
+| RC-13 | Range Trade keeps the 12-pip stop | unchanged |
+| RC-14 | Range Trade keeps pierce, rejection and trigger | unchanged |
+| RC-15 | Momentum: recording only | unchanged |
+| RC-16 | LSR: recording only | unchanged |
+| RC-17 | Remaining hourly readers unchanged for this release | unchanged |
+| RC-18 | Weekly and daily stay context only (already approved) | unchanged |
