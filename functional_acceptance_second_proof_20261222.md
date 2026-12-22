@@ -192,6 +192,20 @@ same decisions trace as the earlier whole day
 ```
 **Refusal tests** (the first attempt at test 3 added no comment, so it was repeated; the "cannot access" lines show that no order file was made)
 ```
+--- 1. one line changed in levels.current.build
+NOT TESTED: the accelerator refused to run. production function changed since the same-behaviour proof: levels.current.build (changed). Nothing was replayed; this is not a pass.
+exit 3; result.txt line 1: NOT TESTED: the accelerator refused to run. production function changed since the same-behaviour proof: levels.current.build (changed). Nothing was replayed; this is not a pass.
+ls: cannot access '/dev/shm/fa/tb/data/orders': No such file or directory
+--- 2. prices.indicators.rsi renamed (and its users)
+NOT TESTED: the accelerator refused to run. production function changed since the same-behaviour proof: prices.indicators.rsi (not found). Nothing was replayed; this is not a pass.
+exit 3; result.txt line 1: NOT TESTED: the accelerator refused to run. production function changed since the same-behaviour proof: prices.indicators.rsi (not found). Nothing was replayed; this is not a pass.
+ls: cannot access '/dev/shm/fa/tb/data/orders': No such file or directory
+--- 3. a comment added to news.finnhub.read_store: must be accepted
+33 production functions, none changed
+--- 3 (again, the comment did not land the first time)
+136a137
+>     # only a comment
+33 production functions, none changed
 ```
 **One alone (a1), then seven side by side (c1 to c7; c2 hung)**
 ```
