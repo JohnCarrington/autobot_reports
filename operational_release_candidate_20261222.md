@@ -2,7 +2,7 @@
 
 **Decisions A–G APPROVED by the owner 22 December 2026 ("Approved, report when the full suite finishes"). Status: committed (scoped hook passed); full regression suite running once on the final tree. Not deployed. Deployment awaits the full suite and your approval.**
 
-Release candidate **1c49eb7** (`rc/operational-intelligence-20261222`, pushed), from production bd9e90e; tree `a0b3aab` (17 files, about 500 lines). No new switch, analyser, assessment or filter. It reuses Market Intelligence's range and edge events, the PMA reading, the validation step, the structural opportunity calculation (O1), REGIME_MANAGEMENT's premises and events (M-1 to M-5), the exhaustion protect (X-2), and the trade manager's existing break-even and half-close actions.
+Release candidate **391c9d0** (product code = 1c49eb7) (`rc/operational-intelligence-20261222`, pushed), from production bd9e90e; tree `a0b3aab` (17 files, about 500 lines). No new switch, analyser, assessment or filter. It reuses Market Intelligence's range and edge events, the PMA reading, the validation step, the structural opportunity calculation (O1), REGIME_MANAGEMENT's premises and events (M-1 to M-5), the exhaustion protect (X-2), and the trade manager's existing break-even and half-close actions.
 
 ## What changes, by item of your brief
 
@@ -74,7 +74,11 @@ Limits:
   - the 14 December live-context case;
   - the PMA-reader guard. Only the recorder still imports `pma`.
 - **Targeted run, 56 files, 4 groups:** the only failures were those replaced-behaviour assertions. They now pass.
-- **Full suite:** once, on tree a0b3aab, in 4 detached low-priority groups. **Result: pending.**
+- **Full suite:** run once, on 1c49eb7 (tree a0b3aab), in 4 detached low-priority groups, finishing at 10:41 UTC.
+  - Result: 4,686 passed, 7 skipped, 3 failed. All 3 were test-side: real-candle expectations for behaviour that decisions C and E replace, checked before updating.
+  - **Final release candidate: 391c9d0**, on `rc/operational-intelligence-20261222`, pushed.
+  - 391c9d0 changes only those two test files from 1c49eb7; the product code is identical to what the full suite ran.
+  - The updated files pass (20 tests), and the commit passed the hook's scoped run.
 
 ## Decisions for approval, all together
 
@@ -86,4 +90,6 @@ PMA_VALIDATION_BREAKOUT=on
 PMA_VALIDATION_LEVEL_REVERSAL=on
 ```
 
-All other settings are unchanged. Rollback: an undo tag at bd9e90e, and an `.env` backup.
+All other settings are unchanged. Rollback:
+- undo tag `pre-deploy-operational-20261222` at bd9e90e;
+- `.env.bak-pre-operational-20261222`.
