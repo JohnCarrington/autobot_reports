@@ -93,3 +93,19 @@ PMA_VALIDATION_LEVEL_REVERSAL=on
 All other settings are unchanged. Rollback:
 - undo tag `pre-deploy-operational-20261222` at bd9e90e;
 - `.env.bak-pre-operational-20261222`.
+
+## Deployment (22 December 2026)
+
+Approved by the owner: "Approved, deploy 391c9d0 with the three .env changes".
+
+- **Code:** /opt/autobot is detached at 391c9d0. The owner restarted both services at 12:02:42 UTC: prices PID 261150, dashboard PID 261170.
+- **.env:** three switches changed from off to on: `EMA_PULLBACK_TRADING_HOURS`, `PMA_VALIDATION_BREAKOUT`, `PMA_VALIDATION_LEVEL_REVERSAL`. The other 118 switches are unchanged.
+- **Undo:**
+  - tag `pre-deploy-operational-20261222` (bd9e90e), pushed;
+  - `.env.bak-pre-operational-20261222`.
+- **Health checks:**
+  - Candle-store check at start-up: 0 problems, 0 new gaps.
+  - Order record ready at 12:04:41. Trading ON at 12:08:38, with 1 open trade taken over: an STP structural sell, which keeps its own management.
+  - LSR and Momentum warmed up from 5,322 ticks. Price stream connected.
+  - The 12:05 and 12:10 candles were processed with no warning or error.
+  - The PMA snapshot carries the new range reading, for example "testing the top (test 1)".
