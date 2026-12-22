@@ -17,6 +17,10 @@
 
 No broker calls were made. Nothing was written under `/opt/autobot/data`. Production was not restarted or changed. The timing runs used a sandbox with a network block and a write guard, at lowest priority with a memory cap. The live price service stayed at about 30% of one CPU throughout.
 
+**Correction, after an independent rule check.** To copy the switches, my sandbox script and one earlier search opened the production `.env` directly. Only switch lines were kept or shown, and no secret was printed or stored, but the file's secret lines were read by those commands. That breaks your standing rule. From now on switches are read only through the production loader (`config.switches.read_switches`), and the Stage 2 harness will do the same.
+
+The raw output behind the figures is in the appendix. The same check noted that the timing runs could see news results published after their start time. That does not affect timing; Stage 2 must hide them.
+
 ## 1. Tick archives
 
 | Archive | Where | Days | Ticks | Bid and offer | Clock | Candles and news for those days |
@@ -241,3 +245,86 @@ All of this would sit in the harness, with no production file changed:
 **Commits.** Nothing has been committed to AutoBot. The branch `dev/functional-acceptance-20261222` exists only locally, at 391c9d0. I have read `hooks/pre-commit`. On a `dev/` branch with `AUTOBOT_TEST_SCOPE` set, it runs the 12 core test files in `hooks/core_tests.txt` plus the paths named. Without that variable it runs the full suite. The harness adds nothing to `tests/`, so I would name one existing core test file as the scope. An earlier note records the core set as 1,331 tests taking about 16 minutes. It has not been run for this work.
 
 **Evidence.** The timing scripts, raw outputs and profiles are kept on this host in `/home/autobot/research/functional_acceptance_20261222/`.
+
+## Appendix: raw output
+
+Produced by `evidence.py` in the evidence folder. Read-only, rerun on 22 December after the first version of this report; every figure above was reproduced.
+
+```
+## A1 vendor archive
+files 704 first 2024-01-01.npy last 2026-03-31.npy weekday files 587 ticks 53008350 columns {3}
+40 sampled files: rows 2996087 missing side or crossed 0
+
+## A2 candle store, first and last file per size
+5m 51 files 2026-10-25.csv.gz 2026-12-22.csv
+1h 118 files 2026-08-07.csv.gz 2026-12-22.csv
+4h 51 files 2026-10-25.csv.gz 2026-12-22.csv
+1d 660 files 2024-11-07.csv.gz 2026-12-21.csv
+1w 215 files 2022-11-13.csv.gz 2026-12-13.csv
+
+## A3 news
+archive calendar releases 97239 first 2023-11-01T00:00:00Z last 2026-11-30T23:50:00Z
+{'time_utc': '2026-12-16T07:00:00Z', 'event': 'Core Inflation Rate MoM', 'estimate': -0.1, 'prev': 0.3, 'actual': -0.2}
+{'time_utc': '2026-12-16T07:00:00Z', 'event': 'Inflation Rate YoY', 'estimate': 3.7, 'prev': 3.6, 'actual': 3.6}
+{'time_utc': '2026-12-17T12:00:00Z', 'event': 'Interest Rate', 'estimate': 4.25, 'prev': 4, 'actual': 4}
+2026-12-17 04:33:19 GMT INFO    autobot.news: Economic calendar fetched: 1376 releases from 2026-12-10 to 2026-12-31; 5099 kept on disk.
+2026-12-17 10:33:48 GMT INFO    autobot.news: Economic calendar fetched: 1376 releases from 2026-12-10 to 2026-12-31; 5099 kept on disk.
+2026-12-17 16:34:08 GMT INFO    autobot.news: Economic calendar fetched: 1402 releases from 2026-12-10 to 2026-12-31; 5125 kept on disk.
+2026-12-17 22:34:40 GMT INFO    autobot.news: Economic calendar fetched: 1406 releases from 2026-12-10 to 2026-12-31; 5129 kept on disk.
+
+## A4 switches (config.switches.read_switches)
+problems: []
+ON: slow_grind, ema_pullback, planner_observe, structure_observe, market_context, range_regime_timing, edge_entry, edge_reach, regime_admission, regime_management, regime_exhaustion, trend_strategies_independent, breakout_at_barrier_refusal, breakout_hourly_range_setup, rejection_arrived_refusal, level_reversal_chase_limit_kept, level_reversal_hourly_structure, level_reversal_side_check, level_reversal_own_level_in_range, stp_opportunities, stp_bidirectional, ema_pullback_trading_hours, ema_pullback_tp100_lock, ema_pullback_cancel_on_ema21_cross, ema_pullback_intrabar, emerging_ladder, counter_trend_tiring, counter_trend_emerging, analyser_slow_trend, analyser_slow_trend_failed_extension, analyser_post_exhaustion_consolidation, analyser_trend_proof_one_way, analyser_trend_proof_one_way_provisional, counter_trend_hourly_confirmed, range_trade, breakout, level_reversal, stp_structural, lsr, momentum, stp_spread_aware_exits, stp_exact_destination, stp_structural_zone_entry, stp_zone_entry_bollinger_exception, stp_zone_entry_visit_departure, stp_observed_extreme_reference, stp_projected_intermediate, stp_tdst_stop, stp_demark_evidence, stp_demark_risk_exit, stp_projection_zones, stp_projected_destinations, stp_intra_hour_planning, stp_no_reissue_after_destination, stp_one_entry_per_physical_visit, stp_rollover_after_daily_candle, stp_sequential_movement, stp_sequential_failed_passage, momentum_news_no_opens, emerging_ladder_excludes_ema_pullback, range_trade_no_analyser_level_close, range_trade_no_emerging_ladder, opportunity_recording, prospective_record_ema_pullback, prospective_record_breakout, prospective_record_slow_grind, prospective_record_level_reversal, prospective_record_range_trade, prospective_record_momentum, prospective_record_lsr, prospective_record_stp_structural, market_assessment_publish, pma_validation_slow_grind, pma_validation_range_trade, pma_validation_breakout, pma_validation_level_reversal, pma_directional_assessment, pma_directional_validation, structural_opportunity_record, stp_single_target_protection, stp_break_even_stepping, trading
+OFF: bollinger_bounce, bollinger_bounce_5m, bounce_only_near_times, slow_grind_ranging_refusal, level_reversal_own_level_reach, stp_authorises_entries, one_signal_one_trade, pullback_entry, ema_pullback_one_at_a_time, ema_pullback_trend_only, ema_pullback_slope_direction, ema_pullback_recheck_at_open, ema_pullback_no_r3_s3, ema_pullback_entry_pullback_candle, analyser_trend_holds_to_100ema, ema_pullback_no_hourly_gap_min, hourly_context, entry_near_ema8, rsi_stretch, trend_day_rsi_off, trend_ends_in_consolidation, analyser_consolidation_first, analyser_consolidation_ends_on_breakout, analyser_pivot_trend, stp_keeps_consolidation, asian_range_breakout, session_sweep, new_york_open_reversal, stp_minimum_zone_width, stp_demark_corrective_authorisation, stp_demark_turn_confirmation
+VALUES: {'pairs_on': "('GBPUSD',)", 'new_trades_from': '06:00:00', 'new_trades_until': '20:30:00', 'opposite_position_rule': 'pma', 'stop_loss_pips': '12', 'stop_loss_pips_ema_pullback': '12', 'take_profit_pips': '100'}
+
+## A5 prices behind the day descriptions (mid of bid and offer, UTC; 22 Dec cut at 14:54:12)
+14 Dec open 12892.9 high 12896.9 low 12840.4; turns of 18+ pips: H08:44:07=12896.9 L12:18:07=12868.5 H14:15:43=12891.8 L15:53:56=12854.5 H16:15:07=12873.0 L18:04:13=12840.4
+15 Dec open 12848.5 high 12864.0 low 12812.8; turns of 18+ pips: H05:59:05=12849.8 L07:00:15=12814.9 H08:25:53=12848.5 L09:40:28=12818.5 H10:09:02=12844.5 L12:05:21=12812.8 H18:11:47=12864.0
+16 Dec open 12841.0 high 12842.6 low 12727.5; turns of 18+ pips: H00:44:51=12842.6 L07:00:15=12785.2 H07:02:12=12812.2 L09:30:03=12763.5 H10:03:09=12787.8 L12:21:00=12735.5 H14:34:13=12777.0 L16:25:08=12727.5 H17:15:00=12751.1 L18:01:14=12732.4
+17 Dec open 12758.5 high 12801.4 low 12713.4; turns of 18+ pips: L00:34:05=12754.0 H02:39:12=12774.8 L08:10:24=12756.2 H10:42:31=12795.0 L12:00:04=12725.4 H12:00:06=12749.1 L12:01:08=12713.4 H12:09:06=12750.5 L12:11:46=12727.3 H13:24:22=12783.1 L14:46:52=12721.0 H15:14:21=12741.0 L15:41:09=12721.1 H17:04:35=12789.5 L18:06:48=12766.0 H20:11:35=12801.4 L22:16:23=12768.2 H22:28:32=12794.2 L22:44:08=12776.0
+21 Dec open 12783.5 high 12803.4 low 12757.2; turns of 18+ pips: H01:02:11=12793.9 L08:43:41=12757.2 H14:57:56=12803.4 L22:24:54=12757.2
+22 Dec open 12778.2 high 12813.9 low 12742.5; turns of 18+ pips: H00:00:00=12778.2 L06:50:52=12742.5 H12:33:30=12802.9 L13:01:26=12782.5 H13:27:07=12813.9
+15 Dec 07:00-17:00 first 12834.3 high 12848.5@08:25:53 low 12812.8@12:05:21 last 12840.0 span 35.8
+21 Dec 17:00-20:30 first 12774.4 high 12780.2@18:45:45 low 12766.5@17:27:41 last 12773.6 span 13.7
+17 Dec 15:41-20:30 first 12723.5 high 12801.4@20:11:35 low 12721.1@15:41:09 last 12796.7 span 80.2
+16 Dec 07:00-07:05 first 12812.9 high 12815.0@07:00:00 low 12785.2@07:00:15 last 12804.8 span 29.7
+16 Dec 07:10-23:59 first 12793.1 high 12802.4@07:24:14 low 12727.5@16:25:08 last 12759.5 span 74.9
+16 Dec 12:21-15:00 first 12736.0 high 12777.0@14:34:13 low 12735.5@12:21:00 last 12770.9 span 41.4
+16 Dec 15:00-17:00 first 12771.5 high 12774.8@15:00:29 low 12727.5@16:25:08 last 12741.5 span 47.3
+16 Dec 17:00-20:30 first 12741.0 high 12756.0@20:28:05 low 12732.4@18:01:14 last 12754.8 span 23.6
+14 Dec 08:40-18:30 first 12892.9 high 12896.9@08:44:07 low 12840.4@18:04:13 last 12845.4 span 56.5
+22 Dec 07:00-08:00 first 12748.2 high 12756.4@07:15:23 low 12744.5@07:47:56 last 12754.5 span 11.9
+22 Dec 07:30-13:30 first 12747.9 high 12813.9@13:27:07 low 12744.5@07:47:56 last 12805.5 span 69.4
+15 Dec 17:00-18:30 first 12841.0 high 12864.0@18:11:47 low 12841.0@17:00:00 last 12859.0 span 23.1
+15 Dec 19:00-20:30 first 12848.9 high 12853.6@19:19:58 low 12844.5@19:07:04 last 12849.5 span 9.2
+17 Dec 12:00-12:05 first 12784.6 high 12784.6@12:00:00 low 12713.4@12:01:08 last 12735.9 span 71.2
+17 Dec 12:05-13:30 first 12735.8 high 12783.1@13:24:22 low 12727.3@12:11:46 last 12775.5 span 55.9
+15 Dec from 12:10: first > 12849.8 at 17:08:37 (12849.85)
+15 Dec from 18:12: first < 12849.8 at 18:54:07 (12849.75)
+15 Dec from 18:12: first < 12845 at 19:07:04 (12844.45)
+16 Dec from 00:00: first < 12812.8 at 05:59:18 (12812.75)
+16 Dec from 07:03: first < 12800 at 07:08:37 (12799.25)
+16 Dec from 14:34: first < 12735.5 at 16:22:42 (12735.05)
+17 Dec from 15:41: first > 12741 at 15:50:14 (12741.45)
+17 Dec from 15:41: first > 12783.1 at 17:03:46 (12783.45)
+22 Dec from 06:51: first > 12767 at 08:05:20 (12767.05)
+22 Dec from 06:51: first > 12778.2 at 08:21:29 (12778.45)
+
+## A6 profile, 15 minutes (box_B.prof)
+         326706091 function calls (324844807 primitive calls) in 478.954 seconds
+   List reduced from 1725 to 5 due to restriction <'store.py:108\\(read_day|store.py:59|model.py:36|engine.py:
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+19231/19229   11.396    0.001  193.741    0.010 store.py:59(_from_csv)
+19231/19218    4.256    0.000  605.100    0.031 store.py:108(read_day)
+      362    0.449    0.001  343.007    0.948 engine.py:1205(_live_entries)
+      362    0.139    0.000  184.901    0.511 replay.py:295(peek)
+2050887/2050885    9.911    0.000  252.331    0.000 model.py:36(parse_iso)
+
+## A7 sandbox switches against production, both through read_switches
+box_1216_08 problems [] switches 120 differ from production: {'trading': ('True', 'False')}
+box_A problems [] switches 120 differ from production: {'trading': ('True', 'False')}
+box_B problems [] switches 120 differ from production: {'trading': ('True', 'False')}
+box_C problems [] switches 120 differ from production: {'trading': ('True', 'False')}
+box_D problems [] switches 120 differ from production: {'trading': ('True', 'False')}
+```
