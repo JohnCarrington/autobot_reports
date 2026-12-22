@@ -17,9 +17,9 @@ Times are UTC; in the summer dates UK time is one hour later. Prices are the mid
 
 1. **Candles need building before any of these days can be replayed.** The stored 5-minute candles match the corrected ticks exactly on bid, but their offer is just the bid plus a fixed 1.5 pips. The real offer is in the ticks. There are no ready 4-hour candles in that store.
 2. **News timing cannot be reproduced exactly.** The calendar holds every release, forecast and result, but there is no record of when a bot would have received them. The live days have logged fetch times; the archive days do not. A rule for this has to be agreed. Forecast and previous figures may also have been revised since.
-3. **Daily history is shorter than live.** AutoBot holds about 650 daily candles today. These days have 230 to 616 before them, so some long-range levels may differ from what a live bot would have had.
+3. **Daily history is shorter than live.** AutoBot's store has 660 daily files today. These days have 230 to 616 before them, so some long-range levels may differ from what a live bot would have had.
 4. **Some Sunday evenings in the run-up are not CLEAN.** All weekdays in the five weeks before each day are CLEAN, except Christmas Day 2024. For 18 August, 25 August and 22 December 2025 this also means no usable ticks before 04:00 or 05:00 on the day itself.
-5. **2026 days were left out on purpose.** The manifest gives zero correction for 1 January to 22 March 2026, but an earlier review here (11 December) found that period five hours behind, and the candles here disagree with it by hours. I did not try to settle that. It does not affect 2024 and 2025.
+5. **2026 days were left out on purpose.** The manifest gives zero correction for 1 January to 22 March 2026, but an earlier review here (11 December) found that period five hours behind, and the candles here agree with that review: on 14 January and 10 February 2026 the five-minute highs differ by 10.4 and 15.6 pips on average with zero correction, and by 0.7 and 0.5 with five hours. That is a check on two days, not a new offset; the manifest needs a decision before any 2026 day is used. It does not affect 2024 and 2025.
 6. The searches used simple price measures to rank days, and I then read each path hour by hour. They are search aids, not new classifications.
 
 ## Strong upward trend
@@ -40,7 +40,7 @@ Times are UTC; in the summer dates UK time is one hour later. Prices are the mid
 
 ## Slow grind
 
-**A. Wed 24 Sep 2025, 06:00 to 13:34, down (recommended).** Slid from 13511.4 to 13426.6, 85 pips, closing lower in every hour. No bounce over 16 pips. The fastest half hour was about 27 pips, around midday. Afterwards it moved sideways. No high-impact UK or US news.
+**A. Wed 24 Sep 2025, 06:00 to 13:34, down (recommended).** Slid from 13511.4 to 13426.6, 85 pips, closing lower in every hour. No bounce over 16 pips. The fastest half hour was 27 pips, from 12:24 to 12:54. Afterwards it moved sideways. No high-impact UK or US news.
 
 **B. Mon 22 Dec 2025, 06:37 to 17:40, up.** Climbed 86 pips over 11 hours, 13391.9 to 13477.5, largest pullback 16. Very even, but it is Christmas week, with quieter trading. No high-impact UK or US news.
 
