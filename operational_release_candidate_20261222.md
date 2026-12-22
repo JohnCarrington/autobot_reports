@@ -1,6 +1,6 @@
 # Operational release candidate: one intelligence across the trade lifecycle (22 December 2026)
 
-**Status: committed (scoped hook passed); full regression suite running once on the final tree. Not deployed. Decisions A–G await your explicit approval together with deployment.**
+**Decisions A–G APPROVED by the owner 22 December 2026 ("Approved, report when the full suite finishes"). Status: committed (scoped hook passed); full regression suite running once on the final tree. Not deployed. Deployment awaits the full suite and your approval.**
 
 Release candidate **1c49eb7** (`rc/operational-intelligence-20261222`, pushed), from production bd9e90e; tree `a0b3aab` (17 files, about 500 lines). No new switch, analyser, assessment or filter. It reuses Market Intelligence's range and edge events, the PMA reading, the validation step, the structural opportunity calculation (O1), REGIME_MANAGEMENT's premises and events (M-1 to M-5), the exhaustion protect (X-2), and the trade manager's existing break-even and half-close actions.
 
