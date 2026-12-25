@@ -1,0 +1,1301 @@
+[
+ {
+  "day": "2026-12-15",
+  "name": "Ranging",
+  "window": [
+   "07:00",
+   "17:00"
+  ],
+  "direction": null,
+  "readings": {
+   "1d": [
+    [
+     "07:00",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "07:00",
+     "emerging trend down"
+    ],
+    [
+     "08:30",
+     "ranging"
+    ],
+    [
+     "09:05",
+     "emerging trend down"
+    ],
+    [
+     "10:05",
+     "ranging"
+    ],
+    [
+     "10:40",
+     "emerging trend down"
+    ],
+    [
+     "14:10",
+     "ranging"
+    ]
+   ],
+   "5m": [
+    [
+     "07:00",
+     "down"
+    ],
+    [
+     "08:45",
+     "up"
+    ],
+    [
+     "13:10",
+     "down"
+    ],
+    [
+     "15:10",
+     "up"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "up": 5,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "EXPIRED": 2,
+      "ROOM": 2,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [],
+    "signals": {
+     "up": 5,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "SPREAD": 3,
+      "EXPIRED": 2
+     },
+     "down": {
+      "SPREAD": 2
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "up": 5,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "EXPIRED": 2,
+      "ROOM": 2,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 1,
+      "NO_PROTECTION": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "SPREAD": 1,
+      "SIZE": 1
+     }
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "SPREAD": 1,
+      "SIZE": 1
+     }
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "down": 3,
+     "up": 5
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "EXPIRED": 2,
+      "ROOM": 2,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "SPREAD": 1,
+      "SIZE": 1,
+      "M5_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-15",
+  "name": "Failed breakout",
+  "window": [
+   "17:08",
+   "20:30"
+  ],
+  "direction": null,
+  "readings": {
+   "1d": [
+    [
+     "17:10",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "17:10",
+     "ranging"
+    ]
+   ],
+   "5m": [
+    [
+     "17:10",
+     "up"
+    ],
+    [
+     "19:35",
+     "down"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "up": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2
+     },
+     "down": {}
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [],
+    "signals": {
+     "up": 2
+    },
+    "refused": {
+     "up": {
+      "SPREAD": 2
+     },
+     "down": {}
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "up": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2
+     },
+     "down": {}
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "up": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2
+     },
+     "down": {}
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-16",
+  "name": "Trend correction",
+  "window": [
+   "12:21",
+   "16:25"
+  ],
+  "direction": null,
+  "readings": {
+   "1d": [
+    [
+     "12:25",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "12:25",
+     "emerging trend down"
+    ],
+    [
+     "14:25",
+     "ranging"
+    ]
+   ],
+   "5m": [
+    [
+     "12:25",
+     "down"
+    ],
+    [
+     "14:10",
+     "up"
+    ],
+    [
+     "15:50",
+     "down"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "up": 1,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 2,
+      "H1_NOT_CONFIRMED": 1,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "up",
+      "opened": "2026-12-16T13:34:33.711000+00:00",
+      "closed": "2026-12-16T15:50:27.589000+00:00",
+      "entry": "12766.9",
+      "exit": "12751.9",
+      "pips": "-15.0",
+      "why": "BROKER_STOP"
+     },
+     {
+      "direction": "down",
+      "opened": "2026-12-16T16:15:42.917000+00:00",
+      "closed": "2026-12-16T20:21:06.481000+00:00",
+      "entry": "12740",
+      "exit": "12755",
+      "pips": "-15",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "up": 1,
+     "down": 2
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "CURRENCY_EXPOSURE": 2,
+      "PAIR_OWNED": 1
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "up": 1,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 2,
+      "H1_NOT_CONFIRMED": 1,
+      "M5_NOT_CONFIRMED": 1,
+      "NO_PROTECTION": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "up": 1,
+     "down": 2
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 2,
+      "H1_NOT_CONFIRMED": 1,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-17",
+  "name": "Trend reversal",
+  "window": [
+   "12:01",
+   "20:11"
+  ],
+  "direction": "up",
+  "readings": {
+   "1d": [
+    [
+     "12:05",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "12:05",
+     "emerging trend up"
+    ],
+    [
+     "12:10",
+     "ranging"
+    ],
+    [
+     "13:25",
+     "emerging trend up"
+    ],
+    [
+     "13:45",
+     "ranging"
+    ],
+    [
+     "14:30",
+     "emerging trend down"
+    ],
+    [
+     "16:00",
+     "ranging"
+    ],
+    [
+     "20:10",
+     "emerging trend up"
+    ]
+   ],
+   "5m": [
+    [
+     "12:05",
+     "up"
+    ],
+    [
+     "15:05",
+     "down"
+    ],
+    [
+     "17:15",
+     "up"
+    ],
+    [
+     "18:20",
+     "down"
+    ],
+    [
+     "18:55",
+     "up"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "down": 2,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 2,
+      "EXPIRED": 1
+     },
+     "down": {
+      "EXPIRED": 1,
+      "H1_NOT_CONFIRMED": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-17T15:23:16.317000+00:00",
+      "closed": "2026-12-17T15:49:19.350000+00:00",
+      "entry": "12725.8",
+      "exit": "12740.8",
+      "pips": "-15.0",
+      "why": "BROKER_STOP"
+     },
+     {
+      "direction": "up",
+      "opened": "2026-12-17T17:01:20.764000+00:00",
+      "closed": "2026-12-17T17:24:32.196000+00:00",
+      "entry": "12781.5",
+      "exit": "12766.4",
+      "pips": "-15.1",
+      "why": "BROKER_STOP"
+     },
+     {
+      "direction": "up",
+      "opened": "2026-12-17T18:41:58.533000+00:00",
+      "closed": "2026-12-17T20:30:01.198000+00:00",
+      "entry": "12774.3",
+      "exit": "12796",
+      "pips": "21.7",
+      "why": "END_OF_DAY: 20:30 UK"
+     }
+    ],
+    "signals": {
+     "down": 2,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "EXPIRED": 1
+     },
+     "down": {
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "down": 2,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 2,
+      "NO_PROTECTION": 1,
+      "EXPIRED": 1
+     },
+     "down": {
+      "EXPIRED": 1,
+      "H1_NOT_CONFIRMED": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "down": 2,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 4,
+      "H1_NOT_CONFIRMED": 2,
+      "M5_NOT_CONFIRMED": 2,
+      "EXPIRED": 1
+     },
+     "down": {
+      "EXPIRED": 1,
+      "H1_NOT_CONFIRMED": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-21",
+  "name": "Rise, then failure at the day's high",
+  "window": [
+   "08:43",
+   "15:51"
+  ],
+  "direction": "up",
+  "readings": {
+   "1d": [
+    [
+     "08:45",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "08:45",
+     "established down trend down"
+    ],
+    [
+     "10:45",
+     "developing reversal up"
+    ],
+    [
+     "11:45",
+     "established down trend down"
+    ],
+    [
+     "11:50",
+     "temporary correction down"
+    ],
+    [
+     "12:05",
+     "developing reversal up"
+    ],
+    [
+     "12:55",
+     "ranging"
+    ],
+    [
+     "14:55",
+     "emerging trend up"
+    ],
+    [
+     "15:15",
+     "ranging"
+    ]
+   ],
+   "5m": [
+    [
+     "08:45",
+     "down"
+    ],
+    [
+     "09:50",
+     "up"
+    ],
+    [
+     "12:10",
+     "down"
+    ],
+    [
+     "14:50",
+     "up"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "down": 3,
+     "up": 4
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "ROOM": 1,
+      "EXPIRED": 1,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "ROOM": 1,
+      "H1_NOT_CONFIRMED": 1,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-21T13:15:15.279000+00:00",
+      "closed": "2026-12-21T14:02:45.600000+00:00",
+      "entry": "12784.6",
+      "exit": "12799.6",
+      "pips": "-15.0",
+      "why": "BROKER_STOP"
+     },
+     {
+      "direction": "up",
+      "opened": "2026-12-21T14:20:07.496000+00:00",
+      "closed": "2026-12-21T15:31:19.033000+00:00",
+      "entry": "12795.9",
+      "exit": "12780.5",
+      "pips": "-15.4",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 3,
+     "up": 4
+    },
+    "refused": {
+     "up": {
+      "CURRENCY_EXPOSURE": 2,
+      "SPREAD": 1,
+      "EXPIRED": 1,
+      "PAIR_OWNED": 1
+     },
+     "down": {
+      "SPREAD": 1,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "down": 3,
+     "up": 4
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "ROOM": 1,
+      "EXPIRED": 1,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "ROOM": 1,
+      "H1_NOT_CONFIRMED": 1,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "down": 3,
+     "up": 4
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "ROOM": 1,
+      "EXPIRED": 1,
+      "M5_NOT_CONFIRMED": 1
+     },
+     "down": {
+      "ROOM": 1,
+      "H1_NOT_CONFIRMED": 1,
+      "EXPIRED": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-22",
+  "name": "Emerging trend",
+  "window": [
+   "06:50",
+   "13:27"
+  ],
+  "direction": "up",
+  "readings": {
+   "1d": [
+    [
+     "06:50",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "06:50",
+     "ranging"
+    ],
+    [
+     "06:55",
+     "emerging trend down"
+    ],
+    [
+     "07:10",
+     "ranging"
+    ],
+    [
+     "07:30",
+     "emerging trend down"
+    ],
+    [
+     "08:00",
+     "ranging"
+    ]
+   ],
+   "5m": [
+    [
+     "06:50",
+     "down"
+    ],
+    [
+     "10:25",
+     "up"
+    ],
+    [
+     "11:10",
+     "down"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "down": 1,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "M5_NOT_CONFIRMED": 3,
+      "ROOM": 1
+     },
+     "down": {
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "up",
+      "opened": "2026-12-22T09:16:27.296000+00:00",
+      "closed": "2026-12-22T12:08:42.090000+00:00",
+      "entry": "12781.8",
+      "exit": "12791.7",
+      "pips": "9.9",
+      "why": "PROFIT_LOCK: back at 10 pips after 15"
+     },
+     {
+      "direction": "up",
+      "opened": "2026-12-22T12:19:59.935000+00:00",
+      "closed": "2026-12-22T12:42:33.234000+00:00",
+      "entry": "12800.5",
+      "exit": "12788.5",
+      "pips": "-12.0",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 1,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "CURRENCY_EXPOSURE": 2,
+      "PAIR_OWNED": 1
+     },
+     "down": {
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "down": 1,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "M5_NOT_CONFIRMED": 3,
+      "ROOM": 1
+     },
+     "down": {
+      "EXPIRED": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {},
+    "refused": {
+     "up": {},
+     "down": {}
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "down": 1,
+     "up": 3
+    },
+    "refused": {
+     "up": {
+      "PARENT_OPPOSED": 6,
+      "H1_NOT_CONFIRMED": 3,
+      "M5_NOT_CONFIRMED": 3,
+      "ROOM": 1
+     },
+     "down": {
+      "EXPIRED": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2026-12-23",
+  "name": "Fall after the correction",
+  "window": [
+   "09:15",
+   "15:22"
+  ],
+  "direction": "down",
+  "readings": {
+   "1d": [
+    [
+     "09:15",
+     "down"
+    ]
+   ],
+   "1h": [
+    [
+     "09:15",
+     "ranging"
+    ],
+    [
+     "13:00",
+     "established down trend down"
+    ]
+   ],
+   "5m": [
+    [
+     "09:15",
+     "down"
+    ],
+    [
+     "10:15",
+     "up"
+    ],
+    [
+     "11:15",
+     "down"
+    ],
+    [
+     "13:05",
+     "up"
+    ],
+    [
+     "14:45",
+     "down"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-23T15:15:15.900000+00:00",
+      "closed": "2026-12-23T16:31:28.255000+00:00",
+      "entry": "12733.9",
+      "exit": "12749.2",
+      "pips": "-15.3",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 12
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "M5_NOT_CONFIRMED": 5,
+      "H1_NOT_CONFIRMED": 2,
+      "EXPIRED": 2,
+      "ROOM": 2,
+      "SPREAD": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-23T15:15:15.900000+00:00",
+      "closed": "2026-12-23T16:31:28.255000+00:00",
+      "entry": "12733.9",
+      "exit": "12749.2",
+      "pips": "-15.3",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 12
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "SPREAD": 7,
+      "EXPIRED": 2
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-23T15:15:15.900000+00:00",
+      "closed": "2026-12-23T16:12:57.014000+00:00",
+      "entry": "12733.9",
+      "exit": "12744",
+      "pips": "-10.1",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 12
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "M5_NOT_CONFIRMED": 5,
+      "H1_NOT_CONFIRMED": 2,
+      "NO_PROTECTION": 2,
+      "EXPIRED": 2,
+      "ROOM": 2
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "ROOM": 1
+     }
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "ROOM": 1
+     }
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2026-12-23T15:15:15.900000+00:00",
+      "closed": "2026-12-23T16:31:28.255000+00:00",
+      "entry": "12733.9",
+      "exit": "12749.2",
+      "pips": "-15.3",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 13
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "M5_NOT_CONFIRMED": 5,
+      "ROOM": 3,
+      "H1_NOT_CONFIRMED": 2,
+      "EXPIRED": 2,
+      "SPREAD": 1
+     }
+    }
+   }
+  }
+ },
+ {
+  "day": "2025-09-24",
+  "name": "Slow grind down",
+  "window": [
+   "06:00",
+   "13:34"
+  ],
+  "direction": "down",
+  "readings": {
+   "1d": [
+    [
+     "06:00",
+     "unresolved"
+    ]
+   ],
+   "1h": [
+    [
+     "06:00",
+     "ranging"
+    ],
+    [
+     "07:40",
+     "emerging trend down"
+    ]
+   ],
+   "5m": [
+    [
+     "06:00",
+     "up"
+    ],
+    [
+     "06:10",
+     "down"
+    ]
+   ]
+  },
+  "did": {
+   "INTRADAY": {
+    "trades": [],
+    "signals": {
+     "down": 13
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "H1_NOT_CONFIRMED": 12,
+      "PARENT_OPPOSED": 12,
+      "ROOM": 4,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_NATIVE": {
+    "trades": [
+     {
+      "direction": "down",
+      "opened": "2025-09-24T07:11:45.316999+00:00",
+      "closed": "2025-09-24T08:23:03.140999+00:00",
+      "entry": "13492.9",
+      "exit": "13483.1",
+      "pips": "9.8",
+      "why": "PROFIT_LOCK: back at 10 pips after 15"
+     },
+     {
+      "direction": "down",
+      "opened": "2025-09-24T08:28:07.897999+00:00",
+      "closed": "2025-09-24T09:02:55.822000+00:00",
+      "entry": "13474.1",
+      "exit": "13486.1",
+      "pips": "-12.0",
+      "why": "BROKER_STOP"
+     },
+     {
+      "direction": "down",
+      "opened": "2025-09-24T09:32:33.441999+00:00",
+      "closed": "2025-09-24T12:50:03.600000+00:00",
+      "entry": "13477.1",
+      "exit": "13447.1",
+      "pips": "30.0",
+      "why": "TARGET"
+     },
+     {
+      "direction": "down",
+      "opened": "2025-09-24T13:11:18.049999+00:00",
+      "closed": "2025-09-24T14:40:23.673999+00:00",
+      "entry": "13439.1",
+      "exit": "13454.1",
+      "pips": "-15.0",
+      "why": "BROKER_STOP"
+     }
+    ],
+    "signals": {
+     "down": 13
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "CURRENCY_EXPOSURE": 16,
+      "PAIR_OWNED": 8,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "INTRADAY_MOVEMENT_EXIT": {
+    "trades": [],
+    "signals": {
+     "down": 13
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "H1_NOT_CONFIRMED": 12,
+      "PARENT_OPPOSED": 12,
+      "ROOM": 4,
+      "EXPIRED": 1
+     }
+    }
+   },
+   "LONG_SLOW": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "DAILY_NOT_CONFIRMED": 1,
+      "H4_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "LONG_CROSS": {
+    "trades": [],
+    "signals": {
+     "down": 1
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "DAILY_NOT_CONFIRMED": 1,
+      "H4_NOT_CONFIRMED": 1,
+      "ROOM": 1
+     }
+    }
+   },
+   "PORTFOLIO": {
+    "trades": [],
+    "signals": {
+     "down": 14
+    },
+    "refused": {
+     "up": {},
+     "down": {
+      "H1_NOT_CONFIRMED": 12,
+      "PARENT_OPPOSED": 12,
+      "ROOM": 5,
+      "DAILY_NOT_CONFIRMED": 1,
+      "H4_NOT_CONFIRMED": 1
+     }
+    }
+   }
+  }
+ }
+]
